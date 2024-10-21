@@ -1,0 +1,24 @@
+FIXED - activites principal corriger le : if (heuresActivitesPrincipales < 17) {
+                                              insererErreurActivitesSecondaires();
+                                          }
+                                          heuresCumulees += Math.min(heuresActivitesPrincipales, 17);
+                                      }
+
+                                      protected void insererErreurActivitesSecondaires(){
+                                          formulaireSortant.ajouterErreur(ERREUR_HEURES_SECONDAIRES_BASSE);
+                                      }
+                problem: le message heureur sort toujour et sa ne calcule pas la somme total des heures de cours obligatoire
+
+
+FIXED - le numero de permis meme si il est invalide sa renvoire true si le reste est true:
+
+exemple: complet : true
+         erreurs :
+         le numero de permis k0071 est invalide. Un numero valide doitdebuter par la lettre A, T, M ou K
+         Un minimum de 17 heures doivent être déclarées pour les catégories suivantes : cours, atelier, séminaire, colloque, conférence, lecture dirigée. Le cycle est incomplet.
+
+sa doit retourner false
+
+
+- pour activite secondaire si ca depasse les heures maximum ca ne renvoit pas de message d'erreur car pas moyens de voir si c'est  24 ou a 17 heure pour les activite
+       FIXED===== Les activite secondaires ne doivent pas retourner de message d'erreur mais seulement cesser d'etre comptabilisees apres leurs nombre d'heures maximum.
