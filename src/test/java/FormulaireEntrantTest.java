@@ -1,6 +1,5 @@
+import org.json.simple.JSONObject;
 import org.json.simple.parser.ParseException;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -10,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class FormulaireEntrantTest {
 
-    ParseurJSON parseur;
+    JSONObject formulaireEntrant;
     private String numeroDePermis;
     private String cycle;
     private int heuresTransferees;
@@ -20,43 +19,47 @@ class FormulaireEntrantTest {
 
     @BeforeEach
     void setUp() throws Exception {
-        this.parseur = new ParseurJSON();
-        this.parseur.initializeJSON("input.json", "output.json");
-        this.numeroDePermis = parseur.getAttributEntree("numero_de_permis");
-        this.cycle = parseur.getAttributEntree("cycle");
-        this.heuresTransferees = Integer.parseInt(parseur.getAttributEntree(
+        this.formulaireEntrant = LecteurDeFichierEntreeJSON.initialisationDuFichierEntree("input.json");
+        this.numeroDePermis = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant,"numero_de_permis");
+        this.cycle = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant,"cycle");
+        this.heuresTransferees = Integer.parseInt(LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant,
                                        "heures_transferees_du_cycle_precedent"));
-        this.nombreDactivites = parseur.getNombreActivite();
+        this.nombreDactivites = LecteurDeFichierEntreeJSON.getNombreActivite(formulaireEntrant);
         this.activites = new Activite[nombreDactivites];
 
         for(int i = 0; i < nombreDactivites; i++){
             activites[i] = new Activite();
-            activites[i].description = parseur.getAttributEntree("activite", i, "description");
-            activites[i].categorie = parseur.getAttributEntree("activite", i, "categorie");
-            activites[i].heures = Integer.parseInt(parseur.getAttributEntree("activite", i, "heures"));
-            activites[i].date = parseur.getAttributEntree("activite", i, "date");
+            activites[i].description = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant,
+                                                                                   i, "description");
+            activites[i].categorie = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant,
+                                                                                    i, "categorie");
+            activites[i].heures = Integer.parseInt(LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant,
+                                                                                             i, "heures"));
+            activites[i].date = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, i, "date");
         }
     }
 
     @Test
     void getCycle() {
-        assertEquals(parseur.getAttributEntree("cycle"), cycle);
+        assertEquals(LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "cycle")
+                                                                                            , cycle);
     }
 
     @Test
     void getNumeroDePermis() {
-        assertEquals(parseur.getAttributEntree("numero_de_permis"), numeroDePermis);
+        assertEquals(LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "numero_de_permis"),
+                                                                                                    numeroDePermis);
     }
 
     @Test
     void getNombreDactivites() {
-        assertEquals(parseur.getNombreActivite(), nombreDactivites);
+        assertEquals(LecteurDeFichierEntreeJSON.getNombreActivite(formulaireEntrant), nombreDactivites);
     }
 
     @Test
     void getheuresTransferees() {
-        assertEquals(Integer.parseInt(parseur.getAttributEntree("heures_transferees_du_cycle_precedent")),
-                     heuresTransferees);
+        assertEquals(Integer.parseInt(LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant,
+                        "heures_transferees_du_cycle_precedent")), heuresTransferees);
     }
 
     @Test
@@ -83,7 +86,7 @@ class FormulaireEntrantTest {
         String entree = "test.json";
         String sortie = "out.json";
         FormulaireEntrant formulaire = new FormulaireEntrant();
-        formulaire.formulaireEntrantInit(entree, sortie);
+        formulaire.formulaireEntrantInit(entree);
         // Vérifier que les attributs sont initialisés correctement
         assertEquals("2023-2025", formulaire.getCycle());
         assertEquals("K0071", formulaire.getNumeroDePermis());
@@ -106,7 +109,7 @@ class FormulaireEntrantTest {
         String sortie = "out.json";
         // Initialiser la classe FormulaireEntrant
         FormulaireEntrant formulaire = new FormulaireEntrant();
-        formulaire.formulaireEntrantInit(entree, sortie);
+        formulaire.formulaireEntrantInit(entree);
         // Vérifier que la méthode lève une exception IndexOutOfBoundsException si l'index est invalide
         int index = -1;
         assertThrows(IndexOutOfBoundsException.class, () -> formulaire.getActivite(index));
@@ -117,7 +120,7 @@ class FormulaireEntrantTest {
         String entree = "test.json";
         String sortie = "out.json";
         FormulaireEntrant formulaire = new FormulaireEntrant();
-        formulaire.formulaireEntrantInit(entree, sortie);
+        formulaire.formulaireEntrantInit(entree);
         int index = formulaire.getNombreDactivites();
         assertThrows(IndexOutOfBoundsException.class, () -> formulaire.getActivite(index));
     }

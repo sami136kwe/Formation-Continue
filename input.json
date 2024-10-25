@@ -2,17 +2,18 @@
     "numero_de_permis": "A0001",
     "cycle": "2023-2025",
     "heures_transferees_du_cycle_precedent": 2,
+    "ordre": "architectes",
     "activites": [
         {
             "description": "Cours sur la déontologie",
             "categorie": "cours",
-            "heures": 14,
+            "heures": 5,
             "date": "2024-03-20"
         },
         {
             "description": "Séminaire sur l'architecture contemporaine",
             "categorie": "séminaire",
-            "heures": 10,
+            "heures": 2,
             "date": "2024-01-07"
         },
         {
@@ -24,7 +25,7 @@
         {
             "description": "Participation à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
             "categorie": "groupe de discussion",
-            "heures": 6,
+            "heures": 2,
             "date": "2024-04-01"
         },
         {

@@ -1,32 +1,38 @@
 import org.json.simple.JSONArray;
+import org.json.simple.JSONObject;
 import org.json.simple.parser.ParseException;
 import java.io.IOException;
 import java.util.ArrayList;
 
-public class FormulaireSortant extends Formulaire {
+public class FormulaireSortant{
 
     boolean formulaireEstComplet;
     ArrayList<String> erreurs = new ArrayList<String>();
+    JSONObject sortieDesResultats;
+
     public void setEstComplet(boolean estComplet) {
         formulaireEstComplet = estComplet;
     }
+
     public void ajouterErreur(String erreur){
         erreurs.add(erreur);
     }
-    public void ecrireLesResultatAuFichier() throws IOException, ParseException {
+
+    public void ecrireLesResultatAuFichier(String fichierDeSortie) throws IOException, ParseException {
         if (erreurs.isEmpty()) {
-            parseur.jsonOutput.put("complet", true);
+            sortieDesResultats.put("complet", true);
         } else {
-            parseur.jsonOutput.put("complet", false);
+            sortieDesResultats.put("complet", false);
         }
-        JSONArray listeDesErreures = (JSONArray)parseur.jsonOutput.get("erreurs");
+
+        JSONArray listeDesErreures = (JSONArray)sortieDesResultats.get("erreurs");
         listeDesErreures.addAll(erreurs);
 
-        parseur.sauvegarderFicherResultat();
-        parseur.afficherResultats();
+        CreateurDeFichierSortieJSON.sauvegarderFicherResultat(sortieDesResultats,fichierDeSortie);
+        CreateurDeFichierSortieJSON.afficherResultats(sortieDesResultats);
     }
-    public void formulaireSortantInit(String entree, String sortie) throws IOException, ParseException {
-        FormulaireInit(entree, sortie);
 
+    public void formulaireSortantInit() throws IOException, ParseException {
+        sortieDesResultats = CreateurDeFichierSortieJSON.initialisationDuFichierSortie();
     }
 }
