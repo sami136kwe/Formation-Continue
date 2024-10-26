@@ -11,7 +11,7 @@ public class VerificateurDeFormulaireTest{
     VerificateurDeFormulaire verif = new VerificateurDeFormulaire();
     @BeforeEach
             void setUp() throws Exception {
-        verif.initialisationDuVerificateur("input.json", "output.json");
+        verif.initialisationDuVerificateur("input.json");
     }
 
     VerificateurDeFormulaireTest(){
@@ -28,7 +28,7 @@ public class VerificateurDeFormulaireTest{
     @DisplayName("Verifier le cycle de formation")
     void validerLeCycle() throws Exception {
 
-        verif.initialisationDuVerificateur("input.json", "output.json");
+        verif.initialisationDuVerificateur("input.json");
         int debutCycle = 2023;
         int finCycle = 2025;
 
@@ -221,7 +221,7 @@ public class VerificateurDeFormulaireTest{
     @Test
     public void testInsererErreurActiviteInvalide() throws Exception {
         VerificateurDeFormulaire verificateur = new VerificateurDeFormulaire();
-        verificateur.initialisationDuVerificateur("input.json", "output.json");
+        verificateur.initialisationDuVerificateur("input.json");
         String activiteRefuse = "Activité non reconnue";
         verificateur.formulaireSortant.ajouterErreur(activiteRefuse);
         assertEquals(1, verificateur.formulaireSortant.erreurs.size());
@@ -239,14 +239,14 @@ public class VerificateurDeFormulaireTest{
     @Test
     public void testCalculerLesHeuresReportesSuperieurA7() throws Exception {
         VerificateurDeFormulaire verificateur = new VerificateurDeFormulaire();
-        verificateur.initialisationDuVerificateur("input.json", "output.json");
+        verificateur.initialisationDuVerificateur("input.json");
         int heures = 8;
         assertEquals(7, verificateur.calculerLesHeuresReportes(heures));
     }
     @Test
     public void testCalculerLesHeuresReportesNegative() throws Exception {
         VerificateurDeFormulaire verificateur = new VerificateurDeFormulaire();
-        verificateur.initialisationDuVerificateur("input.json", "output.json");
+        verificateur.initialisationDuVerificateur("input.json");
         int heures = -8; // heures négatives
         assertEquals(0, verificateur.calculerLesHeuresReportes(heures));
     }
@@ -274,7 +274,7 @@ public class VerificateurDeFormulaireTest{
         // Préparer les données de test
         VerificateurDeFormulaire verif = new VerificateurDeFormulaire();
         FormulaireSortant formulaireSortant = new FormulaireSortant();
-        formulaireSortant.formulaireSortantInit("input.json", "output.json");
+        formulaireSortant.formulaireSortantInit();
         verif.formulaireSortant = formulaireSortant;
         File outputFile = new File("output.json");
         assertNotNull(outputFile);

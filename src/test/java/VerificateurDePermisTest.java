@@ -12,7 +12,7 @@ class VerificateurDePermisTest {
     VerificateurDePermisTest() throws Exception {}
     @BeforeEach
     void setUp() throws Exception {
-        this.verificateurDeFormulaire.initialisationDuVerificateur("input.json", "output.json");
+        this.verificateurDeFormulaire.initialisationDuVerificateur("input.json");
         numeroDePermis = verificateurDeFormulaire.formulaireEntrant.getNumeroDePermis();
     }
 

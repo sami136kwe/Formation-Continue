@@ -34,23 +34,23 @@ public class VerificateurDeFormulaire {
 
     public VerificateurDeFormulaire(){}
 
-    public void initialisationDuVerificateur(String entree, String sortie)throws Exception{
+    public void initialisationDuVerificateur(String entree)throws Exception{
         this.formulaireEntrant = new FormulaireEntrant();
-        this.formulaireEntrant.formulaireEntrantInit(entree, sortie);
+        this.formulaireEntrant.formulaireEntrantInit(entree);
 
         this.formulaireSortant = new FormulaireSortant();
-        this.formulaireSortant.formulaireSortantInit(entree, sortie);
+        this.formulaireSortant.formulaireSortantInit();
     }
     // Lancer toutes les vérifications principales sur le formulaire
-    protected void VerifierFormation(String entree, String sortie)throws Exception{
-        initialisationDuVerificateur(entree, sortie);
+    protected void VerifierFormation(String entree, String fichierDeSortie)throws Exception{
+        initialisationDuVerificateur(entree);
         VerificateurDePermis.numeroDePermisEstValide(formulaireEntrant.getNumeroDePermis(), formulaireSortant);
         validerLeCycle(formulaireEntrant.getCycle());
         validerToutesLesCategoriesDesActivites(formulaireEntrant.getAllActivite());
         verificationDesHeuresActivitesPrincipales();
         verificateurHeuresCategoriesSecondaires();
         verificationDesHeuresTotales();
-        finValidation();
+        finValidation(fichierDeSortie);
     }
     // Vérifier si le cycle est dans les dates acceptées
     public boolean validerLeCycle(String cycleAVerifier) throws Exception {
@@ -184,8 +184,8 @@ public class VerificateurDeFormulaire {
         formulaireSortant.setEstComplet(heuresCumulees >= 40);
 
     }
-    protected void finValidation() throws Exception{
-        formulaireSortant.ecrireLesResultatAuFichier();
+    protected void finValidation(String fichierDeSortie) throws Exception{
+        formulaireSortant.ecrireLesResultatAuFichier(fichierDeSortie);
     }
 
 }

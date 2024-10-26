@@ -19,8 +19,8 @@ class FormulaireSortantTest {
     @Test
     void testFormulaireSortantInitComplet() throws IOException, ParseException {
         FormulaireSortant formulaireSortant = new FormulaireSortant();
-        formulaireSortant.formulaireSortantInit("input.json", "output.json");
-        assertNotNull(formulaireSortant.parseur);
+        formulaireSortant.formulaireSortantInit();
+        assertNotNull(formulaireSortant.sortieDesResultats);
     }
 
 
@@ -53,9 +53,9 @@ class FormulaireSortantTest {
     @Test
     void testEcrireLesResultatAuFichierSansErreur() throws IOException, ParseException {
         FormulaireSortant formulaireSortant = new FormulaireSortant();
-        formulaireSortant.formulaireSortantInit("input.json", "output.json");
+        formulaireSortant.formulaireSortantInit();
         formulaireSortant.setEstComplet(true);
-        formulaireSortant.ecrireLesResultatAuFichier();
+        formulaireSortant.ecrireLesResultatAuFichier("output.json");
         File outputFile = new File("output.json");
         assertNotNull(outputFile);
         assertTrue(outputFile.exists());
@@ -64,11 +64,11 @@ class FormulaireSortantTest {
     @Test
     void testEcrireLesResultatAuFichierAvecErreur() throws IOException, ParseException {
         FormulaireSortant formulaireSortant = new FormulaireSortant();
-        formulaireSortant.formulaireSortantInit("input.json", "output.json");
+        formulaireSortant.formulaireSortantInit();
         formulaireSortant.setEstComplet(false);
         formulaireSortant.ajouterErreur("Erreur 1");
         formulaireSortant.ajouterErreur("Erreur 2");
-        formulaireSortant.ecrireLesResultatAuFichier();
+        formulaireSortant.ecrireLesResultatAuFichier("output.json");
         File fichierOutput = new File("output.json");
         assertNotNull(fichierOutput);
         assertTrue(fichierOutput.exists());
