@@ -21,26 +21,26 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
     public boolean validerLeCycle(String cycleAVerifier) {
 
             LocalDate currentDate = LocalDate.now();
-            boolean estValide = false;
+            boolean validation = false;
 
             switch (cycleAVerifier) {
                 case CYCLE_2023_2025:
-                    estValide = !currentDate.isBefore(DEBUT_CYCLE_2023_2025) && !currentDate.isAfter(FIN_CYCLE_2023_2025);
+                    validation = !currentDate.isBefore(DEBUT_CYCLE_2023_2025) && !currentDate.isAfter(FIN_CYCLE_2023_2025);
                     break;
                 case CYCLE_2020_2022:
-                    estValide = !currentDate.isBefore(DEBUT_CYCLE_2020_2022) && !currentDate.isAfter(FIN_CYCLE_2020_2022);
+                    validation = !currentDate.isBefore(DEBUT_CYCLE_2020_2022) && !currentDate.isAfter(FIN_CYCLE_2020_2022);
                     break;
                 case CYCLE_2018_2020:
-                    estValide = !currentDate.isBefore(DEBUT_CYCLE_2018_2020) && !currentDate.isAfter
+                    validation = !currentDate.isBefore(DEBUT_CYCLE_2018_2020) && !currentDate.isAfter
                             (FIN_CYCLE_2018_2020.plusDays(1));
                     break;
                 default:
                     break;
             }
-            if (!estValide) {
+            if (!validation) {
                 formulaireSortant.ajouterErreur("Le cycle " + cycleAVerifier + " n'est pas valide pour les architectes");
             }
-            return estValide;
+            return validation;
         }
 
         public void verifierHeuresMinimumArchitectes (int heuresCumulees){
