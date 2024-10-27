@@ -26,6 +26,10 @@ public class VerificateurDeFormulaire {
             "cours, atelier, séminaire, colloque, " +
             "conférence, lecture dirigée. Le cycle est " +
             "incomplet.";
+    private static final String [] ORDRES_PROFFESSIONNELLES = {"architectes", "géologues", "psychologues"};
+    private static final int HEURES_MAX_PAR_JOUR = 10;
+
+
 
     public FormulaireEntrant formulaireEntrant;
     public FormulaireSortant formulaireSortant;
@@ -33,6 +37,21 @@ public class VerificateurDeFormulaire {
     public int heuresCumulees = 0;
 
     public VerificateurDeFormulaire(){}
+
+    public boolean valideOrdreProfessionnel(String ordre){
+        boolean estValide = Utilitaire.comparerStringEtTableau(ordre,ORDRES_PROFFESSIONNELLES);
+        if (!estValide){
+            formulaireSortant.ajouterErreur("L'ordre professionnel '" + ordre + "'n'est pas reconnu ");
+        }
+        return estValide;
+    }
+
+    public void verifierHeuresJournee(Activite activite){
+        if (activite.getHeures() > HEURES_MAX_PAR_JOUR){
+            formulaireSortant.ajouterErreur("l'activité " + activite.getDescription() + "dépasse la limite de 10 heures.");
+            activite.heures = HEURES_MAX_PAR_JOUR;
+        }
+    }
 
     public void initialisationDuVerificateur(String entree)throws Exception{
         this.formulaireEntrant = new FormulaireEntrant();
@@ -44,6 +63,13 @@ public class VerificateurDeFormulaire {
     // Lancer toutes les vérifications principales sur le formulaire
     protected void VerifierFormation(String entree, String fichierDeSortie)throws Exception{
         initialisationDuVerificateur(entree);
+
+        if (!valideOrdreProfessionnel(formulaireEntrant.getOrdre())){
+            return;
+        }
+        for (Activite activite : formulaireEntrant.getAllActivite()){
+            verifierHeuresJournee(activite);
+        }
         VerificateurDePermis.numeroDePermisEstValide(formulaireEntrant.getNumeroDePermis(), formulaireSortant);
         validerLeCycle(formulaireEntrant.getCycle());
         validerToutesLesCategoriesDesActivites(formulaireEntrant.getAllActivite());
