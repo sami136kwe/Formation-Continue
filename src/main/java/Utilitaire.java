@@ -1,3 +1,7 @@
+import org.json.simple.parser.ParseException;
+
+import java.io.IOException;
+
 public class Utilitaire {
 
 
@@ -9,11 +13,46 @@ public class Utilitaire {
         boolean estValide = false;
 
         for (int i = 0; i < tableauDeString.length; i++) {
-            if (tableauDeString[i].equals(string)) {
+            if (tableauDeString[i].equalsIgnoreCase(string)) {
                 estValide = true;
             }
         }
         return estValide;
+    }
+
+    public static VerificateurDeFormulaire CreateurDeFormulaire(String fichierEntrant) throws IOException, ParseException {
+
+        VerificateurDeFormulaire verificateurCree = null;
+
+        if ( estUnDossierarchitectes() ) {
+
+            verificateurCree = new VerificateurFormulaireArchitectes();
+        }
+
+        else if ( estUnDossiergeologues() ) {
+
+//            verificateurCree = new VerificateurDeFormulaireGeologues();
+        }
+
+        else if ( estUnDossierpsychologues(fichierEntrant) ) {
+
+            verificateurCree = new VerificateurDeFormulairePsychologues();
+        }
+
+        return verificateurCree;
+    }
+    protected static boolean estUnDossierarchitectes(){
+
+        return false;
+    }
+    protected static boolean estUnDossiergeologues(){
+
+        return false;
+    }
+    protected static boolean estUnDossierpsychologues(String fichierEntrant) throws IOException, ParseException {
+        FormulaireEntrant formulaireEntrant = new FormulaireEntrant();
+        formulaireEntrant.formulaireEntrantInit(fichierEntrant);
+        return formulaireEntrant.getOrdre().equalsIgnoreCase("Psychologues");
     }
 
  /**
