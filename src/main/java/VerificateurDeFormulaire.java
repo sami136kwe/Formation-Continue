@@ -26,6 +26,8 @@ public abstract class VerificateurDeFormulaire {
     private static final String [] ORDRES_PROFFESSIONNELS = {"architectes", "géologues", "psychologues"};
     protected static final int HEURES_MAX_PAR_JOUR = 10;
 
+    public String cheminDuFichierEntrant;
+    public String cheminDuFichierSortant;
     public FormulaireEntrant formulaireEntrant;
     public FormulaireSortant formulaireSortant;
     protected String    ANNEE_MINUMUM_DU_CYCLE = "";
@@ -37,7 +39,6 @@ public abstract class VerificateurDeFormulaire {
 
 
     public VerificateurDeFormulaire(){}
-
 
     public boolean valideOrdreProfessionnel(String ordre){
         boolean estValide = Utilitaire.comparerStringEtTableau(ordre, ORDRES_PROFFESSIONNELS);
@@ -87,7 +88,16 @@ public abstract class VerificateurDeFormulaire {
     }
 
     // Vérifier si le cycle est dans les dates acceptées
-    protected abstract boolean validerLeCycle() throws Exception;
+    protected boolean validerLeCycle() throws Exception {
+        if (!cycleEstValide()) {
+            for( String erreur : formulaireSortant.erreurs)
+                if(!(erreur.equalsIgnoreCase("Le cycle " + formulaireEntrant.getCycle() +
+                                                       " n'est pas valide"))){
+                    formulaireSortant.ajouterErreur("Le cycle " + formulaireEntrant.getCycle() + " n'est pas valide");
+                }
+        }
+        return (cycleEstValide());
+    }
 
     protected boolean cycleEstValide(){
         return (ANNEE_MINUMUM_DU_CYCLE.equals(formulaireEntrant.getCycle().split("-")[0]) &&
@@ -184,7 +194,6 @@ public abstract class VerificateurDeFormulaire {
         if (!(Utilitaire.comparerStringEtTableau(activite.getCategorie(), LISTE_DES_ACTIVITEES_ACCEPTEES))) {
             formulaireSortant.ajouterErreur("L'activité " + activite.description + " est dans une catégorie" +
                     " non reconnue. Elle sera ignoree.");
-            formulaireSortant.setEstComplet(false);
         }
         return Utilitaire.comparerStringEtTableau(activite.getCategorie(), LISTE_DES_ACTIVITEES_ACCEPTEES);
     }
@@ -206,6 +215,7 @@ public abstract class VerificateurDeFormulaire {
             formulaireSortant.ajouterErreur(ERREUR_HEURES_REPORTEES_ELEVEES);
         }
     }
+
     private void verificationDesHeuresTotales(){
         if(heuresCumulees < heuresMinimumPourLeCycle){
             formulaireSortant.ajouterErreur("Il manque " + (heuresMinimumPourLeCycle-heuresCumulees) +

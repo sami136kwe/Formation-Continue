@@ -9,6 +9,7 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
 
     private int heuresDeConference;
 
+    @Override
     public void initialisationDuVerificateur(String entree)throws Exception{
         super.initialisationDuVerificateur(entree);
 
@@ -17,17 +18,6 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
         DATE_MINIMUM_ACCEPTE     = LocalDate.of(2020,01,01);
         DATE_MAXIMUM_ACCEPTE     = LocalDate.of(2025,01,01);
         heuresMinimumPourLeCycle = 90;
-    }
-
-
-
-    public boolean validerLeCycle() throws Exception {
-
-        if (!cycleEstValide()) {
-            formulaireSortant.ajouterErreur("Le cycle " + formulaireEntrant.getCycle() + " n'est pas valide");
-        }
-
-        return (cycleEstValide());
     }
 
     public int comptabiliserHeuresTotalesDeActivite(Activite activite) throws Exception {

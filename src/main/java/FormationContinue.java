@@ -6,7 +6,7 @@ public class FormationContinue {
                                "fichier sortant.");
             System.exit(1);
         }
-        VerificateurDeFormulaire verificateur = Utilitaire.CreateurDeFormulaire(fichiers[0]);
+        VerificateurDeFormulaire verificateur = Utilitaire.CreateurDeFormulaire(fichiers[0], fichiers[1]);
 
         verificateur.VerifierFormation(fichiers[0], fichiers[1]);
 

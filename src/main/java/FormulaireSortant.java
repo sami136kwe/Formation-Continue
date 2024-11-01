@@ -6,9 +6,9 @@ import java.util.ArrayList;
 
 public class FormulaireSortant{
 
-    boolean formulaireEstComplet;
-    ArrayList<String> erreurs = new ArrayList<String>();
-    JSONObject sortieDesResultats;
+    protected boolean formulaireEstComplet;
+    protected ArrayList<String> erreurs = new ArrayList<String>();
+    public JSONObject sortieDesResultats;
 
     public void setEstComplet(boolean estComplet) {
         formulaireEstComplet = estComplet;
@@ -17,6 +17,7 @@ public class FormulaireSortant{
     public void ajouterErreur(String erreur){
         erreurs.add(erreur);
     }
+
 
     public void ecrireLesResultatAuFichier(String fichierDeSortie) throws IOException, ParseException {
         if (erreurs.isEmpty()) {

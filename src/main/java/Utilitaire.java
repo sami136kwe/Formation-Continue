@@ -20,11 +20,11 @@ public class Utilitaire {
         return estValide;
     }
 
-    public static VerificateurDeFormulaire CreateurDeFormulaire(String fichierEntrant) throws IOException, ParseException {
+    public static VerificateurDeFormulaire CreateurDeFormulaire(String fichierEntrant, String fichierSortant) throws IOException, ParseException {
 
         VerificateurDeFormulaire verificateurCree = null;
 
-        if ( estUnDossierarchitectes() ) {
+        if ( estUnDossierarchitectes(fichierEntrant) ) {
 
             verificateurCree = new VerificateurFormulaireArchitectes();
         }
@@ -39,16 +39,23 @@ public class Utilitaire {
             verificateurCree = new VerificateurDeFormulairePsychologues();
         }
 
+        verificateurCree.cheminDuFichierEntrant = fichierEntrant;
+        verificateurCree.cheminDuFichierSortant = fichierSortant;
+
         return verificateurCree;
     }
-    protected static boolean estUnDossierarchitectes(){
 
-        return false;
+    protected static boolean estUnDossierarchitectes(String fichierEntrant) throws IOException, ParseException {
+        FormulaireEntrant formulaireEntrant = new FormulaireEntrant();
+        formulaireEntrant.formulaireEntrantInit(fichierEntrant);
+        return formulaireEntrant.getOrdre().equalsIgnoreCase("Architectes".trim());
     }
+
     protected static boolean estUnDossiergeologues(){
 
         return false;
     }
+
     protected static boolean estUnDossierpsychologues(String fichierEntrant) throws IOException, ParseException {
         FormulaireEntrant formulaireEntrant = new FormulaireEntrant();
         formulaireEntrant.formulaireEntrantInit(fichierEntrant);
