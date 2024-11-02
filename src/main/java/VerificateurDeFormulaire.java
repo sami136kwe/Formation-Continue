@@ -215,6 +215,13 @@ public abstract class VerificateurDeFormulaire {
             formulaireSortant.ajouterErreur(ERREUR_HEURES_REPORTEES_ELEVEES);
         }
     }
+    void inserrerErreurHeureJournalieres(Activite activite) {
+        if (activite.getHeures() < HEURES_MAX_PAR_JOUR) {
+            formulaireSortant.ajouterErreur("L'activité " + activite.description +
+                    " dépasse la limite de 10 heures)");
+        }
+    }
+
 
     private void verificationDesHeuresTotales(){
         if(heuresCumulees < heuresMinimumPourLeCycle){

@@ -85,14 +85,21 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
         }
     }
 
+    @Override
+    public void verificationDesHeuresActivitesPrincipales() {
+      for (Activite activite : formulaireEntrant.getAllActivite()) {
+        if (estUneActivitePrincipale(activite) && verifierDateActivite(activite)) {
+            verifierHeuresMinimumArchitectes(activite.getHeures());
+            inserrerErreurHeureJournalieres(activite);
+        }
+      }
+    }
+
     public void verifierHeuresMinimumArchitectes (int heuresCumulees){
         if (heuresCumulees < HEURES_MINIMUM_POUR_LE_CYCLE) {
-            formulaireSortant.ajouterErreur("Un minimum de 42 heures de formation est requis pour les architectes");
+            formulaireSortant.ajouterErreur("Un minimum de 42 heures de formation " +
+                    "est requis pour les architectes");
         }
-    }
 
-    @Override
-    public void verificationDesHeuresActivitesPrincipales() throws Exception {
-
-    }
+   }
 }
