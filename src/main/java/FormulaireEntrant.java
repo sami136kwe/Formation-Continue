@@ -8,12 +8,14 @@ class Activite{
     protected int heures;
     protected String date;
 
+
     public Activite(String description, String categorie, int heures, String date) {
         this.description = description;
         this.categorie = categorie;
         this.heures = heures;
         this.date = date;
     }
+
     public Activite() {}
 
     //geters
@@ -38,8 +40,9 @@ public class FormulaireEntrant{
     private int heuresTransferees;
     private int nombreDactivites;
     private Activite[] activites;
+    private String ordre;
 
-//    retoune les variables du fichier json
+    //    retoune les variables du fichier json
     public String getCycle(){
         return cycle;
     }
@@ -56,9 +59,12 @@ public class FormulaireEntrant{
     public Activite[] getAllActivite(){
         return activites;
     }
+    public String getOrdre() {
+        return ordre;
+    }
 
 
-//Constructeur de la classe, qui lit et parse le fichier JSON donné en entrée.
+    //Constructeur de la classe, qui lit et parse le fichier JSON donné en entrée.
     public void formulaireEntrantInit(String entree) throws IOException, ParseException {
         JSONObject formulaireEntrant = LecteurDeFichierEntreeJSON.initialisationDuFichierEntree(entree);
 //En utilisant la classe du parseur. On fait l'initialisation des attributs initiaux en lisant les données du fichier JSON.
@@ -67,6 +73,7 @@ public class FormulaireEntrant{
         this.heuresTransferees = Integer.parseInt(LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "heures_transferees_du_cycle_precedent"));
         this.nombreDactivites = LecteurDeFichierEntreeJSON.getNombreActivite(formulaireEntrant);
         this.activites = new Activite[nombreDactivites];
+        this.ordre = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "ordre");
 
 //En utilisant la classe du parseur. On fait l'initialisation des attributs de chaque activité en lisant à partir du fichier JSON.
         for(int i = 0; i < nombreDactivites; i++){
@@ -75,6 +82,10 @@ public class FormulaireEntrant{
             activites[i].categorie = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, i, "categorie");
             activites[i].heures = Integer.parseInt(LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, i, "heures"));
             activites[i].date = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, i, "date");
+
         }
     }
+
+
 }
+
