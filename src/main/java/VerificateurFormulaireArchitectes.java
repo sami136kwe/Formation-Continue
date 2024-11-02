@@ -93,6 +93,5 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
 
     @Override
     public void verificationDesHeuresActivitesPrincipales() throws Exception {
-
     }
 }

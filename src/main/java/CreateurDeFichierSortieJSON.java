@@ -5,6 +5,10 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.StringWriter;
 
+/**
+ *  La classe CreateurDeFichierSortieJSON est destinée a mettre en page et sauvegarder les informations
+ *  obtenu ainsi que les erreurs rencontré lors de l'analyse des dossiers de formation continue.
+ */
 public class CreateurDeFichierSortieJSON {
 
     public void insererErreur(JSONObject objetAModifier, String erreur){
@@ -15,6 +19,10 @@ public class CreateurDeFichierSortieJSON {
         objetAModifier.put("complet", estComplet);
     }
 
+    /**
+     * Methode utilisée pour imprimer au terminal le contenu du fichier de sortie.
+     * @param objetAModifier: l'objet JSON contenant les informations qui se retrouverons au fichier de sortie.
+     */
     public static void afficherResultats(JSONObject objetAModifier){
         boolean complet = (boolean)objetAModifier.get("complet");
         System.out.println("complet : "+ complet);
@@ -32,6 +40,10 @@ public class CreateurDeFichierSortieJSON {
         }
     }
 
+    /**
+     * @param objetAModifier: l'objet JSON contenant les informations qui se retrouverons au fichier de sortie.
+     * @return: retourne une version apres mise en page des information contenue dans le fichier de sortie.
+     */
     private static String miseEnPageFichierSortie(JSONObject objetAModifier) {
         StringWriter stringWriter = new StringWriter();
         stringWriter.append("{\n");
@@ -51,6 +63,11 @@ public class CreateurDeFichierSortieJSON {
         return stringWriter.toString();
     }
 
+    /**
+     * @param objetAModifier est l'objet JSON contenant les information destinées à la sortie.
+     * @param fichierDeSortie le chemin du fichier ou les information de sortie seront sauvegardées.
+     * @throws IOException si le fichier de sortie est innaccessible.
+     */
     public static void sauvegarderFicherResultat(JSONObject objetAModifier, String fichierDeSortie) throws IOException {
         String contenuJSON = miseEnPageFichierSortie(objetAModifier);
         FileWriter file = new FileWriter(fichierDeSortie);
@@ -59,6 +76,9 @@ public class CreateurDeFichierSortieJSON {
         file.close();
     }
 
+    /**
+     * @return lòbjet JSON qui sera modifier puis utiliser pour ecrire le fichier de sortie.
+     */
     public static JSONObject initialisationDuFichierSortie() {
         JSONObject objetPourSortie = new JSONObject();
         objetPourSortie.put("complet", false);

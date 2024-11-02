@@ -23,21 +23,21 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
     public int comptabiliserHeuresTotalesDeActivite(Activite activite) throws Exception {
         int heuresComptabilisees = 0;
         if ( estPrincipaleEtValide( activite ) ) {
-            heuresComptabilisees = Math.max( activite.getHeures(), HEURES_MAX_PAR_JOUR);
+            heuresComptabilisees = Math.min( activite.getHeures(), HEURES_MAX_PAR_JOUR);
         }
         return heuresComptabilisees;
     }
     public int comptabiliserHeuresTotalesDeCours(Activite activite) throws Exception {
         int heuresComptabilisees = 0;
         if ( activite.getCategorie().equalsIgnoreCase("cours") ) {
-            heuresComptabilisees = Math.max( activite.getHeures(), HEURES_MAX_PAR_JOUR);
+            heuresComptabilisees = Math.min( activite.getHeures(), HEURES_MAX_PAR_JOUR);
         }
         return heuresComptabilisees;
     }
     public int comptabiliserHeuresTotalesDeConference(Activite activite) throws Exception {
         int heuresComptabilisees = 0;
         if ( activite.getCategorie().equalsIgnoreCase("conférence") ) {
-            heuresComptabilisees = Math.max( activite.getHeures(), HEURES_MAX_PAR_JOUR);
+            heuresComptabilisees = Math.min( activite.getHeures(), HEURES_MAX_PAR_JOUR);
         }
         return heuresComptabilisees;
     }

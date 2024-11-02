@@ -2,12 +2,15 @@ import org.json.simple.JSONObject;
 import org.json.simple.parser.ParseException;
 import java.io.IOException;
 
+/**
+ * La classe Avtivité est une classe concu pour maintenir les activités de formation continue se trouvant
+ * dans le formulaire analysé sous forme dòbjet facilement accessible.
+ */
 class Activite{
     protected String description;
     protected String categorie;
     protected int heures;
     protected String date;
-
 
     public Activite(String description, String categorie, int heures, String date) {
         this.description = description;
@@ -18,7 +21,6 @@ class Activite{
 
     public Activite() {}
 
-    //geters
     public String getDate(){
         return date;
     }
@@ -33,8 +35,11 @@ class Activite{
     }
 }
 
+/**
+ * La classe FormulaireEntrant est une classe servant a maintenir les informations retrouvé dans le formulaire en
+ * cours d'analyse sous forme d'objet facilement accessible.
+ */
 public class FormulaireEntrant{
-    //getters
     private String numeroDePermis;
     private String cycle;
     private int heuresTransferees;
@@ -59,15 +64,15 @@ public class FormulaireEntrant{
     public Activite[] getAllActivite(){
         return activites;
     }
-    public String getOrdre() {
-        return ordre;
-    }
-
 
 //Constructeur de la classe, qui lit et parse le fichier JSON donné en entrée.
-    public void formulaireEntrantInit(String entree) throws IOException, ParseException {
-        JSONObject formulaireEntrant = LecteurDeFichierEntreeJSON.initialisationDuFichierEntree(entree);
-//En utilisant la classe du parseur. On fait l'initialisation des attributs initiaux en lisant les données du fichier JSON.
+    /**
+     * @param cheminDuFichierEntree le chemin pour accéder au formulaire à analyser.
+     * @throws IOException si le fichier n'est pas accessible.
+     * @throws ParseException si le fichier ne respecte pas le format JSON correctement.
+     */
+    public void formulaireEntrantInit(String cheminDuFichierEntree) throws IOException, ParseException {
+        JSONObject formulaireEntrant = LecteurDeFichierEntreeJSON.initialisationDuFichierEntree(cheminDuFichierEntree);
         this.numeroDePermis = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "numero_de_permis");
         this.cycle = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "cycle");
         this.heuresTransferees = Integer.parseInt(LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "heures_transferees_du_cycle_precedent"));
@@ -85,6 +90,11 @@ public class FormulaireEntrant{
 
         }
     }
+
+    public String getOrdre() {
+        return ordre;
+    }
+
 
 
 }
