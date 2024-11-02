@@ -54,7 +54,7 @@ public class Utilitaire {
     protected static boolean estUnDossiergeologues(String fichierEntrant) throws IOException, ParseException {
         FormulaireEntrant formulaireEntrant = new FormulaireEntrant();
         formulaireEntrant.formulaireEntrantInit(fichierEntrant);
-        return formulaireEntrant.getOrdre().equalsIgnoreCase("Geologues".trim());
+        return formulaireEntrant.getOrdre().equalsIgnoreCase("Géologues".trim());
     }
 
     protected static boolean estUnDossierpsychologues(String fichierEntrant) throws IOException, ParseException {

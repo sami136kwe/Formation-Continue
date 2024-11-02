@@ -1,6 +1,8 @@
 import java.time.LocalDate;
 
 public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire {
+    private static final String ANNEE_MINIMUM_DU_CYCLE_2021_2024 = "2021";
+    private static final String ANNEE_MAXIMUM_DU_CYCLE_2021_2024 = "2024";
 
     private static final int HEURES_DE_COURS_REQUISE = 22;
     private static final int HEURES_DE_PROJET_RECHERCHE_REQUISE = 3;
@@ -15,6 +17,24 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
     private int heuresDeCours;
     private int heuresDeProjetRecherche;
     private int heuresDeGroupeDiscussion;
+
+
+
+    @Override
+    protected boolean validerLeCycle() throws Exception {
+        String cycle = formulaireEntrant.getCycle();
+        if (!cycleEstValide()) {
+            formulaireSortant.ajouterErreur("Le cycle " + cycle + " n'est pas valide. Seul le cycle '2021-2024' est supporté.");
+            return false;
+        }
+        return true;
+    }
+
+    protected boolean cycleEstValide() {
+        return (ANNEE_MINIMUM_DU_CYCLE_2021_2024.equals(formulaireEntrant.getCycle().split("-")[0]) &&
+                ANNEE_MAXIMUM_DU_CYCLE_2021_2024.equals(formulaireEntrant.getCycle().split("-")[1]));
+    }
+
 
     @Override
     public void initialisationDuVerificateur(String entree) throws Exception {
