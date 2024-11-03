@@ -19,7 +19,7 @@ public class FormulaireSortant{
     }
 
 
-    public void ecrireLesResultatAuFichier(String fichierDeSortie) throws IOException, ParseException {
+    public void ecrireLesResultatAuFichier(String fichierDeSortie) throws IOException {
         if (erreurs.isEmpty()) {
             sortieDesResultats.put("complet", true);
         } else {

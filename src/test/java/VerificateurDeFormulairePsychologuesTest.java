@@ -14,10 +14,10 @@ class VerificateurDeFormulairePsychologuesTest {
         formulaireSortant = new FormulaireSortant();
 
         // Initialiser les objets pour le test
-        formulaireEntrant.formulaireEntrantInit("input.json");
+        formulaireEntrant.formulaireEntrantInit("src/main/resources/input.json");
         verificateur.formulaireEntrant = formulaireEntrant;
         verificateur.formulaireSortant = formulaireSortant;
-        verificateur.initialisationDuVerificateur("input.json");
+        verificateur.initialisationDuVerificateur("src/main/resources/input.json");
     }
 
     @Test

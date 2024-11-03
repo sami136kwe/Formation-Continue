@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class FormulaireSortantTest {
     @AfterEach
     void tearDown() {
-        File outputFile = new File("output.json");
+        File outputFile = new File("src/main/resources/output.json");
         if (outputFile.exists()) {
             outputFile.delete();
         }
