@@ -5,10 +5,10 @@ import java.io.IOException;
 public class Utilitaire {
 
 
-    /**
-     * Cette méthode a pour but de comparer des strings qui se trouvent dans le fichier JSON aux données des tableaux
-     * ACTIVITES_PRINCIPALES_ACCEPTEES et LISTE_DES_ACTIVITEES_ACCEPTEES qui se trouvent dans la classe Verificateur de Formulaire.
-     * */
+/**
+ * Cette méthode a pour but de comparer des strings qui se trouvent dans le fichier JSON aux données des tableaux
+ * ACTIVITES_PRINCIPALES_ACCEPTEES et LISTE_DES_ACTIVITEES_ACCEPTEES qui se trouvent dans la classe Verificateur de Formulaire.
+ * */
     public static boolean comparerStringEtTableau(String string, String[] tableauDeString) {
         boolean estValide = false;
 
@@ -26,17 +26,17 @@ public class Utilitaire {
 
         if ( estUnDossierarchitectes(fichierEntrant) ) {
 
-//            verificateurCree = new VerificateurFormulaireArchitectes();
+            verificateurCree = new VerificateurFormulaireArchitectes();
         }
 
-        else if ( estUnDossiergeologues(fichierEntrant) ) {
+        else if ( estUnDossiergeologues() ) {
 
-            verificateurCree = new VerificateurDeFormulaireGeologues();
+//            verificateurCree = new VerificateurDeFormulaireGeologues();
         }
 
         else if ( estUnDossierpsychologues(fichierEntrant) ) {
 
-//            verificateurCree = new VerificateurDeFormulairePsychologues();
+            verificateurCree = new VerificateurDeFormulairePsychologues();
         }
 
         verificateurCree.cheminDuFichierEntrant = fichierEntrant;
@@ -51,10 +51,9 @@ public class Utilitaire {
         return formulaireEntrant.getOrdre().equalsIgnoreCase("Architectes".trim());
     }
 
-    protected static boolean estUnDossiergeologues(String fichierEntrant) throws IOException, ParseException {
-        FormulaireEntrant formulaireEntrant = new FormulaireEntrant();
-        formulaireEntrant.formulaireEntrantInit(fichierEntrant);
-        return formulaireEntrant.getOrdre().equalsIgnoreCase("Géologues".trim());
+    protected static boolean estUnDossiergeologues(){
+
+        return false;
     }
 
     protected static boolean estUnDossierpsychologues(String fichierEntrant) throws IOException, ParseException {
@@ -63,10 +62,10 @@ public class Utilitaire {
         return formulaireEntrant.getOrdre().equalsIgnoreCase("Psychologues");
     }
 
-    /**
-     * * Cette méthode a pour but de comparer un caractère qui se trouve dans le fichier json à tous les caractères du tableau lettresPermises.
-     * Elle est utilisée pour valider les numéros des permis
-     */
+ /**
+  * * Cette méthode a pour but de comparer un caractère qui se trouve dans le fichier json à tous les caractères du tableau lettresPermises.
+  * Elle est utilisée pour valider les numéros des permis
+  */
     public static boolean comparerCharEtTableau(char character, char[] tableauDeChar) {
         boolean estValide = false;
         for (char c : tableauDeChar) {

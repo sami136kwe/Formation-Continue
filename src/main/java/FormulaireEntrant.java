@@ -36,13 +36,13 @@ class Activite{
 public class FormulaireEntrant{
     //getters
     private String numeroDePermis;
-    private String cycle;
+    String cycle;
     private int heuresTransferees;
     private int nombreDactivites;
-    private Activite[] activites;
+    Activite[] activites;
     private String ordre;
 
-    //    retoune les variables du fichier json
+//    retoune les variables du fichier json
     public String getCycle(){
         return cycle;
     }
@@ -64,7 +64,7 @@ public class FormulaireEntrant{
     }
 
 
-    //Constructeur de la classe, qui lit et parse le fichier JSON donné en entrée.
+//Constructeur de la classe, qui lit et parse le fichier JSON donné en entrée.
     public void formulaireEntrantInit(String entree) throws IOException, ParseException {
         JSONObject formulaireEntrant = LecteurDeFichierEntreeJSON.initialisationDuFichierEntree(entree);
 //En utilisant la classe du parseur. On fait l'initialisation des attributs initiaux en lisant les données du fichier JSON.
@@ -88,4 +88,3 @@ public class FormulaireEntrant{
 
 
 }
-

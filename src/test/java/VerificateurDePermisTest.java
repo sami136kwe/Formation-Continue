@@ -5,7 +5,8 @@ import static org.junit.jupiter.api.Assertions.*;
 class VerificateurDePermisTest {
 
     public static final int NOMBRE_DE_CHARACTERE_DANS_LE_NUMEROS_DE_PERMIS = 5;
-    public VerificateurDeFormulaire verificateurDeFormulaire = new VerificateurDeFormulaire();
+    // TODO fix le formulaire pour charger le bon type
+    public VerificateurDeFormulaire verificateurDeFormulaire = new VerificateurDeFormulairePsychologues();
     public String numeroDePermis;
     public FormulaireSortant sortie = verificateurDeFormulaire.formulaireSortant;
 

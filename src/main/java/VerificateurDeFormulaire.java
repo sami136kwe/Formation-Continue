@@ -28,6 +28,7 @@ public abstract class VerificateurDeFormulaire {
 
     public String cheminDuFichierEntrant;
     public String cheminDuFichierSortant;
+
     public FormulaireEntrant formulaireEntrant;
     public FormulaireSortant formulaireSortant;
     protected String    ANNEE_MINUMUM_DU_CYCLE = "";
@@ -92,7 +93,7 @@ public abstract class VerificateurDeFormulaire {
         if (!cycleEstValide()) {
             for( String erreur : formulaireSortant.erreurs)
                 if(!(erreur.equalsIgnoreCase("Le cycle " + formulaireEntrant.getCycle() +
-                        " n'est pas valide"))){
+                                                       " n'est pas valide"))){
                     formulaireSortant.ajouterErreur("Le cycle " + formulaireEntrant.getCycle() + " n'est pas valide");
                 }
         }
@@ -215,6 +216,13 @@ public abstract class VerificateurDeFormulaire {
             formulaireSortant.ajouterErreur(ERREUR_HEURES_REPORTEES_ELEVEES);
         }
     }
+    void inserrerErreurHeureJournalieres(Activite activite) {
+        if (activite.getHeures() < HEURES_MAX_PAR_JOUR) {
+            formulaireSortant.ajouterErreur("L'activité " + activite.description +
+                    " dépasse la limite de 10 heures)");
+        }
+    }
+
 
     private void verificationDesHeuresTotales(){
         if(heuresCumulees < heuresMinimumPourLeCycle){
