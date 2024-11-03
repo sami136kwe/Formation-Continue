@@ -1,30 +1,18 @@
 {
     "numero_de_permis": "A0001",
-    "cycle": "2018-2020",
+    "cycle": "2023-2025",
     "heures_transferees_du_cycle_precedent": 2,
-    "ordre": "Architectes",
+    "ordre": "architectes",
     "activites": [
         {
             "description": "Cours sur la déontologie",
             "categorie": "cours",
-            "heures": 10,
+            "heures": 14,
             "date": "2024-03-20"
         },
         {
             "description": "Séminaire sur l'architecture contemporaine",
-            "categorie": "conférence",
-            "heures": 10,
-            "date": "2024-01-09"
-        },
-        {
-            "description": "Séminaire sur l'architecture contemporaine",
-            "categorie": "conférence",
-            "heures": 10,
-            "date": "2024-01-08"
-        },
-        {
-            "description": "Séminaire sur l'architecture contemporaine",
-            "categorie": "conférence",
+            "categorie": "séminaire",
             "heures": 10,
             "date": "2024-01-07"
         },
@@ -37,44 +25,14 @@
         {
             "description": "Participation à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
             "categorie": "groupe de discussion",
-            "heures": 2,
+            "heures": 6,
             "date": "2024-04-01"
         },
         {
             "description": "Visite d'établissements architecturaux",
-            "categorie": "cours",
-            "heures": 10,
-            "date": "2024-02-03"
-        },
-        {
-            "description": "Visite d'établissements architecturaux",
-            "categorie": "cours",
-            "heures": 10,
+            "categorie": "voyage",
+            "heures": 2,
             "date": "2024-02-02"
-        },
-        {
-            "description": "Visite d'établissements architecturaux",
-            "categorie": "cours",
-            "heures": 10,
-            "date": "2024-02-07"
-        },
-        {
-            "description": "Visite d'établissements architecturaux",
-            "categorie": "cours",
-            "heures": 10,
-            "date": "2024-02-06"
-        },
-        {
-            "description": "Visite d'établissements architecturaux",
-            "categorie": "cours",
-            "heures": 10,
-            "date": "2024-02-05"
-        },
-        {
-            "description": "Visite d'établissements architecturaux",
-            "categorie": "cours",
-            "heures": 10,
-            "date": "2024-02-04"
         }
     ]
 }

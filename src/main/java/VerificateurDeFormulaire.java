@@ -28,6 +28,7 @@ public abstract class VerificateurDeFormulaire {
 
     public String cheminDuFichierEntrant;
     public String cheminDuFichierSortant;
+
     public FormulaireEntrant formulaireEntrant;
     public FormulaireSortant formulaireSortant;
     protected String    ANNEE_MINUMUM_DU_CYCLE = "";

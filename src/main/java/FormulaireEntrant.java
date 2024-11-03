@@ -36,10 +36,10 @@ class Activite{
 public class FormulaireEntrant{
     //getters
     private String numeroDePermis;
-    private String cycle;
+    String cycle;
     private int heuresTransferees;
     private int nombreDactivites;
-    private Activite[] activites;
+    Activite[] activites;
     private String ordre;
 
 //    retoune les variables du fichier json

@@ -1,8 +1,9 @@
 {
   "complet": false,
   "erreurs": [
-    "L'activité Rédaction pour le magazine Architecture moderne n'est pas incluse dans le cycle courrant.  Elle sera ignorée.",
-    "L'activité Participation à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans n'est pas incluse dans le cycle courrant.  Elle sera ignorée.",
-    "Il manque 42 heures de formation pour compléter le cycle."
+    "L'activité Visite d'établissements architecturaux est dans une catégorie non reconnue. Elle sera ignoree.",
+    "Un minimum de 42 heures de formation est requis pour les architectes",
+    "Un minimum de 42 heures de formation est requis pour les architectes",
+    "Il manque 30 heures de formation pour compléter le cycle."
   ]
 }
