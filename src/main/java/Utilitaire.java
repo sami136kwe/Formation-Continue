@@ -45,18 +45,17 @@ public class Utilitaire {
         return verificateurCree;
     }
 
-    protected static boolean estUnDossierarchitectes(String fichierEntrant) throws IOException, ParseException {
-        FormulaireEntrant formulaireEntrant = new FormulaireEntrant();
-        formulaireEntrant.formulaireEntrantInit(fichierEntrant);
-        return formulaireEntrant.getOrdre().equalsIgnoreCase("Architectes".trim());
-    }
+   protected static boolean estUnDossierarchitectes(String fichierEntrant) throws IOException, ParseException {
+       FormulaireEntrant formulaireEntrant = new FormulaireEntrant();
+       formulaireEntrant.formulaireEntrantInit(fichierEntrant);
+       return formulaireEntrant.getOrdre().equalsIgnoreCase("Architectes".trim());
+   }
 
     protected static boolean estUnDossiergeologues(String fichierEntrant) throws IOException, ParseException {
         FormulaireEntrant formulaireEntrant = new FormulaireEntrant();
         formulaireEntrant.formulaireEntrantInit(fichierEntrant);
         return formulaireEntrant.getOrdre().equalsIgnoreCase("Géologues");
     }
-
     protected static boolean estUnDossierpsychologues(String fichierEntrant) throws IOException, ParseException {
         FormulaireEntrant formulaireEntrant = new FormulaireEntrant();
         formulaireEntrant.formulaireEntrantInit(fichierEntrant);

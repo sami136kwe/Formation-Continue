@@ -85,15 +85,19 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
         }
     }
 
-    @Override
-    public void verificationDesHeuresActivitesPrincipales() {
-      for (Activite activite : formulaireEntrant.getAllActivite()) {
+   @Override
+public void verificationDesHeuresActivitesPrincipales() {
+    boolean heuresMinimumVerifiees = false;
+    for (Activite activite : formulaireEntrant.getAllActivite()) {
         if (estUneActivitePrincipale(activite) && verifierDateActivite(activite)) {
-            verifierHeuresMinimumArchitectes(activite.getHeures());
+            if (!heuresMinimumVerifiees) {
+                verifierHeuresMinimumArchitectes(activite.getHeures());
+                heuresMinimumVerifiees = true;
+            }
             inserrerErreurHeureJournalieres(activite);
         }
-      }
     }
+}
 
     public void verifierHeuresMinimumArchitectes (int heuresCumulees){
         if (heuresCumulees < HEURES_MINIMUM_POUR_LE_CYCLE) {
