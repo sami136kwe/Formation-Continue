@@ -15,7 +15,7 @@ Le projet utilise une branche principale et des branches temporaires pour les fo
 - **add-order-field-and-validator** : Branche pour l’ajout du champ `ordre` et les fonctionnalités pour les architectes.
 - **fonctionnalites** : Branche pour la fonctionnalité géologues.
 - **architectes** : Branche pour ajouter des méthodes, tests et corrections pour les architectes.
-- **json-parser-separation** : Branche créée pour la séparation du parseur JSON en deux classes suivant le principe de responsabilité unique (SRP).
+- **updatejsonreader** : Branche créée pour la séparation du parseur JSON en deux classes suivant le principe de responsabilité unique (SRP).
 
 ## 2. Workflow de Développement
 
