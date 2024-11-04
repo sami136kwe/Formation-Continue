@@ -19,6 +19,18 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
         DATE_MAXIMUM_ACCEPTE     = LocalDate.of(2025,01,01);
         heuresMinimumPourLeCycle = 90;
     }
+    protected boolean validerLeCycle() throws Exception {
+        String cycle = formulaireEntrant.getCycle();
+        if (!cycleEstValide()) {
+            formulaireSortant.ajouterErreur("Le cycle " + cycle + " n'est pas valide.");
+            return false;
+        }
+        return true;
+    }
+    protected boolean cycleEstValide() {
+        return (ANNEE_MINUMUM_DU_CYCLE.equals(formulaireEntrant.getCycle().split("-")[0]) &&
+                ANNEE_MAXIMUM_DU_CYCLE.equals(formulaireEntrant.getCycle().split("-")[1]));
+    }
 
     public int comptabiliserHeuresTotalesDeActivite(Activite activite) throws Exception {
         int heuresComptabilisees = 0;

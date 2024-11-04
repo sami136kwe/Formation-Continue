@@ -7,9 +7,7 @@
         <option value="$PROJECT_DIR$/pom.xml" />
       </list>
     </option>
-  </component>
-  <component name="PDMPlugin">
-    <option name="skipTestSources" value="false" />
+    <option name="workspaceImportForciblyTurnedOn" value="true" />
   </component>
   <component name="PDMPlugin">
     <option name="skipTestSources" value="false" />

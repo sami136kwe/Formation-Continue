@@ -16,11 +16,11 @@ public class VerificateurDePermis {
     }
     //Vérifie si la première lettre du permis est parmi les lettres permises.
     public static boolean estUneLettreDePermisValide(String numeroDePermis, FormulaireSortant sortie) {
-        char[] lettresPermises = { 'A', 'T', 'M', 'K'};
+        char[] lettresPermises = { 'A', 'R', 'S', 'Z'};
         boolean estValide = Utilitaire.comparerCharEtTableau(numeroDePermis.charAt(0), lettresPermises);
         if(!estValide){
             sortie.ajouterErreur("le numero de permis " + numeroDePermis + " est invalide. Un numero valide doit" +
-                    "debuter par la lettre A, T, M ou K");
+                    "debuter par la lettre A, R, S ou Z");
         }
         return estValide;
     }
@@ -29,7 +29,7 @@ public class VerificateurDePermis {
         boolean estValide = Utilitaire.contientSeulementDesNombres(numeroDuPermis.substring(1));
         if(!estValide){
             sortie.ajouterErreur("le numero de permis " + numeroDuPermis + " est invalide. Un numero valide doit" +
-                    "debuter par la lettre A, T, M ou K, suivis de 5 chiffres entre 0 et 9");
+                    "debuter par la lettre A, R, S ou Z, suivis de 4 chiffres entre 0 et 9");
         }
         return estValide;
     }
