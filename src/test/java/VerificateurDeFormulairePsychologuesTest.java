@@ -14,10 +14,10 @@ class VerificateurDeFormulairePsychologuesTest {
         formulaireSortant = new FormulaireSortant();
 
         // Initialiser les objets pour le test
-        formulaireEntrant.formulaireEntrantInit("src/main/resources/input.json");
+        formulaireEntrant.formulaireEntrantInit("src/main/Ressources/input.json");
         verificateur.formulaireEntrant = formulaireEntrant;
         verificateur.formulaireSortant = formulaireSortant;
-        verificateur.initialisationDuVerificateur("src/main/resources/input.json");
+        verificateur.initialisationDuVerificateur("src/main/Ressources/input.json");
     }
 
     @Test
@@ -52,7 +52,7 @@ class VerificateurDeFormulairePsychologuesTest {
     void verificationDesHeuresActivitesPrincipales() throws Exception {
         verificateur.verificationDesHeuresActivitesPrincipales();
         assertTrue(formulaireSortant.erreurs.isEmpty(), "La liste d'erreurs est vide");
-        assertEquals(85, verificateur.heuresCumulees, "Le nombre total d'heures comptabilisées est incorrect.");
+        assertEquals(24, verificateur.heuresCumulees, "Le nombre total d'heures comptabilisées est incorrect.");
 
     }
 }
