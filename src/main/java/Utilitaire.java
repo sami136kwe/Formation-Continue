@@ -29,9 +29,9 @@ public class Utilitaire {
             verificateurCree = new VerificateurFormulaireArchitectes();
         }
 
-        else if ( estUnDossiergeologues() ) {
+        else if ( estUnDossiergeologues(fichierEntrant) ) {
 
-//            verificateurCree = new VerificateurDeFormulaireGeologues();
+            verificateurCree = new VerificateurDeFormulaireGeologues();
         }
 
         else if ( estUnDossierpsychologues(fichierEntrant) ) {
@@ -51,9 +51,10 @@ public class Utilitaire {
         return formulaireEntrant.getOrdre().equalsIgnoreCase("Architectes".trim());
     }
 
-    protected static boolean estUnDossiergeologues(){
-
-        return false;
+    protected static boolean estUnDossiergeologues(String fichierEntrant) throws IOException, ParseException {
+        FormulaireEntrant formulaireEntrant = new FormulaireEntrant();
+        formulaireEntrant.formulaireEntrantInit(fichierEntrant);
+        return formulaireEntrant.getOrdre().equalsIgnoreCase("Géologues");
     }
 
     protected static boolean estUnDossierpsychologues(String fichierEntrant) throws IOException, ParseException {
