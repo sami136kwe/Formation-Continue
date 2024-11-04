@@ -14,8 +14,8 @@ Le projet utilise une branche principale et des branches temporaires pour les fo
 - **psychologue** : Branche de fonctionnalité dédiée aux tâches et ajouts requis pour les psychologues.
 - **add-order-field-and-validator** : Branche pour l’ajout du champ `ordre` et les fonctionnalités pour les architectes.
 - **fonctionnalites** : Branche pour la fonctionnalité géologues.
-- **architectes** : Branche pour ajouter des méthodes, tests et corrections pour les architectes.
-- **json-parser-separation** : Branche créée pour la séparation du parseur JSON en deux classes suivant le principe de responsabilité unique (SRP).
+- **architectes** : Branche pour ajouter des méthodes, tests et corrections pour les architectes
+- **updatejsonreader** : Branche créée pour la séparation du parseur JSON en deux classes suivant le principe de responsabilité unique (SRP).
 
 ## 2. Workflow de Développement
 
