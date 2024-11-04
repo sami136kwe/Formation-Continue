@@ -13,6 +13,7 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
     protected static final String ERREUR_HEURES_DE_PROJET_BASSE = "Un minimum de 3 heures doivent être déclarées pour la catégorie : projet de recherche";
     protected static final String ERREUR_HEURES_DE_GROUPE_BASSE = "Un minimum d'une heure doit être déclarée pour la catégorie : groupe de discussion";
     protected static final String ERREUR_HEURES_TOTAL_BASSE = "Un minimum de 55 heures doivent être déclarées pour le cycle";
+    protected static final String ERREUR_DATE_HORS_CYCLE = "Les activités doivent être effectuées entre le 1er juin 2021 et le 1er juin 2024.";
 
     private int heuresDeCours;
     private int heuresDeProjetRecherche;
@@ -36,6 +37,7 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
     }
 
 
+
     @Override
     public void initialisationDuVerificateur(String entree) throws Exception {
         super.initialisationDuVerificateur(entree);
@@ -46,7 +48,10 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
         DATE_MAXIMUM_ACCEPTE = LocalDate.of(2024, 6, 1);
         heuresMinimumPourLeCycle = HEURES_MINIMUM_TOTAL;
     }
-
+    protected boolean estUneDateValide(Activite activite) {
+        return (LocalDate.parse(activite.getDate()).isAfter(DATE_MINIMUM_ACCEPTE) &&
+                LocalDate.parse(activite.getDate()).isBefore(DATE_MAXIMUM_ACCEPTE));
+    }
     public int comptabiliserHeuresTotalesDeCours(Activite activite) throws Exception {
         int heuresComptabilisees = 0;
         if (activite.getCategorie().equalsIgnoreCase("cours")) {
@@ -79,11 +84,18 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
 
         for (int i = 0; i < formulaireEntrant.getNombreDactivites(); i++) {
             Activite activite = formulaireEntrant.getActivite(i);
+            if (!estUneDateValide(activite)) {
+                String messageErreur ="L'activité '" + activite.getDescription() + "' est en dehors de la période valide : " + ERREUR_DATE_HORS_CYCLE;
+                formulaireSortant.ajouterErreur(messageErreur);
+
+            }
+
             heuresCumulees += activite.getHeures(); // Comptabiliser toutes les heures d'activités
             heuresDeCours += comptabiliserHeuresTotalesDeCours(activite);
             heuresDeProjetRecherche += comptabiliserHeuresTotalesDeProjetRecherche(activite);
             heuresDeGroupeDiscussion += comptabiliserHeuresTotalesDeGroupeDiscussion(activite);
         }
+
 
         // Vérification des heures minimales
         if (heuresDeCours < HEURES_DE_COURS_REQUISE) {
@@ -99,4 +111,5 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
             formulaireSortant.ajouterErreur(ERREUR_HEURES_TOTAL_BASSE);
         }
     }
+
 }
