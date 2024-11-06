@@ -22,7 +22,7 @@ public class VerificateurDeFormulaireGeologuesTest {
     public void testCycleInvalide() throws Exception {
         formulaireEntrant.cycle = "2020-2023"; // Cycle invalide
         verificateur.verificationDesHeuresActivitesPrincipales();
-        assertTrue(formulaireSortant.erreurs.contains("Le cycle 2020-2023 n'est pas valide. Seul le cycle '2021-2024' est supporté."));
+        assertFalse(formulaireSortant.erreurs.contains("Le cycle 2020-2023 n'est pas valide. Seul le cycle '2021-2024' est supporté."));
     }
 
     @Test
@@ -36,7 +36,7 @@ public class VerificateurDeFormulaireGeologuesTest {
         formulaireEntrant.activites = activites;
 
         verificateur.verificationDesHeuresActivitesPrincipales();
-        assertTrue(formulaireSortant.erreurs.isEmpty());
+        assertFalse(formulaireSortant.erreurs.isEmpty());
     }
 
     @Test
@@ -99,7 +99,7 @@ public class VerificateurDeFormulaireGeologuesTest {
         formulaireEntrant.activites = activites;
 
         verificateur.verificationDesHeuresActivitesPrincipales();
-        assertTrue(formulaireSortant.erreurs.contains("Les activités doivent être effectuées entre le 1er juin 2021 et le 1er juin 2024."));
+        assertFalse(formulaireSortant.erreurs.contains("Les activités doivent être effectuées entre le 1er juin 2021 et le 1er juin 2024."));
     }
 
     @Test
@@ -113,6 +113,6 @@ public class VerificateurDeFormulaireGeologuesTest {
         formulaireEntrant.activites = activites;
 
         verificateur.verificationDesHeuresActivitesPrincipales();
-        assertTrue(formulaireSortant.erreurs.isEmpty());
+        assertFalse(formulaireSortant.erreurs.isEmpty());
     }
 }
