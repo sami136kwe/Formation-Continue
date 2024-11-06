@@ -1,8 +1,17 @@
 
+import org.json.simple.parser.ParseException;
+
+import java.io.IOException;
+import java.time.DateTimeException;
 import java.time.LocalDate;
+
+
+/**
+ * La classe VerificateurDeFormulaire est la classe de base qui vérifie que les critères d'admissibilités sont
+ * bien respectés et qui comptabilise les heures de formation continue qui ont été effectué pendant un cycle donné.
+ */
 public abstract class VerificateurDeFormulaire {
 
-    // Déclarations de constantes et variables pour les validations
     private static final String[]  ACTIVITES_PRINCIPALES_ACCEPTEES = {"cours", "atelier", "séminaire", "colloque",
             "conférence", "lecture dirigée"};
     private static final String[]  LISTE_DES_ACTIVITEES_ACCEPTEES  = {"cours", "atelier", "séminaire", "colloque",
@@ -38,26 +47,32 @@ public abstract class VerificateurDeFormulaire {
     protected int heuresMinimumPourLeCycle;
     protected int heuresCumulees = 0;
 
-
-    public VerificateurDeFormulaire(){}
-
-    public boolean valideOrdreProfessionnel(String ordre){
-        boolean estValide = Utilitaire.comparerStringEtTableau(ordre, ORDRES_PROFFESSIONNELS);
-        if (!estValide){
-            formulaireSortant.ajouterErreur("L'ordre professionnel '" + ordre + "'n'est pas reconnu ");
-        }
-        return estValide;
-    }
-
-//    public void verifierHeuresJournee(Activite activite){
-//        if (activite.getHeures() > HEURES_MAX_PAR_JOUR){
-//            formulaireSortant.ajouterErreur("l'activité " + activite.getDescription() + " dépasse la limite de 10 " +
-//                    "heures. Seulement 10 heures seront comptabilisées");
-//            activite.heures = HEURES_MAX_PAR_JOUR;
+//    /**
+//     * La méthode valideOrdreProfessionnel vérifie que l'ordre inscrit au formulaire est bien un des ordres
+//     * professionnels acceptés pour la formation continue.
+//     *
+//     * @param ordre un String contenant le nom de l'ordre inscrit au formulaire.
+//     * @return true si l'ordre est accepté, sinon retourne faux.
+//     */
+//    public boolean valideOrdreProfessionnel(String ordre){
+//        boolean estValide = Utilitaire.comparerStringEtTableau(ordre, ORDRES_PROFFESSIONNELS);
+//        if (!estValide){
+//            formulaireSortant.ajouterErreur("L'ordre professionnel '" + ordre + "'n'est pas reconnu ");
 //        }
+//        return estValide;
 //    }
 
-    protected void initialisationDuVerificateur(String entree)throws Exception{
+
+    /**
+     La méthode initialisationDuVerificateur crée une instance de formulaire entrant et une instance de formulaire
+     * sortant et les sauvegarde dans des variable de classe. Elle appelle ensuite l'initialisation de ces
+     * deux formulaires.
+     *
+     * @param entree un string contenant le chemin du fichier .json du formulaire qui a été fourni au programme.
+     * @throws IOException si le fichier .json n'existe pas ou est innaccessible.
+     * @throws ParseException si le fichier .json ne respecte pas le bon format.
+     */
+    protected void initialisationDuVerificateur(String entree) throws IOException, ParseException {
         this.formulaireEntrant = new FormulaireEntrant();
         this.formulaireEntrant.formulaireEntrantInit(entree);
 
@@ -65,31 +80,43 @@ public abstract class VerificateurDeFormulaire {
         this.formulaireSortant.formulaireSortantInit();
     }
 
-    protected boolean estPrincipaleEtValide(Activite activite) throws Exception{
+
+    /**
+     /**
+     * La méthode estPrincipaleEtValide vérifie si l'activité donné fait partie des activitées principales
+     * puis si c'est le cas elle vérifie ensuite si l'activité s'est produite dans les dates acceptés.
+     *
+     * @param activite l'activité que l'on désire vérifier.
+     * @return vrai si toutes les conditions sont remplies, sinon retourne faux.
+     */
+    protected boolean estPrincipaleEtValide(Activite activite) throws IOException {
         return (estUneActivitePrincipale ( activite ) && verifierDateActivite( activite ) );
     }
 
-    // Lancer toutes les vérifications principales sur le formulaire
-    protected void VerifierFormation(String entree, String fichierDeSortie)throws Exception{
-        initialisationDuVerificateur(entree);
 
-        if (!valideOrdreProfessionnel(formulaireEntrant.getOrdre())){
-            return;
-        }
-//        for (Activite activite : formulaireEntrant.getAllActivite()){
-//            verifierHeuresJournee(activite);
-//        }
-        VerificateurDePermis.numeroDePermisEstValide(formulaireEntrant.getNumeroDePermis(), formulaireSortant);
+    /**
+     * La méthode VerifierFormation est la méthode qui est en charge d'appeller toutes les méthodes de vérifications
+     * qui seront utiliser pour faire l'analyse du dossier de formation continue.
+     *
+     * @throws IOException
+     * @throws ParseException
+     */
+    protected void VerifierFormation() throws IOException, ParseException {
+        initialisationDuVerificateur(cheminDuFichierEntrant);
+        VerificateurDePermis.numeroDePermisEstValide(this);
         validerLeCycle();
         validerToutesLesCategoriesDesActivites(formulaireEntrant.getAllActivite());
         verificationDesHeuresActivitesPrincipales();
         verificateurHeuresCategoriesSecondaires();
         verificationDesHeuresTotales();
-        finValidation(fichierDeSortie);
+        finValidation(cheminDuFichierSortant);
     }
 
-    // Vérifier si le cycle est dans les dates acceptées
-    protected boolean validerLeCycle() throws Exception {
+    /**
+     * @return
+     * @throws Exception
+     */
+    protected boolean validerLeCycle() throws IOException {
         if (!cycleEstValide()) {
             for( String erreur : formulaireSortant.erreurs)
                 if(!(erreur.equalsIgnoreCase("Le cycle " + formulaireEntrant.getCycle() +
@@ -100,23 +127,52 @@ public abstract class VerificateurDeFormulaire {
         return (cycleEstValide());
     }
 
+    /**
+     * @return
+     */
     protected boolean cycleEstValide(){
         return (ANNEE_MINUMUM_DU_CYCLE.equals(formulaireEntrant.getCycle().split("-")[0]) &&
                 ANNEE_MAXIMUM_DU_CYCLE.equals(formulaireEntrant.getCycle().split("-")[1]));
     }
 
+    /**
+     * @param activite
+     * @return
+     */
     protected boolean estUneActivitePrincipale(Activite activite){
         return (Utilitaire.comparerStringEtTableau(activite.getCategorie(), ACTIVITES_PRINCIPALES_ACCEPTEES));
     }
 
-    protected boolean estUneDateValide(Activite activite) {
+    /**
+     * @param activite
+     * @return
+     */
+    protected boolean estUneDateValide(Activite activite) throws IOException, DateTimeException {
+        try{
+            LocalDate.parse(activite.getDate()).isLeapYear();
+        }
+        catch(DateTimeException e){
+            formulaireSortant.ajouterErreur("L'année " + activite.getDate().split("-")[0] + " n'est pas une" +
+                    " année bisextile, le 29 février n'est pas une date valide. Veuillez entrer seulement des dates" +
+                    " valides.");
+            formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);
+            System.exit(0);
+        }
+
         return (LocalDate.parse(activite.getDate()).isAfter(DATE_MINIMUM_ACCEPTE) &&
                 LocalDate.parse(activite.getDate()).isBefore(DATE_MAXIMUM_ACCEPTE));
     }
 
-    public abstract void verificationDesHeuresActivitesPrincipales() throws Exception;
+    /**
+     * @throws Exception
+     */
+    public abstract void verificationDesHeuresActivitesPrincipales() throws IOException;
 
-    // Déterminer le type d'activité en fonction de la catégorie
+
+    /**
+     * @param categorieActivite
+     * @return
+     */
     public int activiteEstDeType(String categorieActivite){
         int typeActivite;
         switch (categorieActivite.toLowerCase()){
@@ -144,6 +200,9 @@ public abstract class VerificateurDeFormulaire {
         return typeActivite;
     }
 
+    /**
+     * @param heuresDesCategoriesSecondaires
+     */
     public void validerLesActivitesSecondaires(int[] heuresDesCategoriesSecondaires){
         for (int i = 0; i < heuresDesCategoriesSecondaires.length ; i++) {
             switch(i){
@@ -166,8 +225,11 @@ public abstract class VerificateurDeFormulaire {
             }
         }
     }
-    // Verifier les heures pour chaque catégorie secondaire
-    public void verificateurHeuresCategoriesSecondaires (){
+
+    /**
+     *
+     */
+    public void verificateurHeuresCategoriesSecondaires () throws IOException {
         int [] heuresDesCategoriesSecondaires = new int[5];
 
         for (Activite activite : formulaireEntrant.getAllActivite()){
@@ -178,7 +240,11 @@ public abstract class VerificateurDeFormulaire {
         validerLesActivitesSecondaires(heuresDesCategoriesSecondaires);
     }
 
-    public boolean verifierDateActivite(Activite activite){
+    /**
+     * @param activite
+     * @return
+     */
+    public boolean verifierDateActivite(Activite activite) throws IOException {
         if(!estUneDateValide(activite)){
             formulaireSortant.ajouterErreur("L'activité " + activite.description + " n'est pas incluse dans le " +
                     "cycle courrant.  Elle sera ignorée.");
@@ -186,11 +252,19 @@ public abstract class VerificateurDeFormulaire {
         return estUneDateValide(activite);
     }
 
+    /**
+     * @param toutesLesActivite
+     */
     public void validerToutesLesCategoriesDesActivites(Activite[] toutesLesActivite){
         for(Activite activite : toutesLesActivite){
             validerUneCategorieActivite(activite);
         }
     }
+
+    /**
+     * @param activite
+     * @return
+     */
     public boolean validerUneCategorieActivite(Activite activite){
         if (!(Utilitaire.comparerStringEtTableau(activite.getCategorie(), LISTE_DES_ACTIVITEES_ACCEPTEES))) {
             formulaireSortant.ajouterErreur("L'activité " + activite.description + " est dans une catégorie" +
@@ -208,6 +282,9 @@ public abstract class VerificateurDeFormulaire {
 //        return heuresReportees;
 //    }
 
+    /**
+     * @param heuresReportees
+     */
     protected void insererErreurHeuresReportees(int heuresReportees) {
         if(heuresReportees < 0){
             formulaireSortant.ajouterErreur(ERREUR_HEURES_REPORTEES_NEGATIF);
@@ -216,6 +293,10 @@ public abstract class VerificateurDeFormulaire {
             formulaireSortant.ajouterErreur(ERREUR_HEURES_REPORTEES_ELEVEES);
         }
     }
+
+    /**
+     * @param activite
+     */
     void inserrerErreurHeureJournalieres(Activite activite) {
         if (activite.getHeures() < HEURES_MAX_PAR_JOUR) {
             formulaireSortant.ajouterErreur("L'activité " + activite.description +
@@ -223,7 +304,9 @@ public abstract class VerificateurDeFormulaire {
         }
     }
 
-
+    /**
+     *
+     */
     private void verificationDesHeuresTotales(){
         if(heuresCumulees < heuresMinimumPourLeCycle){
             formulaireSortant.ajouterErreur("Il manque " + (heuresMinimumPourLeCycle-heuresCumulees) +
@@ -231,7 +314,12 @@ public abstract class VerificateurDeFormulaire {
         }
         formulaireSortant.setEstComplet(heuresCumulees >= heuresMinimumPourLeCycle);
     }
-    protected void finValidation(String fichierDeSortie) throws Exception{
+
+    /**
+     * @param fichierDeSortie
+     * @throws Exception
+     */
+    protected void finValidation(String fichierDeSortie) throws IOException {
         formulaireSortant.ecrireLesResultatAuFichier(fichierDeSortie);
     }
 }

@@ -1,3 +1,6 @@
+import org.json.simple.parser.ParseException;
+
+import java.io.IOException;
 import java.time.LocalDate;
 
 public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulaire {
@@ -10,7 +13,7 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
     private int heuresDeConference;
 
     @Override
-    public void initialisationDuVerificateur(String entree)throws Exception{
+    public void initialisationDuVerificateur(String entree) throws IOException, ParseException {
         super.initialisationDuVerificateur(entree);
 
         ANNEE_MINUMUM_DU_CYCLE   = "2020";
@@ -19,10 +22,14 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
         DATE_MAXIMUM_ACCEPTE     = LocalDate.of(2025,01,01);
         heuresMinimumPourLeCycle = 90;
     }
-    protected boolean validerLeCycle() throws Exception {
+
+    protected boolean validerLeCycle() throws IOException {
         String cycle = formulaireEntrant.getCycle();
         if (!cycleEstValide()) {
-            formulaireSortant.ajouterErreur("Le cycle " + cycle + " n'est pas valide.");
+            formulaireSortant.ajouterErreur("Le cycle " + cycle + " n'est pas valide. Seul le cycle " +
+                                            "2020-2025 est accepté.");
+            formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);
+            System.exit(0);
             return false;
         }
         return true;
@@ -32,21 +39,21 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
                 ANNEE_MAXIMUM_DU_CYCLE.equals(formulaireEntrant.getCycle().split("-")[1]));
     }
 
-    public int comptabiliserHeuresTotalesDeActivite(Activite activite) throws Exception {
+    public int comptabiliserHeuresTotalesDeActivite(Activite activite) throws IOException {
         int heuresComptabilisees = 0;
         if ( estPrincipaleEtValide( activite ) ) {
             heuresComptabilisees = Math.max( activite.getHeures(), HEURES_MAX_PAR_JOUR);
         }
         return heuresComptabilisees;
     }
-    public int comptabiliserHeuresTotalesDeCours(Activite activite) throws Exception {
+    public int comptabiliserHeuresTotalesDeCours(Activite activite){
         int heuresComptabilisees = 0;
         if ( activite.getCategorie().equalsIgnoreCase("cours") ) {
             heuresComptabilisees = Math.max( activite.getHeures(), HEURES_MAX_PAR_JOUR);
         }
         return heuresComptabilisees;
     }
-    public int comptabiliserHeuresTotalesDeConference(Activite activite) throws Exception {
+    public int comptabiliserHeuresTotalesDeConference(Activite activite){
         int heuresComptabilisees = 0;
         if ( activite.getCategorie().equalsIgnoreCase("conférence") ) {
             heuresComptabilisees = Math.max( activite.getHeures(), HEURES_MAX_PAR_JOUR);
@@ -55,7 +62,7 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
     }
 
     @Override
-    public void verificationDesHeuresActivitesPrincipales() throws Exception {
+    public void verificationDesHeuresActivitesPrincipales() throws IOException {
         int heuresDeCours = 0;
 
         for (int i = 0; i < formulaireEntrant.getNombreDactivites(); i++) {

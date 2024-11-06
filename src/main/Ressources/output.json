@@ -2,7 +2,6 @@
   "complet": false,
   "erreurs": [
     "L'activité Visite d'établissements architecturaux est dans une catégorie non reconnue. Elle sera ignoree.",
-    "Un minimum de 42 heures de formation est requis pour les architectes",
-    "Il manque 30 heures de formation pour compléter le cycle."
+    "L'année 2023 n'est pas une année bisextile, le 29 février n'est pas une date valide. Veuillez entrer seulement des dates valides."
   ]
 }

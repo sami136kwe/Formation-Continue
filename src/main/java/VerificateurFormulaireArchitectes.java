@@ -1,3 +1,6 @@
+import org.json.simple.parser.ParseException;
+
+import java.io.IOException;
 import java.time.LocalDate;
 
 public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire {
@@ -21,7 +24,7 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
     private static final int HEURES_MINIMUM_POUR_LE_CYCLE = 42;
 
 
-    private boolean validerCycle2018_2020() throws Exception {
+    private boolean validerCycle2018_2020() throws IOException {
         if(formulaireEntrant.getCycle().split("-")[0].equals(ANNEE_MINUMUM_DU_CYCLE_2018_2020) &&
                 formulaireEntrant.getCycle().split("-")[1].equals(ANNEE_MAXIMUM_DU_CYCLE_2018_2020)){
             assignerDatesDebutEtFinDuCycle2018_2020();
@@ -36,7 +39,7 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
         DATE_MAXIMUM_ACCEPTE     = FIN_CYCLE_2018_2020;
     }
 
-    private boolean validerCycle2020_2022() throws Exception {
+    private boolean validerCycle2020_2022() throws IOException {
         if(formulaireEntrant.getCycle().split("-")[0].equals(ANNEE_MINUMUM_DU_CYCLE_2020_2022) &&
                 formulaireEntrant.getCycle().split("-")[1].equals(ANNEE_MAXIMUM_DU_CYCLE_2020_2022)){
             assignerDatesDebutEtFinDuCycle2020_2022();
@@ -66,7 +69,7 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
         DATE_MAXIMUM_ACCEPTE     = FIN_CYCLE_2023_2025;
     }
 
-    protected void initialisationDuCycle() throws Exception {
+    protected void initialisationDuCycle() throws IOException {
         validerCycle2018_2020();
         validerCycle2020_2022();
         validerCycle2023_2025();
@@ -74,7 +77,7 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
     }
 
     @Override
-    public void initialisationDuVerificateur(String entree)throws Exception{
+    public void initialisationDuVerificateur(String entree) throws IOException, ParseException {
         super.initialisationDuVerificateur(entree);
         initialisationDuCycle();
         if (!validerLeCycle()){
@@ -86,7 +89,7 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
     }
 
    @Override
-public void verificationDesHeuresActivitesPrincipales() {
+public void verificationDesHeuresActivitesPrincipales() throws IOException {
     boolean heuresMinimumVerifiees = false;
     for (Activite activite : formulaireEntrant.getAllActivite()) {
         if (estUneActivitePrincipale(activite) && verifierDateActivite(activite)) {
@@ -104,6 +107,5 @@ public void verificationDesHeuresActivitesPrincipales() {
             formulaireSortant.ajouterErreur("Un minimum de 42 heures de formation " +
                     "est requis pour les architectes");
         }
-
    }
 }

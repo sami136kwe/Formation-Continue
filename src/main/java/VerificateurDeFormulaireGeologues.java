@@ -1,3 +1,6 @@
+import org.json.simple.parser.ParseException;
+
+import java.io.IOException;
 import java.time.LocalDate;
 
 public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire {
@@ -22,7 +25,7 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
 
 
     @Override
-    protected boolean validerLeCycle() throws Exception {
+    protected boolean validerLeCycle(){
         String cycle = formulaireEntrant.getCycle();
         if (!cycleEstValide()) {
             formulaireSortant.ajouterErreur("Le cycle " + cycle + " n'est pas valide. Seul le cycle '2021-2024' est supporté.");
@@ -36,10 +39,8 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
                 ANNEE_MAXIMUM_DU_CYCLE_2021_2024.equals(formulaireEntrant.getCycle().split("-")[1]));
     }
 
-
-
     @Override
-    public void initialisationDuVerificateur(String entree) throws Exception {
+    public void initialisationDuVerificateur(String entree) throws IOException, ParseException {
         super.initialisationDuVerificateur(entree);
 
         ANNEE_MINUMUM_DU_CYCLE = "2021";
@@ -52,7 +53,7 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
         return (LocalDate.parse(activite.getDate()).isAfter(DATE_MINIMUM_ACCEPTE) &&
                 LocalDate.parse(activite.getDate()).isBefore(DATE_MAXIMUM_ACCEPTE));
     }
-    public int comptabiliserHeuresTotalesDeCours(Activite activite) throws Exception {
+    public int comptabiliserHeuresTotalesDeCours(Activite activite){
         int heuresComptabilisees = 0;
         if (activite.getCategorie().equalsIgnoreCase("cours")) {
             heuresComptabilisees += activite.getHeures();
@@ -60,7 +61,7 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
         return heuresComptabilisees;
     }
 
-    public int comptabiliserHeuresTotalesDeProjetRecherche(Activite activite) throws Exception {
+    public int comptabiliserHeuresTotalesDeProjetRecherche(Activite activite){
         int heuresComptabilisees = 0;
         if (activite.getCategorie().equalsIgnoreCase("projet de recherche")) {
             heuresComptabilisees += activite.getHeures();
@@ -68,7 +69,7 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
         return heuresComptabilisees;
     }
 
-    public int comptabiliserHeuresTotalesDeGroupeDiscussion(Activite activite) throws Exception {
+    public int comptabiliserHeuresTotalesDeGroupeDiscussion(Activite activite){
         int heuresComptabilisees = 0;
         if (activite.getCategorie().equalsIgnoreCase("groupe de discussion")) {
             heuresComptabilisees += activite.getHeures();
@@ -77,7 +78,7 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
     }
 
     @Override
-    public void verificationDesHeuresActivitesPrincipales() throws Exception {
+    public void verificationDesHeuresActivitesPrincipales(){
         heuresDeCours = 0;
         heuresDeProjetRecherche = 0;
         heuresDeGroupeDiscussion = 0;
@@ -87,7 +88,6 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
             if (!estUneDateValide(activite)) {
                 String messageErreur ="L'activité '" + activite.getDescription() + "' est en dehors de la période valide : " + ERREUR_DATE_HORS_CYCLE;
                 formulaireSortant.ajouterErreur(messageErreur);
-
             }
 
             heuresCumulees += activite.getHeures(); // Comptabiliser toutes les heures d'activités

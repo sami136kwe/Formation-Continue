@@ -9,7 +9,7 @@ public class FormationContinue {
 
         VerificateurDeFormulaire verificateur = Utilitaire.CreateurDeFormulaire(fichiers[0], fichiers[1]);
 
-        verificateur.VerifierFormation(fichiers[0], fichiers[1]);
+        verificateur.VerifierFormation();
 
     }
 }
