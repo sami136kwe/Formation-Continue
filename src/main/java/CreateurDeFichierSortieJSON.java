@@ -32,7 +32,7 @@ public class CreateurDeFichierSortieJSON {
         }
     }
 
-    private static String miseEnPageFichierSortie(JSONObject objetAModifier) {
+    protected static String miseEnPageFichierSortie(JSONObject objetAModifier) {
         StringWriter stringWriter = new StringWriter();
         stringWriter.append("{\n");
         stringWriter.append("  \"complet\": ").append(objetAModifier.get("complet").toString()).append(",\n");
