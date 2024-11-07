@@ -2,6 +2,7 @@ import org.json.simple.parser.ParseException;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulaire {
 
@@ -20,7 +21,6 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
         ANNEE_MAXIMUM_DU_CYCLE   = "2025";
         DATE_MINIMUM_ACCEPTE     = LocalDate.of(2020,01,01);
         DATE_MAXIMUM_ACCEPTE     = LocalDate.of(2025,01,01);
-        heuresMinimumPourLeCycle = 90;
     }
 
     protected boolean validerLeCycle() throws IOException {
@@ -41,9 +41,9 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
 
     public int comptabiliserHeuresTotalesDeActivite(Activite activite) throws IOException {
         int heuresComptabilisees = 0;
-        if ( estPrincipaleEtValide( activite ) ) {
-            heuresComptabilisees = Math.max( activite.getHeures(), HEURES_MAX_PAR_JOUR);
-        }
+
+        heuresComptabilisees = Math.max( activite.getHeures(), HEURES_MAX_PAR_JOUR);
+
         return heuresComptabilisees;
     }
     public int comptabiliserHeuresTotalesDeCours(Activite activite){
@@ -62,7 +62,7 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
     }
 
     @Override
-    public void verificationDesHeuresActivitesPrincipales() throws IOException {
+    public void verificationDesHeures(ArrayList<Activite> listeDesActivites) throws IOException {
         int heuresDeCours = 0;
 
         for (int i = 0; i < formulaireEntrant.getNombreDactivites(); i++) {

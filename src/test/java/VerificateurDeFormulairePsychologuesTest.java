@@ -49,8 +49,8 @@ class VerificateurDeFormulairePsychologuesTest {
     }
 
     @Test
-    void verificationDesHeuresActivitesPrincipales() throws Exception {
-        verificateur.verificationDesHeuresActivitesPrincipales();
+    void verificationDesHeures() throws Exception {
+        verificateur.verificationDesHeures();
         assertTrue(formulaireSortant.erreurs.isEmpty(), "La liste d'erreurs est vide");
         assertEquals(24, verificateur.heuresCumulees, "Le nombre total d'heures comptabilisées est incorrect.");
 

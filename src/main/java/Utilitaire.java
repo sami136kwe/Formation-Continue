@@ -21,7 +21,7 @@ public class Utilitaire {
         boolean estValide = false;
 
         for (int i = 0; i < tableauDeString.length; i++) {
-            if (tableauDeString[i].equalsIgnoreCase(string)) {
+            if (tableauDeString[i].trim().equalsIgnoreCase(string.trim())) {
                 estValide = true;
             }
         }
@@ -49,7 +49,6 @@ public class Utilitaire {
 
         verificateurCree.cheminDuFichierEntrant = fichierEntrant;
         verificateurCree.cheminDuFichierSortant = fichierSortant;
-
 
         return verificateurCree;
     }

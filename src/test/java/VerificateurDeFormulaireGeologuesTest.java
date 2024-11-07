@@ -21,7 +21,7 @@ public class VerificateurDeFormulaireGeologuesTest {
     @Test
     public void testCycleInvalide() throws Exception {
         formulaireEntrant.cycle = "2020-2023"; // Cycle invalide
-        verificateur.verificationDesHeuresActivitesPrincipales();
+        verificateur.verificationDesHeures();
         assertTrue(formulaireSortant.erreurs.contains("Le cycle 2020-2023 n'est pas valide. Seul le cycle '2021-2024' est supporté."));
     }
 
@@ -35,7 +35,7 @@ public class VerificateurDeFormulaireGeologuesTest {
         activites[3] = new Activite("Groupe de discussion 1", "groupe de discussion", 1, "2022-01-01");
         formulaireEntrant.activites = activites;
 
-        verificateur.verificationDesHeuresActivitesPrincipales();
+        verificateur.verificationDesHeures();
         assertTrue(formulaireSortant.erreurs.isEmpty());
     }
 
@@ -48,7 +48,7 @@ public class VerificateurDeFormulaireGeologuesTest {
         activites[2] = new Activite("Groupe de discussion 1", "groupe de discussion", 1, "2022-01-01");
         formulaireEntrant.activites = activites;
 
-        verificateur.verificationDesHeuresActivitesPrincipales();
+        verificateur.verificationDesHeures();
         assertTrue(formulaireSortant.erreurs.contains(VerificateurDeFormulaireGeologues.ERREUR_HEURES_DE_COURS_BASSE));
     }
 
@@ -61,7 +61,7 @@ public class VerificateurDeFormulaireGeologuesTest {
         activites[2] = new Activite("Groupe de discussion 1", "groupe de discussion", 1, "2022-01-01");
         formulaireEntrant.activites = activites;
 
-        verificateur.verificationDesHeuresActivitesPrincipales();
+        verificateur.verificationDesHeures();
         assertTrue(formulaireSortant.erreurs.contains(VerificateurDeFormulaireGeologues.ERREUR_HEURES_DE_PROJET_BASSE));
     }
 
@@ -73,7 +73,7 @@ public class VerificateurDeFormulaireGeologuesTest {
         activites[1] = new Activite("Projet de recherche", "projet de recherche", 30, "2023-01-01");
         formulaireEntrant.activites = activites;
 
-        verificateur.verificationDesHeuresActivitesPrincipales();
+        verificateur.verificationDesHeures();
         assertTrue(formulaireSortant.erreurs.contains(VerificateurDeFormulaireGeologues.ERREUR_HEURES_DE_GROUPE_BASSE));
     }
 
@@ -86,7 +86,7 @@ public class VerificateurDeFormulaireGeologuesTest {
         activites[2] = new Activite("Groupe de discussion 1", "groupe de discussion", 1, "2022-01-01");
         formulaireEntrant.activites = activites;
 
-        verificateur.verificationDesHeuresActivitesPrincipales();
+        verificateur.verificationDesHeures();
         assertTrue(formulaireSortant.erreurs.contains(VerificateurDeFormulaireGeologues.ERREUR_HEURES_TOTAL_BASSE));
     }
 
@@ -98,7 +98,7 @@ public class VerificateurDeFormulaireGeologuesTest {
         activites[1] = new Activite("Cours 2", "cours", 20, "2023-01-01");
         formulaireEntrant.activites = activites;
 
-        verificateur.verificationDesHeuresActivitesPrincipales();
+        verificateur.verificationDesHeures();
         assertTrue(formulaireSortant.erreurs.contains("Les activités doivent être effectuées entre le 1er juin 2021 et le 1er juin 2024."));
     }
 
@@ -112,7 +112,7 @@ public class VerificateurDeFormulaireGeologuesTest {
         activites[3] = new Activite("Groupe de discussion 1", "groupe de discussion", 1, "2022-01-01");
         formulaireEntrant.activites = activites;
 
-        verificateur.verificationDesHeuresActivitesPrincipales();
+        verificateur.verificationDesHeures();
         assertTrue(formulaireSortant.erreurs.isEmpty());
     }
 }

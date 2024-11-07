@@ -28,7 +28,7 @@ class VerificateurFormulaireArchitectesTest {
 
 
     @Test
-    void testVerificationDesHeuresActivitesPrincipales() {
+    void testVerificationDesHeures() {
     }
 
 
