@@ -1,4 +1,3 @@
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -10,11 +9,6 @@ class FormationContinueTest {
     @BeforeEach
     void setUp() {
         fichiers = new String[2];
-    }
-    @AfterEach
-    void tearDown (){
-        fichiers = null;
-
     }
 
     private boolean estValide(String[] fichiers) {

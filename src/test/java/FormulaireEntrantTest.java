@@ -1,69 +1,88 @@
-//import org.junit.jupiter.api.BeforeEach;
-//import org.junit.jupiter.api.Test;
-//import org.mockito.Mockito;
-//import org.json.simple.JSONObject;
-//
-//import java.io.IOException;
-//import java.text.ParseException;
-//
-//import static org.junit.jupiter.api.Assertions.*;
-//import static org.mockito.Mockito.*;
-//
-//class FormulaireEntrantTest {
-//
-//    private FormulaireEntrant formulaireEntrant;
-//    private JSONObject mockJsonObject;
-//
-//    @BeforeEach
-//    void setUp() {
-//        formulaireEntrant = new FormulaireEntrant();
-//        mockJsonObject = mock(JSONObject.class);
-//    }
-//
-//    @Test
-//    void testFormulaireEntrantInit() throws IOException, ParseException {
-//        // Mock the static methods of LecteurDeFichierEntreeJSON
-//        mockStatic(LecteurDeFichierEntreeJSON.class);
-//
-//        when(LecteurDeFichierEntreeJSON.initialisationDuFichierEntree(anyString())).thenReturn(mockJsonObject);
-//        when(LecteurDeFichierEntreeJSON.getAttributEntree(mockJsonObject, "numero_de_permis")).thenReturn("123456");
-//        when(LecteurDeFichierEntreeJSON.getAttributEntree(mockJsonObject, "cycle")).thenReturn("2021-2023");
-//        when(LecteurDeFichierEntreeJSON.getAttributEntree(mockJsonObject, "heures_transferees_du_cycle_precedent")).thenReturn("10");
-//        when(LecteurDeFichierEntreeJSON.getNombreActivite(mockJsonObject)).thenReturn(2);
-//        when(LecteurDeFichierEntreeJSON.getAttributEntree(mockJsonObject, "ordre")).thenReturn("ordre1");
-//
-//        when(LecteurDeFichierEntreeJSON.getAttributEntree(mockJsonObject, 0, "description")).thenReturn("Description 1");
-//        when(LecteurDeFichierEntreeJSON.getAttributEntree(mockJsonObject, 0, "categorie")).thenReturn("Categorie 1");
-//        when(LecteurDeFichierEntreeJSON.getAttributEntree(mockJsonObject, 0, "heures")).thenReturn("5");
-//        when(LecteurDeFichierEntreeJSON.getAttributEntree(mockJsonObject, 0, "date")).thenReturn("2021-01-01");
-//
-//        when(LecteurDeFichierEntreeJSON.getAttributEntree(mockJsonObject, 1, "description")).thenReturn("Description 2");
-//        when(LecteurDeFichierEntreeJSON.getAttributEntree(mockJsonObject, 1, "categorie")).thenReturn("Categorie 2");
-//        when(LecteurDeFichierEntreeJSON.getAttributEntree(mockJsonObject, 1, "heures")).thenReturn("3");
-//        when(LecteurDeFichierEntreeJSON.getAttributEntree(mockJsonObject, 1, "date")).thenReturn("2021-02-01");
-//
-//        // Initialize the object
-//        formulaireEntrant.formulaireEntrantInit("dummyPath");
-//
-//        // Assertions
-//        assertEquals("123456", formulaireEntrant.getNumeroDePermis());
-//        assertEquals("2021-2023", formulaireEntrant.getCycle());
-//        assertEquals(10, formulaireEntrant.getheuresTransferees());
-//        assertEquals(2, formulaireEntrant.getNombreDactivites());
-//        assertEquals("ordre1", formulaireEntrant.getOrdre());
-//
-//        Activite[] activites = formulaireEntrant.getAllActivite();
-//        assertNotNull(activites);
-//        assertEquals(2, activites.length);
-//
-//        assertEquals("Description 1", activites[0].description);
-//        assertEquals("Categorie 1", activites[0].categorie);
-//        assertEquals(5, activites[0].heures);
-//        assertEquals("2021-01-01", activites[0].date);
-//
-//        assertEquals("Description 2", activites[1].description);
-//        assertEquals("Categorie 2", activites[1].categorie);
-//        assertEquals(3, activites[1].heures);
-//        assertEquals("2021-02-01", activites[1].date);
-//    }
-//}
+import org.json.simple.JSONObject;
+import org.json.simple.parser.ParseException;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+import java.io.IOException;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import org.json.simple.JSONArray;
+import java.io.FileWriter;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+
+class FormulaireEntrantTest {
+
+    private FormulaireEntrant formulaireEntrant;
+    private Path tempJsonFile;
+
+    @BeforeEach
+    void setUp() throws IOException, ParseException {
+        // Create a temporary JSON file with mock data
+        tempJsonFile = Files.createTempFile("test_formulaire", ".json");
+
+        // JSON structure with mock data
+        JSONObject mockJsonData = new JSONObject();
+        mockJsonData.put("numero_de_permis", "A2345");
+        mockJsonData.put("cycle", "2022-2024");
+        mockJsonData.put("heures_transferees_du_cycle_precedent", "10");
+        mockJsonData.put("ordre", "SomeOrdre");
+
+        // Array of mock activities
+        JSONArray activites = new JSONArray();
+        for (int i = 0; i < 2; i++) {
+            JSONObject activity = new JSONObject();
+            activity.put("description", "Description " + i);
+            activity.put("categorie", "Categorie " + i);
+            activity.put("heures", String.valueOf(5 + i));
+            activity.put("date", "2024-01-0" + (i + 1));
+            activites.add(activity);
+        }
+        mockJsonData.put("activites", activites);
+
+        // Write the mock data to the temporary file
+        try (FileWriter writer = new FileWriter(tempJsonFile.toFile())) {
+            writer.write(mockJsonData.toJSONString());
+        }
+
+        // Initialize FormulaireEntrant using the temporary JSON file path
+        formulaireEntrant = new FormulaireEntrant();
+        formulaireEntrant.formulaireEntrantInit(tempJsonFile.toString());
+    }
+
+    @Test
+    void testFormulaireEntrantInitialization() {
+        assertEquals("A2345", formulaireEntrant.getNumeroDePermis());
+        assertEquals("2022-2024", formulaireEntrant.getCycle());
+        assertEquals(10, formulaireEntrant.getheuresTransferees());
+        assertEquals(2, formulaireEntrant.getNombreDactivites());
+        assertEquals("SomeOrdre", formulaireEntrant.getOrdre());
+    }
+
+    @Test
+    void testGetActivite() {
+        Activite activite = formulaireEntrant.getActivite(0);
+        assertNotNull(activite);
+        assertEquals("Description 0", activite.getDescription());
+        assertEquals("Categorie 0", activite.getCategorie());
+        assertEquals(5, activite.getHeures());
+        assertEquals("2024-01-01", activite.getDate());
+    }
+
+    @Test
+    void testGetAllActivite() {
+        Activite[] activites = formulaireEntrant.getAllActivite();
+        assertNotNull(activites);
+        assertEquals(2, activites.length);
+
+        // Check the details of each activity
+        for (int i = 0; i < activites.length; i++) {
+            assertEquals("Description " + i, activites[i].getDescription());
+            assertEquals("Categorie " + i, activites[i].getCategorie());
+            assertEquals(5 + i, activites[i].getHeures());
+            assertEquals("2024-01-0" + (i + 1), activites[i].getDate());
+        }
+    }
+}
