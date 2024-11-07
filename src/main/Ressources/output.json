@@ -1,8 +1,7 @@
 {
   "complet": false,
   "erreurs": [
-    "L'activité Visite d'établissements architecturaux est dans une catégorie non reconnue. Elle sera ignoree.",
-    "Un minimum de 42 heures de formation est requis pour les architectes",
-    "Il manque 30 heures de formation pour compléter le cycle."
+    "Un minimum de 22 heures doivent être déclarées pour la catégorie : cours",
+    "Un minimum de 55 heures de formation est requis pour les géologues"
   ]
 }

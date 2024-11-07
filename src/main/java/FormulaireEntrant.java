@@ -1,14 +1,27 @@
 import org.json.simple.JSONObject;
 import org.json.simple.parser.ParseException;
 import java.io.IOException;
+import java.util.ArrayList;
 
+/**
+ * La classe Activite est une classe créé pour contenir les informations contenues dans une activité se trouvant
+ * au formulaire analysé.
+ */
 class Activite{
     protected String description;
     protected String categorie;
     protected int heures;
     protected String date;
 
-
+    /**
+     * Constructeur paramétrique de la classe Activité prenant toutes les données se retrouvant dans une activité.
+     *
+     * @param description est un String contenant une description de l'activité.
+     * @param categorie est un String contenant la catégorie à laquelle appartient l'activité et servira a valider
+     *                  les activités.
+     * @param heures est un int qui contient la durée en heure de l'activité en question.
+     * @param date est un string contenant la date à laquelle l'activité a été réalisée.
+     */
     public Activite(String description, String categorie, int heures, String date) {
         this.description = description;
         this.categorie = categorie;
@@ -16,9 +29,12 @@ class Activite{
         this.date = date;
     }
 
+    /**
+     * Constructeur vide pour la classe qui doit être créé, étant donné la création du constructeur paramétrique
+     * ci haut.
+     */
     public Activite() {}
 
-    //geters
     public String getDate(){
         return date;
     }
@@ -33,16 +49,19 @@ class Activite{
     }
 }
 
+/**
+ * La classe FormulaireEntrant est une classe Objet destiné a contenir toutes les informations qui se retrouve sur
+ * le formulaire de formation continue qui sera analyzé.
+ */
 public class FormulaireEntrant{
-    //getters
     private String numeroDePermis;
     String cycle;
     private int heuresTransferees;
     private int nombreDactivites;
-    Activite[] activites;
+    ArrayList<Activite> activites;
     private String ordre;
 
-//    retoune les variables du fichier json
+
     public String getCycle(){
         return cycle;
     }
@@ -54,9 +73,9 @@ public class FormulaireEntrant{
         return heuresTransferees;
     }
     public Activite getActivite(int index){
-        return activites[index];
+        return activites.get(index);
     }
-    public Activite[] getAllActivite(){
+    public ArrayList<Activite> getAllActivite(){
         return activites;
     }
     public String getOrdre() {
@@ -64,27 +83,43 @@ public class FormulaireEntrant{
     }
 
 
-//Constructeur de la classe, qui lit et parse le fichier JSON donné en entrée.
+    /**
+     * La méthode formulaireEntrantInit a pour but d'assigné les valeurs aux variables qui compose la classe en les
+     * lisant dans le formulaire .json fourni au programme.
+     *
+     * @param entree un string contenant le chemin du fichier .json du formulaire qui a été fourni au programme.
+     * @throws IOException si le fichier .json n'existe pas ou est innaccessible.
+     * @throws ParseException si le fichier .json ne respecte pas le bon format.
+     */
     public void formulaireEntrantInit(String entree) throws IOException, ParseException {
         JSONObject formulaireEntrant = LecteurDeFichierEntreeJSON.initialisationDuFichierEntree(entree);
-//En utilisant la classe du parseur. On fait l'initialisation des attributs initiaux en lisant les données du fichier JSON.
         this.numeroDePermis = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "numero_de_permis");
         this.cycle = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "cycle");
         this.heuresTransferees = Integer.parseInt(LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "heures_transferees_du_cycle_precedent"));
         this.nombreDactivites = LecteurDeFichierEntreeJSON.getNombreActivite(formulaireEntrant);
-        this.activites = new Activite[nombreDactivites];
+        this.activites = new ArrayList<Activite>(nombreDactivites);
         this.ordre = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "ordre");
-
-//En utilisant la classe du parseur. On fait l'initialisation des attributs de chaque activité en lisant à partir du fichier JSON.
-        for(int i = 0; i < nombreDactivites; i++){
-            activites[i] = new Activite();
-            activites[i].description = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, i, "description");
-            activites[i].categorie = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, i, "categorie");
-            activites[i].heures = Integer.parseInt(LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, i, "heures"));
-            activites[i].date = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, i, "date");
-
-        }
+        initializeActivites(formulaireEntrant);
     }
 
 
+    /**
+     * La classe initializeActivites va ajouter un objet Activite au formulaire entrant pour chaque activité
+     * retrouvé sur le formulaire analysé.
+     *
+     * @param formulaireEntrant est le JSONObject dans lequel se trouve les données provenant du formulaire de
+     *                          formation continue.
+     * @throws IOException si le fichier .json n'existe pas ou est innaccessible.
+     * @throws ParseException si le fichier .json ne respecte pas le bon format.
+     */
+    protected void initializeActivites(JSONObject formulaireEntrant) throws IOException, ParseException {
+        for(int i = 0; i < nombreDactivites; i++){
+            activites.add(new Activite());
+            activites.get(i).description = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, i, "description");
+            activites.get(i).categorie = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, i, "categorie");
+            activites.get(i).heures = Integer.parseInt(LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, i, "heures"));
+            activites.get(i).date = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, i, "date");
+
+        }
+    }
 }

@@ -1,4 +1,8 @@
+import org.json.simple.parser.ParseException;
+
+import java.io.IOException;
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire {
 
@@ -19,14 +23,32 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
     private static final LocalDate FIN_CYCLE_2018_2020 = LocalDate.of(2020, 7, 1);
 
     private static final int HEURES_MINIMUM_POUR_LE_CYCLE = 42;
+    private static final int HEURES_MAXIMUM_POUR_PRESENTATION = 23;
+    private static final int HEURES_MAXIMUM_POUR_GROUPE_DE_DISCUSSION = 17;
+    private static final int HEURES_MAXIMUM_POUR_PROJET_DE_RECHERCHE = 23;
+    private static final int HEURES_MAXIMUM_REDACTION_PROFESSIONNELLE = 17;
 
 
-    private boolean validerCycle2018_2020() throws Exception {
+    private static final int HEURES_MINIMUM_POUR_LES_ACTIVITES = 17;
+
+    private static final String    ERREUR_HEURES_REPORTEES_ELEVEES =  "Le nombre d'heures transférées ne peut pas " +
+            "dépasser 7. Seulement 7 heures seront " +
+            "comptabilisees pour le calcul";
+    private static final String    ERREUR_HEURES_REPORTEES_NEGATIF =  "Le nombre d'heures transférées ne peut pas " +
+            "être négatif.";
+    protected static final String  ERREUR_HEURES_MINIMUM_ACTIVITE =  "Un minimum de 17 heures doivent être " +
+            "déclarées pour les catégories suivantes : " +
+            "cours, atelier, séminaire, colloque, " +
+            "conférence, lecture dirigée. Le cycle est " +
+            "incomplet";
+
+
+    private boolean validerCycle2018_2020() throws IOException {
         if(formulaireEntrant.getCycle().split("-")[0].equals(ANNEE_MINUMUM_DU_CYCLE_2018_2020) &&
                 formulaireEntrant.getCycle().split("-")[1].equals(ANNEE_MAXIMUM_DU_CYCLE_2018_2020)){
             assignerDatesDebutEtFinDuCycle2018_2020();
         }
-        return validerLeCycle();
+        return cycleEstValide();
     }
 
     private void assignerDatesDebutEtFinDuCycle2018_2020(){
@@ -36,12 +58,12 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
         DATE_MAXIMUM_ACCEPTE     = FIN_CYCLE_2018_2020;
     }
 
-    private boolean validerCycle2020_2022() throws Exception {
+    private boolean validerCycle2020_2022(){
         if(formulaireEntrant.getCycle().split("-")[0].equals(ANNEE_MINUMUM_DU_CYCLE_2020_2022) &&
                 formulaireEntrant.getCycle().split("-")[1].equals(ANNEE_MAXIMUM_DU_CYCLE_2020_2022)){
             assignerDatesDebutEtFinDuCycle2020_2022();
         }
-        return validerLeCycle();
+        return cycleEstValide();
     }
 
     private void assignerDatesDebutEtFinDuCycle2020_2022(){
@@ -66,44 +88,111 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
         DATE_MAXIMUM_ACCEPTE     = FIN_CYCLE_2023_2025;
     }
 
-    protected void initialisationDuCycle() throws Exception {
-        validerCycle2018_2020();
-        validerCycle2020_2022();
-        validerCycle2023_2025();
-        heuresMinimumPourLeCycle = HEURES_MINIMUM_POUR_LE_CYCLE;
+    @Override
+    public void initialisationDuVerificateur(String entree) throws IOException, ParseException {
+        super.initialisationDuVerificateur(entree);
     }
 
     @Override
-    public void initialisationDuVerificateur(String entree)throws Exception{
-        super.initialisationDuVerificateur(entree);
-        initialisationDuCycle();
-        if (!validerLeCycle()){
-            formulaireSortant.ajouterErreur("Le cycle " + formulaireEntrant.getCycle() + " n'est pas valide");
-            System.out.println("Le cycle " + formulaireEntrant.getCycle() + " n'est pas valide");
+    protected boolean validerLeCycle() throws IOException {
+        if (!(validerCycle2018_2020() || validerCycle2020_2022() || validerCycle2023_2025())){
+            formulaireSortant.ajouterErreur("Le cycle " + formulaireEntrant.getCycle() + " n'est pas valide." +
+                                 "Seul les cycle 2018-2020, 2020-2022 et 2023-2025 sont valide en ce moment.");
             finValidation(cheminDuFichierSortant);
             System.exit(0);
         }
+        return validerCycle2018_2020() || validerCycle2020_2022() || validerCycle2023_2025();
     }
 
-   @Override
-public void verificationDesHeuresActivitesPrincipales() {
-    boolean heuresMinimumVerifiees = false;
-    for (Activite activite : formulaireEntrant.getAllActivite()) {
-        if (estUneActivitePrincipale(activite) && verifierDateActivite(activite)) {
-            if (!heuresMinimumVerifiees) {
-                verifierHeuresMinimumArchitectes(activite.getHeures());
-                heuresMinimumVerifiees = true;
-            }
-            inserrerErreurHeureJournalieres(activite);
+    /**
+     * @param heuresReportees
+     */
+    protected void insererErreurHeuresReportees(int heuresReportees) {
+        if(heuresReportees < 0){
+            formulaireSortant.ajouterErreur(ERREUR_HEURES_REPORTEES_NEGATIF);
+        }
+        else if(heuresReportees > 7){
+            formulaireSortant.ajouterErreur(ERREUR_HEURES_REPORTEES_ELEVEES);
         }
     }
-}
+    protected void insererErreurHeuresMinimum(int heuresComplete) {
+        formulaireSortant.ajouterErreur(ERREUR_HEURES_MINIMUM_ACTIVITE + " seulement " + heuresComplete + " ont été" +
+                                                                         " inscrite.");
+    }
+
+    protected int calculerLesHeuresReportes(int heuresTransferes) {
+        int heuresReportees = Math.min(heuresTransferes, 7);
+        heuresReportees = Math.max(heuresReportees, 0);
+        if ((heuresTransferes < 0) || (heuresTransferes > 7)) {
+            insererErreurHeuresReportees(heuresTransferes);
+            heuresReportees = 0;
+        }
+        return heuresReportees;
+    }
+
+    protected int CalculerHeuresAvecMinimum(ArrayList<Activite> listeDesActivites) {
+        int heuresMinimumCumulees = calculerLesHeuresReportes(formulaireEntrant.getheuresTransferees());
+        heuresMinimumCumulees += calculerHeuresCours(listeDesActivites);
+        heuresMinimumCumulees += calculerHeuresAtelier(listeDesActivites);
+        heuresMinimumCumulees += calculerHeuresSeminaire(listeDesActivites);
+        heuresMinimumCumulees += calculerHeuresCours(listeDesActivites);
+        heuresMinimumCumulees += calculerHeuresAtelier(listeDesActivites);
+        heuresMinimumCumulees += calculerHeuresSeminaire(listeDesActivites);
+        return heuresMinimumCumulees;
+    }
+
+    private boolean heuresAvecMinimumAtteint(int nombreHeure){
+        if(nombreHeure < HEURES_MINIMUM_POUR_LES_ACTIVITES){
+            insererErreurHeuresMinimum(nombreHeure);
+        }
+        return nombreHeure > HEURES_MINIMUM_POUR_LES_ACTIVITES;
+    }
+
+    @Override
+    public int calculerHeuresPresentation(ArrayList<Activite> listeDesActivites) {
+        return Math.min(super.calculerHeuresPresentation(listeDesActivites), HEURES_MAXIMUM_POUR_PRESENTATION);
+    }
+
+    @Override
+    public int calculerHeuresGroupeDeDiscussion(ArrayList<Activite> listeDesActivites) {
+        return Math.min(super.calculerHeuresGroupeDeDiscussion(listeDesActivites),
+                        HEURES_MAXIMUM_POUR_GROUPE_DE_DISCUSSION);
+    }
+
+    @Override
+    public int calculerHeuresProjetDeRecherche(ArrayList<Activite> listeDesActivites) {
+        return Math.min(super.calculerHeuresProjetDeRecherche(listeDesActivites),
+                        HEURES_MAXIMUM_POUR_PROJET_DE_RECHERCHE);
+    }
+
+    @Override
+    public int calculerHeuresRedactionProfessionnelle(ArrayList<Activite> listeDesActivites) {
+        return Math.min(super.calculerHeuresRedactionProfessionnelle(listeDesActivites),
+                        HEURES_MAXIMUM_REDACTION_PROFESSIONNELLE);
+    }
+
+    private int CalculelesHeuresAvecMaximum(ArrayList<Activite> listeDesActivites){
+        int heuresAvecMaximum = 0;
+        heuresAvecMaximum += calculerHeuresPresentation(listeDesActivites);
+        heuresAvecMaximum += calculerHeuresGroupeDeDiscussion(listeDesActivites);
+        heuresAvecMaximum += calculerHeuresProjetDeRecherche(listeDesActivites);
+        heuresAvecMaximum += calculerHeuresRedactionProfessionnelle(listeDesActivites);
+
+        return heuresAvecMaximum;
+    }
+
+    @Override
+    public void verificationDesHeures(ArrayList<Activite> listeDesActivites) throws IOException {
+        heuresCumulees += CalculerHeuresAvecMinimum(listeDesActivites);
+        heuresAvecMinimumAtteint(CalculerHeuresAvecMinimum(listeDesActivites));
+        heuresCumulees += CalculelesHeuresAvecMaximum(listeDesActivites);
+        verifierHeuresMinimumArchitectes (heuresCumulees);
+    }
 
     public void verifierHeuresMinimumArchitectes (int heuresCumulees){
         if (heuresCumulees < HEURES_MINIMUM_POUR_LE_CYCLE) {
             formulaireSortant.ajouterErreur("Un minimum de 42 heures de formation " +
                     "est requis pour les architectes");
         }
-
    }
 }
