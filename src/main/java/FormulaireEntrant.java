@@ -35,15 +35,30 @@ class Activite{
      */
     public Activite() {}
 
+    /**
+     * @return getter pour la variable date.
+     */
     public String getDate(){
         return date;
     }
+
+    /**
+     * @return getter pour la variable description.
+     */
     public String getDescription(){
         return description;
     }
+
+    /**
+     * @return getter pour la variable heures.
+     */
     public int getHeures(){
         return heures;
     }
+
+    /**
+     * @return getter pour la variable categorie.
+     */
     public String getCategorie(){
         return categorie;
     }
@@ -59,29 +74,58 @@ public class FormulaireEntrant{
     private int heuresTransferees;
     private int nombreDactivites;
     ArrayList<Activite> activites;
-    private String ordre;
+    private String ordreProfessionnel;
 
-
+    /**
+     * @return getter pour la variable cycle.
+     */
     public String getCycle(){
         return cycle;
     }
+
+    /**
+     * @return getter pour la variable numerosDePermis.
+     */
     public String getNumeroDePermis(){
         return numeroDePermis;
     }
+
+    /**
+     * @return getter pour la variable nombreDactivites
+     */
     public int getNombreDactivites() { return nombreDactivites; }
+
+    /**
+     * @return getter pour la variable heuresTransferees.
+     */
     public int getheuresTransferees(){
         return heuresTransferees;
     }
+
+    /**
+     * La méthode getActivite retourne lèactivité se trouvant a l'index sélectionné dans la liste d'activités
+     * inscrite au formulaire de formation continue.
+     *
+     * @param index le rang dans la liste de l'activité qui sera retourné.
+     * @return l'activité se trouvant au rang de l'index sélectionné.
+     */
     public Activite getActivite(int index){
         return activites.get(index);
     }
+
+    /**
+     * @return getter qui retourne une liste de toutes les activités
+     */
     public ArrayList<Activite> getAllActivite(){
         return activites;
     }
-    public String getOrdre() {
-        return ordre;
-    }
 
+    /**
+     * @return getter pour la variable ordreProfessionnel.
+     */
+    public String getOrdreProfessionnel() {
+        return ordreProfessionnel;
+    }
 
     /**
      * La méthode formulaireEntrantInit a pour but d'assigné les valeurs aux variables qui compose la classe en les
@@ -98,10 +142,9 @@ public class FormulaireEntrant{
         this.heuresTransferees = Integer.parseInt(LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "heures_transferees_du_cycle_precedent"));
         this.nombreDactivites = LecteurDeFichierEntreeJSON.getNombreActivite(formulaireEntrant);
         this.activites = new ArrayList<Activite>(nombreDactivites);
-        this.ordre = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "ordre");
+        this.ordreProfessionnel = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "ordre");
         initializeActivites(formulaireEntrant);
     }
-
 
     /**
      * La classe initializeActivites va ajouter un objet Activite au formulaire entrant pour chaque activité

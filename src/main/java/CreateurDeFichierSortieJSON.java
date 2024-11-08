@@ -11,14 +11,6 @@ import java.io.StringWriter;
  */
 public class CreateurDeFichierSortieJSON {
 
-    public void insererErreur(JSONObject objetAModifier, String erreur){
-        JSONArray erreurs = (JSONArray)objetAModifier.get("erreurs");
-        erreurs.add(erreur);
-    }
-    public void dossierEstComplet(JSONObject objetAModifier, boolean estComplet){
-        objetAModifier.put("complet", estComplet);
-    }
-
     /**
      * La méthode afficherResultats affiche à la console les informations qui se retrouvent sur le fichier
      * de sortie à la fin de l'analyse du dossier.
