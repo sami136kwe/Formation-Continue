@@ -11,6 +11,7 @@ import org.json.simple.JSONArray;
 import java.io.FileWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 
 
 class FormulaireEntrantTest {
@@ -73,11 +74,17 @@ class FormulaireEntrantTest {
 
     @Test
     void testGetAllActivite() {
-        Activite[] activites = formulaireEntrant.getAllActivite();
+        // Récupérer la liste d'activités à partir de FormulaireEntrant
+        ArrayList<Activite> activitesList = formulaireEntrant.getAllActivite();
+
+        // Convertir ArrayList en tableau
+        Activite[] activites = new Activite[activitesList.size()];
+        activites = activitesList.toArray(activites);
+
         assertNotNull(activites);
         assertEquals(2, activites.length);
 
-        // Check the details of each activity
+        // Vérifier les détails de chaque activité
         for (int i = 0; i < activites.length; i++) {
             assertEquals("Description " + i, activites[i].getDescription());
             assertEquals("Categorie " + i, activites[i].getCategorie());

@@ -5,9 +5,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -101,7 +99,7 @@ class LecteurDeFichierEntreeJSONTest {
             });
         }
 
-        // to do
+    // to do
 //         catch(FileNotFoundException e) {
 //            System.out.println("Input file not found. Please enter a valid JSON file.");
 //            System.exit(0);

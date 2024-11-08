@@ -119,3 +119,5 @@ class CreateurDeFichierSortieJSONTest {
         assertEquals(2, ((JSONArray) objetAModifier.get("erreurs")).size());
     }
 }
+
+//le reste des couverture est faite dans les test du `FormulaireSortant`
