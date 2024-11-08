@@ -12,17 +12,10 @@ import java.util.ArrayList;
  */
 public abstract class VerificateurDeFormulaire {
 
-    private static final String[]  ACTIVITES_PRINCIPALES_ACCEPTEES = {"cours", "atelier", "séminaire", "colloque",
-            "conférence", "lecture dirigée"};
     private static final String[]  LISTE_DES_ACTIVITEES_ACCEPTEES  = {"cours", "atelier", "séminaire", "colloque",
             "conférence", "lecture dirigée", "présentation",
             "groupe de discussion", "projet de recherche",
             "rédaction professionnelle"};
-    private static final int       HEURES_MAXIMUM_PRESENTATION     =  23;
-    private static final int       HEURES_MAXIMUM_GRP_DISCUSSION   =  17;
-    private static final int       HEURES_MAXIMUM_PROJET_RECHERCHE =  23;
-    private static final int       HEURES_MAXIMUM_REDACTION        =  17;
-
 
     private static final String [] ORDRES_PROFFESSIONNELS = {"architectes", "géologues", "psychologues"};
     protected static final int HEURES_MAX_PAR_JOUR = 10;
@@ -126,7 +119,8 @@ public abstract class VerificateurDeFormulaire {
         int heuresAtelier = 0;
         for( Activite activite : listeDesActivites){
             if ( activite.getCategorie().equalsIgnoreCase("atelier") ){
-                heuresAtelier += Math.min(activite.getHeures(), HEURES_MAX_PAR_JOUR) ;
+                heuresAtelier = activite.getHeures() > HEURES_MAX_PAR_JOUR ?
+                        inserrerErreurHeureJournalieres(activite) : heuresAtelier + activite.getHeures();
             }
         }
         return heuresAtelier;
@@ -135,7 +129,8 @@ public abstract class VerificateurDeFormulaire {
         int heuresSeminaire = 0;
         for( Activite activite : listeDesActivites){
             if ( activite.getCategorie().equalsIgnoreCase("séminaire") ){
-                heuresSeminaire += Math.min(activite.getHeures(), HEURES_MAX_PAR_JOUR) ;
+                heuresSeminaire = activite.getHeures() > HEURES_MAX_PAR_JOUR ?
+                        inserrerErreurHeureJournalieres(activite) : heuresSeminaire + activite.getHeures();
             }
         }
         return heuresSeminaire;
@@ -144,7 +139,8 @@ public abstract class VerificateurDeFormulaire {
         int heuresColloque = 0;
         for( Activite activite : listeDesActivites){
             if ( activite.getCategorie().equalsIgnoreCase("colloque") ){
-                heuresColloque += Math.min(activite.getHeures(), HEURES_MAX_PAR_JOUR) ;
+                heuresColloque = activite.getHeures() > HEURES_MAX_PAR_JOUR ?
+                        inserrerErreurHeureJournalieres(activite) : heuresColloque + activite.getHeures();
             }
         }
         return heuresColloque;
@@ -153,7 +149,8 @@ public abstract class VerificateurDeFormulaire {
         int heuresConference = 0;
         for( Activite activite : listeDesActivites){
             if ( activite.getCategorie().equalsIgnoreCase("conférence") ){
-                heuresConference += Math.min(activite.getHeures(), HEURES_MAX_PAR_JOUR) ;
+                heuresConference = activite.getHeures() > HEURES_MAX_PAR_JOUR ?
+                        inserrerErreurHeureJournalieres(activite) : heuresConference + activite.getHeures();
             }
         }
         return heuresConference;
@@ -162,7 +159,8 @@ public abstract class VerificateurDeFormulaire {
         int heuresLectureDirige = 0;
         for( Activite activite : listeDesActivites){
             if ( activite.getCategorie().equalsIgnoreCase("lecture dirigée") ){
-                heuresLectureDirige += Math.min(activite.getHeures(), HEURES_MAX_PAR_JOUR) ;
+                heuresLectureDirige = activite.getHeures() > HEURES_MAX_PAR_JOUR ?
+                        inserrerErreurHeureJournalieres(activite) : heuresLectureDirige + activite.getHeures();
             }
         }
         return heuresLectureDirige;
@@ -171,7 +169,8 @@ public abstract class VerificateurDeFormulaire {
         int heuresPresentation = 0;
         for( Activite activite : listeDesActivites){
             if ( activite.getCategorie().equalsIgnoreCase("présentation") ){
-                heuresPresentation += CalculerHeureAComptabiliser(activite) ;
+                heuresPresentation = activite.getHeures() > HEURES_MAX_PAR_JOUR ?
+                        inserrerErreurHeureJournalieres(activite) : heuresPresentation + activite.getHeures();
             }
         }
         return heuresPresentation;
@@ -180,7 +179,8 @@ public abstract class VerificateurDeFormulaire {
         int heuresGroupeDeDiscussion = 0;
         for( Activite activite : listeDesActivites){
             if ( activite.getCategorie().equalsIgnoreCase("groupe de discussion") ){
-                heuresGroupeDeDiscussion += Math.min(activite.getHeures(), HEURES_MAX_PAR_JOUR) ;
+                heuresGroupeDeDiscussion = activite.getHeures() > HEURES_MAX_PAR_JOUR ?
+                        inserrerErreurHeureJournalieres(activite) : heuresGroupeDeDiscussion + activite.getHeures();
             }
         }
         return heuresGroupeDeDiscussion;
@@ -189,7 +189,8 @@ public abstract class VerificateurDeFormulaire {
         int heuresProjetDeRecherche = 0;
         for( Activite activite : listeDesActivites){
             if ( activite.getCategorie().equalsIgnoreCase("projet de recherche") ){
-                heuresProjetDeRecherche += Math.min(activite.getHeures(), HEURES_MAX_PAR_JOUR) ;
+                heuresProjetDeRecherche = activite.getHeures() > HEURES_MAX_PAR_JOUR ?
+                        inserrerErreurHeureJournalieres(activite) : heuresProjetDeRecherche + activite.getHeures();
             }
         }
         return heuresProjetDeRecherche;
@@ -198,19 +199,11 @@ public abstract class VerificateurDeFormulaire {
         int RedactionProfessionnelle = 0;
         for( Activite activite : listeDesActivites){
             if ( activite.getCategorie().equalsIgnoreCase("rédaction professionnelle") ){
-                RedactionProfessionnelle += Math.min(activite.getHeures(), HEURES_MAX_PAR_JOUR) ;
+                RedactionProfessionnelle = activite.getHeures() > HEURES_MAX_PAR_JOUR ?
+                        inserrerErreurHeureJournalieres(activite) : RedactionProfessionnelle + activite.getHeures();
             }
         }
         return RedactionProfessionnelle;
-    }
-
-    protected int CalculerHeureAComptabiliser(Activite activite) {
-        int heuresComptabiliser = 0;
-        heuresComptabiliser = activite.getHeures() > HEURES_MAX_PAR_JOUR ?
-                heuresComptabiliser + inserrerErreurHeureJournalieres(activite) :
-                heuresComptabiliser + activite.getHeures();
-
-        return heuresComptabiliser;
     }
 
     /**

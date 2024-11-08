@@ -135,9 +135,9 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
         heuresMinimumCumulees += calculerHeuresCours(listeDesActivites);
         heuresMinimumCumulees += calculerHeuresAtelier(listeDesActivites);
         heuresMinimumCumulees += calculerHeuresSeminaire(listeDesActivites);
-        heuresMinimumCumulees += calculerHeuresCours(listeDesActivites);
-        heuresMinimumCumulees += calculerHeuresAtelier(listeDesActivites);
-        heuresMinimumCumulees += calculerHeuresSeminaire(listeDesActivites);
+        heuresMinimumCumulees += calculerHeuresColloque(listeDesActivites);
+        heuresMinimumCumulees += calculerHeuresConference(listeDesActivites);
+        heuresMinimumCumulees += calculerHeuresLectureDirige(listeDesActivites);
         return heuresMinimumCumulees;
     }
 
