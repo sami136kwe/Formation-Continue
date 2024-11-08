@@ -1,93 +1,121 @@
-# inf2050-a24-projet-equipe17
+
+# Projet Validation de Formulaire
 
 
 
-## Getting started
+## Description du Projet
+Cest un logiciel qui consiste a faire la validation des déclarations d'activités de formation continue pour les membres d'un ordre professionnel. Les membres de chaque ordre doivent compléter un certain nombre d'heures de formation sur une période de cycle spécifique. Le logiciel, sans interface utilisateur, est conçu pour traite les déclarations sous format JSON, validant les informations selon des règles définies.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Table des Matières
+1. [Technologies Utilisées](#technologies-utilisées)
+2. [Pré-requis](#pré-requis)
+3. [Instructions d'Installation](#instructions-dinstallation)
+4. [Instructions d'Utilisation](#instructions-dutilisation)
+5. [Documentation](#documentation)
+6. [Exigences Techniques](#exigences-techniques)
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Technologies Utilisées
+- **Langage** : Java (openjdk-23)
+- **Libraries** :
+  - `json-simple 1.1.1`
+- **Tests** : JUnit
+  - `junit-jupiter-api-5.8.1.jar`
+  - `junit-jupiter-params-5.8.1.jar`
+  - `junit-platform-engine-1.8.1.jar`
+  - `junit-jupiter-5.8.1.jar`
+  - `junit-jupiter-engine-5.8.1.jar`
+  - `junit-platform-commons-1.8.1.jar`
 
-## Add your files
+- **Environnement de Développement** : IntelliJ IDEA
+- **Système de Contrôle de Version** : GitLab (dépôt nommé `inf2050-a24-projet-equipe17`)
+- **Formats des Fichiers** : JSON pour les fichiers d'entrée et de sortie (encodage UTF-8)
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+## Pré-requis
+- **Java** : JDK 23 installé
+- **IntelliJ IDEA** : Environnement de développement intégré
+- **Git** : Pour cloner le dépôt GitLab
 
+## Instructions d'Installation
+1. Cloner le dépôt depuis GitLab :
+   ```bash
+   git clone https://gitlab.uqam.ca/inf2050-a24-projet-equipe17
+   ```
+2. Ouvrir le projet dans IntelliJ IDEA.
+3. Configurer le projet pour utiliser Java JDK 23.
+
+## Instructions d'Utilisation
+Pour exécuter le programme et effectuer la validation des déclarations d'activités de formation continue :
+
+1. Dans IntelliJ, aller à `Edit Configuration` -> `New Application`.
+2. Définir la classe `FormationContinue` comme classe la `main`.
+3. Ajouter en argument `input.json` et `output.json`.
+4. Exécuter le programme avec Java 23. Le fichier `output.json` contiendra les résultats de validation, incluant les erreurs ou avertissements si des règles n'ont pas été respectées.
+
+##### Étapes pour mettre à jour le projet sur GitLab
+Au fil du projet on mettait à jour le projet à travers des commandes, voici les commandes utiliser :
+- `git init` : initialisez le dépôt Git dans votre répertoire de projet.
+
+- `git status` : vérifiez l'état de vos fichiers et répertoires
+
+- `git add .` : ajoutez tous les fichiers et répertoires à l'index Git.
+
+- `git commit -m "Message de commit"` : committez vos modifications avec un message de commit.
+
+- `git push` : mettez à jour votre dépôt GitLab avec les modifications.
+- `git checkout main`: dirriger vers la branche main
+- `git pull` : Met à jour le travail local à partir du dépôt distant.
+- `git checkout nom_de_la_branche` : Se déplace vers la branche spécifiée.
+- `git merge`: Fusionne la branche courante avec une autre (`main`), pour mettre à jour les modifications.
+
+## Documentation
+Le logiciel valide les informations selon plusieurs règles et exigences pour les ordres professionnels (architectes, géologues, psychologues). Les règles sont définies en fonction du type d'ordre, du cycle de formation, des catégories reconnues, des heures minimales et maximales, ainsi que des conditions de transfert d'heures.
+- `FormationContinue` : Classe principale qui gère le processus de validation.
+- `ParseurJSON` : Gère l'analyse des fichiers JSON.
+- `CreateurDeFichierSortieJSON` gère la création et la manipulation d'un fichier JSON de sortie, permettant d'ajouter des erreurs, de vérifier si un dossier est complet, d'afficher les résultats, et de sauvegarder le contenu formaté dans un fichier.
+  Formulaire : Représente le formulaire à valider, avec méthodes pour lire le JSON d'entrée.
+- `FormulaireEntrant` et `FormulaireSortant` : Gèrent respectivement la lecture et l'écriture des fichiers JSON.
+- `Activite` : Représente une activité dans le formulaire.
+- `Utilitaire` : Contient des méthodes utilitaires pour la validation.
+- `VerificateurDePermis` : Valide les numéros de permis.
+- `VerificateurDeFormulaire` : Contient les méthodes de validation pour le formulaire (cycle, catégories, heures).
+- `VerificateurDeFormulairePsychologues`, `VerificateurFormulaireArchitectes`, et `VerificateurDeFormulaireGeologues` héritent de `VerificateurDeFormulaire` et appliquent des règles de validation spécifiques aux psychologues, architectes, et géologues respectivement.
+### Exigences Fonctionnelles
+1. Validation de la structure du fichier JSON d'entrée.
+2. Vérification du cycle de formation (uniquement les cycles spécifiés sont acceptés).
+3. Validation du numéro de permis (lettre suivie de 4 chiffres, parmi les lettres A, T, M, K).
+4. Contrôle de la durée minimale et maximale des heures selon les règles de chaque ordre :
+  - **Architectes** : Minimum de 40 heures par cycle, dont 17 heures dans les catégories principales.
+  - **Géologues** : Minimum de 55 heures par cycle, sans transfert d'heures.
+  - **Psychologues** : Minimum de 90 heures par cycle, sans transfert d'heures.
+5. Validation des catégories reconnues et des dates des activités, avec gestion des heures pour les activités répétées sur plusieurs jours.
+
+### Exemples de Fichiers
+#### Fichier d'entrée `input.json`
+```json
+{
+  "numero_de_permis": "A0001",
+  "cycle": "2023-2025",
+  "heures_transferees_du_cycle_precedent": 2,
+  "ordre": "Géologues",
+  "activites": [
+    {
+      "description": "Cours sur la déontologie",
+      "categorie": "cours",
+      "heures": 14,
+      "date": "2024-03-20"
+    }
+  ]
+}
 ```
-cd existing_repo
-git remote add origin https://gitlab.info.uqam.ca/geagea.sami/inf2050-a24-projet-equipe17.git
-git branch -M main
-git push -uf origin main
+
+#### Fichier de sortie `output.json`
+```json
+{
+  "complet": false,
+  "erreurs": [
+    "L'activité Visite d'établissements architecturaux est dans une catégorie non reconnue. Elle sera ignorée.",
+    "Il manque 2 heures de formation pour compléter le cycle."
+  ]
+}
 ```
 
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://gitlab.info.uqam.ca/geagea.sami/inf2050-a24-projet-equipe17/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
