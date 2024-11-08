@@ -1,4 +1,4 @@
-# inf2050-a24-projet-equipe17
+-a24-projet-equipe17
 #
 #
 # Projet Validation de Formulaire
