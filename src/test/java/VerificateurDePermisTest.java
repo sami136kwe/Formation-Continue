@@ -1,5 +1,8 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class VerificateurDePermisTest {
@@ -8,29 +11,27 @@ class VerificateurDePermisTest {
     // TODO fix le formulaire pour charger le bon type
     public VerificateurDeFormulaire verificateurDeFormulaire = new VerificateurDeFormulairePsychologues();
     public String numeroDePermis;
-    public FormulaireSortant sortie = verificateurDeFormulaire.formulaireSortant;
-
     VerificateurDePermisTest() throws Exception {}
     @BeforeEach
     void setUp() throws Exception {
-        this.verificateurDeFormulaire.initialisationDuVerificateur("input.json");
+        this.verificateurDeFormulaire.initialisationDuVerificateur("src/main/Ressources/input.json");
         numeroDePermis = verificateurDeFormulaire.formulaireEntrant.getNumeroDePermis();
     }
 
     @Test
     void validerNumeroPermis() throws Exception {
-        assertTrue(VerificateurDePermis.validerNumeroPermis(numeroDePermis, sortie) ==
+        assertTrue(VerificateurDePermis.validerNumeroPermis(verificateurDeFormulaire) ==
                 (numeroDePermis.length() == NOMBRE_DE_CHARACTERE_DANS_LE_NUMEROS_DE_PERMIS));
     }
 
     @Test
-    void estUneLettreDePermisValide() {
-        char[] lettresPermises = { 'A', 'T', 'M', 'K', 'a', 't', 'm', 'k' };
+    void estUneLettreDePermisValide() throws IOException {
+        char[] lettresPermises = { 'A', 'R', 'S', 'Z', 'a', 'r', 's', 'z' };
         boolean estValide =  false;
         for ( char lettre : lettresPermises ) {
             if ( lettre == numeroDePermis.charAt( 0 ) ) { estValide = true; }
         }
-        assertTrue ( estValide == VerificateurDePermis.estUneLettreDePermisValide( numeroDePermis, sortie ) );
+        assertTrue ( estValide == VerificateurDePermis.estUneLettreDePermisValide( verificateurDeFormulaire ) );
     }
 
     @Test
@@ -42,41 +43,46 @@ class VerificateurDePermisTest {
                 estValide = false;
             }
         }
-        assertTrue(estValide == VerificateurDePermis.estUnNombreDePermisValide(numeroDePermis, sortie));
+        assertTrue(estValide == VerificateurDePermis.estUnNombreDePermisValide(verificateurDeFormulaire));
     }
     @Test
-    void testNumeroDePermisEstValide() {
+    void testNumeroDePermisEstValide() throws IOException {
         String numeroDePermis = "A1234";
         FormulaireSortant sortie = new FormulaireSortant();
-        assertTrue(VerificateurDePermis.numeroDePermisEstValide(numeroDePermis, sortie));
+        verificateurDeFormulaire.formulaireEntrant.numeroDePermis = numeroDePermis;
+        assertTrue(VerificateurDePermis.numeroDePermisEstValide(verificateurDeFormulaire));
         assertEquals(0, sortie.erreurs.size());
     }
 
     @Test
-     void testNumeroDePermisLongueurIncorrecte() {
+     void testNumeroDePermisLongueurIncorrecte() throws IOException {
         String numeroDePermis = "A123";
         FormulaireSortant sortie = new FormulaireSortant();
-        assertFalse(VerificateurDePermis.numeroDePermisEstValide(numeroDePermis, sortie));
+        verificateurDeFormulaire.formulaireEntrant.numeroDePermis = numeroDePermis;
+        assertFalse(VerificateurDePermis.numeroDePermisEstValide(verificateurDeFormulaire));
         assertEquals(1, sortie.erreurs.size());
         assertEquals("le numero de permis A123 est invalide. Un numero valide doitcompter exactement 5 characteres.", sortie.erreurs.get(0));
     }
 
     @Test
-    void testNumeroDePermisLettreIncorrecte() {
+    void testNumeroDePermisLettreIncorrecte() throws IOException {
         String numeroDePermis = "X1234";
         FormulaireSortant sortie = new FormulaireSortant();
-        assertFalse(VerificateurDePermis.numeroDePermisEstValide(numeroDePermis, sortie));
+        verificateurDeFormulaire.formulaireEntrant.numeroDePermis = numeroDePermis;
+        assertFalse(VerificateurDePermis.numeroDePermisEstValide(verificateurDeFormulaire));
         assertEquals(1, sortie.erreurs.size());
-        assertEquals("le numero de permis X1234 est invalide. Un numero valide doitdebuter par la lettre A, T, M ou K", sortie.erreurs.get(0));
+        assertEquals("le numero de permis X1234 est invalide. Un numero valide doitdebuter par la lettre A, R, S ou Z", sortie.erreurs.get(0));
     }
 
     @Test
-     void testNumeroDePermisCaracteresNonNumeriques() {
+     void testNumeroDePermisCaracteresNonNumeriques() throws IOException {
         String numeroDePermis = "A123X";
         FormulaireSortant sortie = new FormulaireSortant();
-        assertFalse(VerificateurDePermis.numeroDePermisEstValide(numeroDePermis, sortie));
+        verificateurDeFormulaire.formulaireEntrant.numeroDePermis = numeroDePermis;
+        assertFalse(VerificateurDePermis.numeroDePermisEstValide(verificateurDeFormulaire));
+        verificateurDeFormulaire.formulaireSortant = sortie; // Initialiser formulaireSortant
         assertEquals(1, sortie.erreurs.size());
-        assertEquals("le numero de permis A123X est invalide. Un numero valide doitdebuter par la lettre A, T, M ou K, suivis de 5 chiffres entre 0 et 9", sortie.erreurs.get(0));
+        assertEquals("le numero de permis A123X est invalide. Un numero valide doitdebuter par la lettre A, R, S ou Z, suivis de 4 chiffres entre 0 et 9", sortie.erreurs.get(0));
     }
 
 

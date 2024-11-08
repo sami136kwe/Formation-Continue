@@ -283,9 +283,12 @@ public abstract class VerificateurDeFormulaire {
      * @param activite
      */
     protected int inserrerErreurHeureJournalieres(Activite activite) {
-        formulaireSortant.ajouterErreur("L'activité " + activite.description + " dépasse la limite de 10 heures)");
-        return Math.min(HEURES_MAX_PAR_JOUR, activite.getHeures());
+        if (activite.getHeures() > HEURES_MAX_PAR_JOUR) {
+            formulaireSortant.ajouterErreur("L'activité " + activite.description + " dépasse la limite de 10 heures)");
+        }
+        return Math.min(HEURES_MAX_PAR_JOUR, activite.getHeures()); // Limiter à 10
     }
+
 
     /**
      * @param fichierDeSortie
