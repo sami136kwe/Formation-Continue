@@ -32,8 +32,8 @@ public abstract class VerificateurDeFormulaire {
 
     public FormulaireEntrant formulaireEntrant;
     public FormulaireSortant formulaireSortant;
-    protected String    ANNEE_MINUMUM_DU_CYCLE = "";
-    protected String    ANNEE_MAXIMUM_DU_CYCLE = "";
+    protected String    ANNEE_MINUMUM_DU_CYCLE;
+    protected String    ANNEE_MAXIMUM_DU_CYCLE;
     protected LocalDate DATE_MINIMUM_ACCEPTE;
     protected LocalDate DATE_MAXIMUM_ACCEPTE;
     protected int heuresCumulees = 0;
