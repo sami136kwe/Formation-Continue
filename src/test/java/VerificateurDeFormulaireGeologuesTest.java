@@ -33,7 +33,6 @@ class VerificateurDeFormulaireGeologuesTest extends VerificateurDeFormulaireGeol
 
     @Test
     void testEstUneDateValide() {
-        // Initialisation des dates
         DATE_MINIMUM_ACCEPTE = LocalDate.of(2021, 6, 1);
         DATE_MAXIMUM_ACCEPTE = LocalDate.of(2024, 6, 1);
 
@@ -43,7 +42,6 @@ class VerificateurDeFormulaireGeologuesTest extends VerificateurDeFormulaireGeol
 
     @Test
     void testEstUneDateInvalide() {
-        // Initialisation des dates
         DATE_MINIMUM_ACCEPTE = LocalDate.of(2021, 6, 1);
         DATE_MAXIMUM_ACCEPTE = LocalDate.of(2024, 6, 1);
 
@@ -75,34 +73,26 @@ class VerificateurDeFormulaireGeologuesTest extends VerificateurDeFormulaireGeol
 
     @Test
     void testHeuresCoursAtteint() {
-        // Simuler une activité avec moins d'heures que le minimum requis
-        ArrayList<Activite> activites = new ArrayList<>();
-        activites.add(new Activite("Cours de Géologie", "cours", 21, "2021-06-15")); // Insuffisant
-        verificationDesHeures(activites); // Appel de la méthode qui utilise heuresCoursAtteint
 
-        // Vérifiez que l'erreur a été ajoutée
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Cours de Géologie", "cours", 21, "2021-06-15"));
+        verificationDesHeures(activites);
         verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_COURS_BASSE);
     }
 
     @Test
     void testHeuresProjetDeRechercheAtteint() {
-        // Simuler une activité avec moins d'heures que le minimum requis
         ArrayList<Activite> activites = new ArrayList<>();
-        activites.add(new Activite("Projet de Recherche", "projet de recherche", 2, "2021-06-15")); // Insuffisant
-        verificationDesHeures(activites); // Appel de la méthode qui utilise heuresProjetDeRechercheAtteint
-
-        // Vérifiez que l'erreur a été ajoutée
+        activites.add(new Activite("Projet de Recherche", "projet de recherche", 2, "2021-06-15"));
+        verificationDesHeures(activites);
         verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_PROJET_BASSE);
     }
 
     @Test
     void testHeuresGroupeDeDiscussionAtteint() {
-        // Simuler une activité avec moins d'heures que le minimum requis
         ArrayList<Activite> activites = new ArrayList<>();
-        activites.add(new Activite("Groupe de Discussion", "groupe de discussion", 0, "2021-06-15")); // Insuffisant
-        verificationDesHeures(activites); // Appel de la méthode qui utilise heuresGroupeDeDiscussionAtteint
-
-        // Vérifiez que l'erreur a été ajoutée
+        activites.add(new Activite("Groupe de Discussion", "groupe de discussion", 0, "2021-06-15"));
+        verificationDesHeures(activites);
         verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_GROUPE_BASSE);
     }
 
@@ -146,11 +136,11 @@ class VerificateurDeFormulaireGeologuesTest extends VerificateurDeFormulaireGeol
     @Test
     void testCalculerHeuresAvecMinimumInsuffisantes() {
         ArrayList<Activite> activites = new ArrayList<>();
-        activites.add(new Activite("Cours de Géologie", "cours", 20, "2021-06-15")); // Insuffisant
-        activites.add(new Activite("Projet de Recherche", "projet de recherche", 2, "2021-06-16")); // Insuffisant
-        activites.add(new Activite("Groupe de Discussion", "groupe de discussion", 0, "2021-06-17")); // Insuffisant
+        activites.add(new Activite("Cours de Géologie", "cours", 20, "2021-06-15"));
+        activites.add(new Activite("Projet de Recherche", "projet de recherche", 2, "2021-06-16"));
+        activites.add(new Activite("Groupe de Discussion", "groupe de discussion", 0, "2021-06-17"));
         int heuresCumulees = CalculerHeuresAvecMinimum(activites);
-        assertEquals(12, heuresCumulees); // Doit générer des erreurs
+        assertEquals(12, heuresCumulees);
         verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_COURS_BASSE);
         verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_PROJET_BASSE);
         verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_GROUPE_BASSE);

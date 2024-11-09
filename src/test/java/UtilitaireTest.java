@@ -15,7 +15,6 @@ class UtilitaireTest {
 
     @BeforeAll
     static void setUp() throws IOException {
-        // Create temporary JSON files with different "ordre" values
         tempFileArchitectes = createTempJsonFile("Architectes");
         tempFileGeologues = createTempJsonFile("Géologues");
         tempFilePsychologues = createTempJsonFile("Psychologues");
@@ -106,8 +105,8 @@ class UtilitaireTest {
     @Test
     void testMainAvecDeuxArgumentsValides() {
         String[] fichiers = new String[2];
-        fichiers[0] = "src/main/Ressources/input.json"; // Chemin vers le fichier d'entrée
-        fichiers[1] = "src/main/Ressources/output.json"; // Chemin vers le fichier de sortie
+        fichiers[0] = "src/main/Ressources/input.json";
+        fichiers[1] = "src/main/Ressources/output.json";
         FormationContinue formationContinue = new FormationContinue();
         assertDoesNotThrow(() -> formationContinue.main(fichiers), "La méthode main devrait fonctionner sans lancer d'exception.");
     }

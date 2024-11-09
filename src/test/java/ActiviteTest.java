@@ -5,7 +5,6 @@ class ActiviteTest {
 
     @Test
     void testConstructeurAvecParametres() {
-        // Test du constructeur avec des paramètres
         Activite activite = new Activite("Réunion", "Travail", 2, "2023-10-01");
         assertEquals("Réunion", activite.getDescription());
         assertEquals("Travail", activite.getCategorie());
@@ -15,7 +14,6 @@ class ActiviteTest {
 
     @Test
     void testConstructeurSansParametres() {
-        // Test du constructeur sans paramètres
         Activite activite = new Activite();
         assertNull(activite.getDescription());
         assertNull(activite.getCategorie());
@@ -25,7 +23,6 @@ class ActiviteTest {
 
     @Test
     void testGetters() {
-        // Test des getters
         Activite activite = new Activite("Formation", "Éducation", 3, "2023-10-02");
         assertEquals("Formation", activite.getDescription());
         assertEquals("Éducation", activite.getCategorie());
