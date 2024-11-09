@@ -18,16 +18,12 @@ class LecteurDeFichierEntreeJSONTest {
         jsonObject = new JSONObject();
         jsonObject.put("nom", "Exemple");
         jsonObject.put("age", 25);
-
-        // Ajouter une liste d'activités
         JSONArray activites = new JSONArray();
         JSONObject activite1 = new JSONObject();
         activite1.put("nom", "Tennis");
         activite1.put("duree", "2 heures");
         activites.add(activite1);
         jsonObject.put("activites", activites);
-
-        // Sauvegarder le fichier JSON pour les tests
         try (FileWriter file = new FileWriter(testInputFile)) {
             file.write(jsonObject.toString());
         }
@@ -35,7 +31,6 @@ class LecteurDeFichierEntreeJSONTest {
 
     @AfterEach
     void tearDown() {
-        // Supprimer le fichier de test après chaque test
         File inputFile = new File(testInputFile);
         if (inputFile.exists()) inputFile.delete();
     }
@@ -73,7 +68,7 @@ class LecteurDeFichierEntreeJSONTest {
         @Test
         void testGetAttributEntree_InvalidIndex() {
             assertThrows(IndexOutOfBoundsException.class, () -> {
-                LecteurDeFichierEntreeJSON.getAttributEntree(jsonObject, 1, "nom"); // Index 1 does not exist
+                LecteurDeFichierEntreeJSON.getAttributEntree(jsonObject, 1, "nom");
             });
         }
 
@@ -89,10 +84,10 @@ class LecteurDeFichierEntreeJSONTest {
 
         @Test
         void initialisationDuFichierEntree_ParseException() throws IOException {
-            // Create a malformed JSON file
+
             String malformedFile = "malformed_input.json";
             try (FileWriter file = new FileWriter(malformedFile)) {
-                file.write("{nom: 'Exemple', age: 25"); // Missing closing brace
+                file.write("{nom: 'Exemple', age: 25");
             }
             assertThrows(ParseException.class, () -> {
                 LecteurDeFichierEntreeJSON.initialisationDuFichierEntree(malformedFile);

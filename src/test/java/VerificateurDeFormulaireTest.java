@@ -11,12 +11,12 @@ class VerificateurDeFormulaireTest extends VerificateurDeFormulaire {
 
     @Override
     protected boolean validerLeCycle() {
-        return true; // Implémentation fictive pour les tests
+        return true;
     }
 
     @Override
     public void verificationDesHeures(ArrayList<Activite> listeDesActivites) {
-        // Implémentation fictive pour les tests
+
     }
 
     @BeforeEach
@@ -72,8 +72,8 @@ class VerificateurDeFormulaireTest extends VerificateurDeFormulaire {
     @Test
     void testCalculerHeuresCoursAvecErreur() {
         ArrayList<Activite> activites = new ArrayList<>();
-        activites.add(new Activite("Cours de Java", "cours", 15, "2021-06-15")); // Doit générer une erreur
-        assertEquals(10, calculerHeuresCours(activites)); // Vérifie que seules 10 heures sont comptabilisées
+        activites.add(new Activite("Cours de Java", "cours", 15, "2021-06-15"));
+        assertEquals(10, calculerHeuresCours(activites));
     }
 
     @Test
@@ -107,38 +107,38 @@ class VerificateurDeFormulaireTest extends VerificateurDeFormulaire {
         activites.add(new Activite("Atelier de test", "atelier", 5, "2021-06-15"));
         activites.add(new Activite("Activité inconnue", "inconnue", 5, "2021-06-15"));
         ArrayList<Activite> resultats = validerToutesLesCategoriesDesActivites(activites);
-        assertEquals(1, resultats.size()); // Une seule activité valide
+        assertEquals(1, resultats.size());
     }
 
     @Test
     void testValiderToutesLesDatesDesActivites() throws IOException {
         ArrayList<Activite> activites = new ArrayList<>();
         activites.add(new Activite("Cours de Java", "cours", 5, "2021-06-15"));
-        activites.add(new Activite("Cours de Java", "cours", 5, "2024-06-15")); // Date invalide
+        activites.add(new Activite("Cours de Java", "cours", 5, "2024-06-15"));
         ArrayList<Activite> resultats = validerToutesLesDatesDesActivites(activites);
-        assertEquals(1, resultats.size()); // Une seule activité valide
+        assertEquals(1, resultats.size());
     }
 
     @Test
     void testValiderToutesLesHeuresDesActivites() throws IOException {
         ArrayList<Activite> activites = new ArrayList<>();
-        activites.add(new Activite("Cours de Java", "cours", -5, "2021-06-15")); // Heures invalides
+        activites.add(new Activite("Cours de Java", "cours", -5, "2021-06-15"));
         activites.add(new Activite("Cours de Java", "cours", 5, "2021-06-15"));
         ArrayList<Activite> resultats = validerToutesLesHeuresDesActivites(activites);
-        assertEquals(2, resultats.size()); // Une seule activité valide
+        assertEquals(2, resultats.size());
     }
     @Test
     void testCalculerHeuresAtelier() {
         ArrayList<Activite> activites = new ArrayList<>();
         activites.add(new Activite("Atelier 1", "atelier", 5, "2021-06-15"));
         activites.add(new Activite("Atelier 2", "atelier", 8, "2021-06-16"));
-        assertEquals(13, calculerHeuresAtelier(activites)); // 5 + 5
+        assertEquals(13, calculerHeuresAtelier(activites));
     }
 
     @Test
     void testCalculerHeuresAtelierAvecHeuresExcedentaires() {
         ArrayList<Activite> activites = new ArrayList<>();
-        activites.add(new Activite("Atelier 1", "atelier", 15, "2021-06-15")); // Doit compter 10 heures
+        activites.add(new Activite("Atelier 1", "atelier", 15, "2021-06-15"));
         assertEquals(10, calculerHeuresAtelier(activites));
     }
 
@@ -147,7 +147,7 @@ class VerificateurDeFormulaireTest extends VerificateurDeFormulaire {
         ArrayList<Activite> activites = new ArrayList<>();
         activites.add(new Activite("Séminaire 1", "séminaire", 5, "2021-06-15"));
         activites.add(new Activite("Séminaire 2", "séminaire", 8, "2021-06-16"));
-        assertEquals(13, calculerHeuresSeminaire(activites)); // 5 + 5
+        assertEquals(13, calculerHeuresSeminaire(activites));
     }
 
     @Test
@@ -155,7 +155,7 @@ class VerificateurDeFormulaireTest extends VerificateurDeFormulaire {
         ArrayList<Activite> activites = new ArrayList<>();
         activites.add(new Activite("Colloque 1", "colloque", 5, "2021-06-15"));
         activites.add(new Activite("Colloque 2", "colloque", 8, "2021-06-16"));
-        assertEquals(13, calculerHeuresColloque(activites)); // 5 + 5
+        assertEquals(13, calculerHeuresColloque(activites));
     }
 
     @Test
@@ -163,7 +163,7 @@ class VerificateurDeFormulaireTest extends VerificateurDeFormulaire {
         ArrayList<Activite> activites = new ArrayList<>();
         activites.add(new Activite("Conférence 1", "conférence", 5, "2021-06-15"));
         activites.add(new Activite("Conférence 2", "conférence", 8, "2021-06-16"));
-        assertEquals(13, calculerHeuresConference(activites)); // 5 +  5
+        assertEquals(13, calculerHeuresConference(activites));
     }
 
     @Test
@@ -171,7 +171,7 @@ class VerificateurDeFormulaireTest extends VerificateurDeFormulaire {
         ArrayList<Activite> activites = new ArrayList<>();
         activites.add(new Activite("Lecture Dirigée 1", "lecture dirigée", 5, "2021-06-15"));
         activites.add(new Activite("Lecture Dirigée 2", "lecture dirigée", 8, "2021-06-16"));
-        assertEquals(13, calculerHeuresLectureDirige(activites)); // 5 + 5
+        assertEquals(13, calculerHeuresLectureDirige(activites));
     }
 
     @Test
@@ -219,21 +219,21 @@ class VerificateurDeFormulaireTest extends VerificateurDeFormulaire {
     @Test
     void testCalculerHeureAComptabiliser() {
         Activite activite = new Activite("Atelier 1", "atelier", 15, "2021-06-15");
-        assertEquals(10, CalculerHeureAComptabiliser(activite)); // Doit compter 10 heures
+        assertEquals(10, CalculerHeureAComptabiliser(activite));
     }
 
     @Test
     void testCalculerHeureAComptabiliserAvecHeuresValides() {
         Activite activite = new Activite("Atelier 2", "atelier", 5, "2021-06-15");
-        assertEquals(5, CalculerHeureAComptabiliser(activite)); // Doit compter 5 heures
+        assertEquals(5, CalculerHeureAComptabiliser(activite));
     }
     @Test
     void testCreerListeDActivitesValides() throws IOException {
         ArrayList<Activite> activites = new ArrayList<>();
         activites.add(new Activite("Cours de Java", "cours", 5, "2021-06-15"));
         activites.add(new Activite("Atelier de test", "atelier", 8, "2021-06-16"));
-        activites.add(new Activite("Séminaire invalide", "inconnu", 3, "2021-06-17")); // Catégorie invalide
-        activites.add(new Activite("Cours invalide", "cours", -5, "2021-06-18")); // Heures invalides
+        activites.add(new Activite("Séminaire invalide", "inconnu", 3, "2021-06-17"));
+        activites.add(new Activite("Cours invalide", "cours", -5, "2021-06-18"));
         activites.add(new Activite("Conférence valide", "conférence", 4, "2021-06-19"));
         Mockito.when(formulaireEntrant.getAllActivite()).thenReturn(activites);
         Mockito.doNothing().when(formulaireSortant).ecrireLesResultatAuFichier(Mockito.anyString());
