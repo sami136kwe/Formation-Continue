@@ -48,8 +48,8 @@ class FormationContinueTest {
 
     @Test
     void testMainAvecDeuxArgumentsValides() {
-        fichiers[0] = "input.json";
-        fichiers[1] = "output.json";
+        fichiers[0] = "src/main/Ressources/input.json";
+        fichiers[1] = "src/main/Ressources/output.json";
         FormationContinue formationContinue = new FormationContinue();
         assertDoesNotThrow(() -> formationContinue.main(fichiers));
 

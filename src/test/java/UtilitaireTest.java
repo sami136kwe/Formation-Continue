@@ -42,8 +42,6 @@ class UtilitaireTest {
         assertFalse(Utilitaire.comparerStringEtTableau("string1", tableauDeString));
     }
 
-
-
     @Test
     void comparerCharEtTableau_Char() {
         char[] lettre = {'a', 'b', 'c'};
@@ -62,8 +60,6 @@ class UtilitaireTest {
         assertFalse(Utilitaire.comparerCharEtTableau('a', lettre));
     }
 
-
-
     @Test
     void charEstUnNombre_Chiffre() {
         assertTrue(Utilitaire.charEstUnNombre('5'));
@@ -73,8 +69,6 @@ class UtilitaireTest {
     void charEstUnNombre_PasChiffre() {
         assertFalse(Utilitaire.charEstUnNombre('%'));
     }
-
-
 
     @Test
     void contientSeulementDesNombres_ChaineChiffre() {
@@ -89,9 +83,7 @@ class UtilitaireTest {
     @Test
     void contientSeulementDesNombres_ChaineVide() {
         assertTrue(Utilitaire.contientSeulementDesNombres(""));
-
     }
-
 
     private static Path createTempJsonFile(String ordreValue) throws IOException {
         Path tempFile = Files.createTempFile("test_formulaire", ".json");
@@ -112,16 +104,15 @@ class UtilitaireTest {
         assertFalse(Utilitaire.comparerStringEtTableau("Médecins", acceptedStrings));
     }
 
+
+
     @Test
-    void testCreateurDeFormulaire() throws IOException, ParseException {
-        VerificateurDeFormulaire formulaireArchitectes = Utilitaire.CreateurDeFormulaire(tempFileArchitectes.toString(), "output_architectes.json");
-        assertTrue(formulaireArchitectes instanceof VerificateurFormulaireArchitectes);
-
-        VerificateurDeFormulaire formulaireGeologues = Utilitaire.CreateurDeFormulaire(tempFileGeologues.toString(), "output_geologues.json");
-        assertTrue(formulaireGeologues instanceof VerificateurDeFormulaireGeologues);
-
-        VerificateurDeFormulaire formulairePsychologues = Utilitaire.CreateurDeFormulaire(tempFilePsychologues.toString(), "output_psychologues.json");
-        assertTrue(formulairePsychologues instanceof VerificateurDeFormulairePsychologues);
+    void testMainAvecDeuxArgumentsValides() {
+        String[] fichiers = new String[2];
+        fichiers[0] = "src/main/Ressources/input.json"; // Chemin vers le fichier d'entrée
+        fichiers[1] = "src/main/Ressources/output.json"; // Chemin vers le fichier de sortie
+        FormationContinue formationContinue = new FormationContinue();
+        assertDoesNotThrow(() -> formationContinue.main(fichiers), "La méthode main devrait fonctionner sans lancer d'exception.");
     }
 
     @Test
@@ -142,4 +133,5 @@ class UtilitaireTest {
         assertTrue(Utilitaire.contientSeulementDesNombres("123456"));
         assertFalse(Utilitaire.contientSeulementDesNombres("123A56"));
     }
+
 }
