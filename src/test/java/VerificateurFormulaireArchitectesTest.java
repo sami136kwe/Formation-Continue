@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 
-class VerificateurFormulaireArchitectesTest {
+class VerificateurFormulaireArchitectesTest extends VerificateurFormulaireArchitectes {
 
     private VerificateurFormulaireArchitectes verificateur;
     private FormulaireEntrant formulaireEntrant;
@@ -27,6 +27,18 @@ class VerificateurFormulaireArchitectesTest {
     }
 
     @Test
+    void testValiderLeCycle_Valide_2018_2020() throws IOException {
+        when(formulaireEntrant.getCycle()).thenReturn("2018-2020");
+        assertTrue(verificateur.validerLeCycle());
+    }
+
+    @Test
+    void testValiderLeCycle_Valide_2020_2022() throws IOException {
+        when(formulaireEntrant.getCycle()).thenReturn("2020-2022");
+        assertTrue(verificateur.validerLeCycle());
+    }
+
+    @Test
     void testValiderLeCycle_ValidCycle() throws IOException {
         when(formulaireEntrant.getCycle()).thenReturn("2023-2025");
         verificateur.validerLeCycle();
@@ -34,9 +46,9 @@ class VerificateurFormulaireArchitectesTest {
     }
 
 //    @Test
-//    void testValiderLeCycle_InvalidCycle() throws IOException {
-//        when(formulaireEntrant.getCycle()).thenReturn("2026-2028");
-//        verificateur.validerLeCycle();
+//    void testValiderLeCycle_Invalide() throws IOException {
+//        when(formulaireEntrant.getCycle()).thenReturn("2021-2022");
+//        assertFalse(verificateur.validerLeCycle());
 //        verify(formulaireSortant).ajouterErreur(contains("n'est pas valide"));
 //    }
 
@@ -96,7 +108,29 @@ class VerificateurFormulaireArchitectesTest {
         assertTrue(result);
     }
 
+    @Test
+    void testVerificationDesHeures_Valid() throws IOException {
+        when(formulaireEntrant.getheuresTransferees()).thenReturn(5);
 
+        Activite activite1 = new Activite();
+        activite1.description = "Description 1";
+        activite1.categorie = "cours";
+        activite1.heures = 10;  // Augmenté pour atteindre le minimum requis
+        activite1.date = "2023-10-10";
+        Activite activite2 = new Activite();
+        activite2.description = "Description 2";
+        activite2.categorie = "atelier";
+        activite2.heures = 10;
+        activite2.date = "2023-10-11";
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(activite1);
+        activites.add(activite2);
+        when(formulaireEntrant.getAllActivite()).thenReturn(activites);
+        verificateur.verificationDesHeures(activites);
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
+        int heuresCumulees = verificateur.heuresCumulees; // Assurez-vous que cette variable est accessible
+        assertTrue(heuresCumulees >= 42, "Les heures cumulées devraient être au moins 42");
+    }
 
     @Test
     void testVerificationDesHeures_Invalid() throws IOException {
@@ -137,36 +171,4 @@ class VerificateurFormulaireArchitectesTest {
                 "Les messages d'erreur attendus n'ont pas été trouvés"
         );
     }
-    @Test
-    void testVerificationDesHeures_Valid() throws IOException {
-        // Simuler 5 heures transférées
-        when(formulaireEntrant.getheuresTransferees()).thenReturn(5);
-
-        // Créer des activités avec un total d'heures suffisant
-        Activite activite1 = new Activite();
-        activite1.description = "Description 1";
-        activite1.categorie = "cours";
-        activite1.heures = 25;  // Augmenté pour atteindre le minimum requis
-        activite1.date = "2023-10-10";
-
-        Activite activite2 = new Activite();
-        activite2.description = "Description 2";
-        activite2.categorie = "atelier";
-        activite2.heures = 25;  // Augmenté pour atteindre le minimum requis
-        activite2.date = "2023-10-11";
-
-        ArrayList<Activite> activites = new ArrayList<>();
-        activites.add(activite1);
-        activites.add(activite2);
-
-        // Le total est maintenant de : 25 + 25 + 5(transférées) = 55 heures
-        when(formulaireEntrant.getAllActivite()).thenReturn(activites);
-
-        verificateur.verificationDesHeures(activites);
-
-        // Vérifier qu'aucune erreur n'a été ajoutée
-        verify(formulaireSortant, never()).ajouterErreur(anyString());
-    }
-
-
 }
