@@ -2,10 +2,8 @@ import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import java.io.File;
 import java.io.IOException;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class CreateurDeFichierSortieJSONTest {
@@ -23,7 +21,7 @@ class CreateurDeFichierSortieJSONTest {
     void testInsererErreur() {
         createur.insererErreur(objetAModifier, "Erreur 1");
         assertEquals(1, ((JSONArray) objetAModifier.get("erreurs")).size());
-        assertEquals("Erreur 1", ((JSONArray) objetAModifier.get("erreurs")).get(0));
+        assertEquals("Erreur 1", ((JSONArray) objetAModifier.get("erreurs")).getFirst());
 
         createur.insererErreur(objetAModifier, "Erreur 2");
         assertEquals(2, ((JSONArray) objetAModifier.get("erreurs")).size());

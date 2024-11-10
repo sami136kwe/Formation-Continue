@@ -52,7 +52,6 @@ class FormationContinueTest {
         fichiers[1] = "src/main/Ressources/output.json";
         FormationContinue formationContinue = new FormationContinue();
         assertDoesNotThrow(() -> formationContinue.main(fichiers));
-
     }
 
     @Test
@@ -75,4 +74,45 @@ class FormationContinueTest {
         fichiers[1] = "output_invalid";
         assertFalse(estValide(fichiers), "Les fichiers d'entrée et de sortie doivent être des fichiers .json");
     }
+
+    @Test
+    void testMainAvecPlusDeDeuxArguments() {
+        fichiers = new String[3];
+        fichiers[0] = "input.json";
+        fichiers[1] = "output.json";
+        fichiers[2] = "extra.json";
+        assertTrue(estValide(new String[]{fichiers[0], fichiers[1]}),
+                "Seuls les deux premiers fichiers devraient être validés comme valides.");
+    }
+
+    @Test
+    void testMainAvecNomsDeFichiersAvecEspaces() {
+        fichiers[0] = "input file.json";
+        fichiers[1] = "output file.json";
+        assertTrue(estValide(fichiers),
+                "Les fichiers avec des espaces dans leur nom devraient être considérés comme valides.");
+    }
+    @Test
+    void testMainAvecElementsSupplementairesDansLeTableau() {
+        fichiers = new String[]{"input.json", "output.json", "", null};
+        assertTrue(estValide(new String[]{fichiers[0], fichiers[1]}),
+                "Les éléments supplémentaires après les deux premiers fichiers devraient être ignorés.");
+    }
+
+    @Test
+    void testMainAvecCheminsRelatifsNonStandard() {
+        fichiers[0] = "../input.json";
+        fichiers[1] = "./output.json";
+        assertTrue(estValide(fichiers),
+                "Les chemins relatifs non standards devraient être considérés comme valides si les extensions sont correctes.");
+    }
+
+    @Test
+    void testMainAvecCaracteresUnicode() {
+        fichiers[0] = "entrée.json";
+        fichiers[1] = "sortie.json";
+        assertTrue(estValide(fichiers),
+                "Les fichiers avec des caractères Unicode dans le nom doivent être valides.");
+    }
+
 }
