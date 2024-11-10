@@ -1,228 +1,246 @@
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import java.io.File;
+import java.io.IOException;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+import org.mockito.Mockito;
 
-public class VerificateurDeFormulaireTest{
+class VerificateurDeFormulaireTest extends VerificateurDeFormulaire {
 
-//    VerificateurDeFormulaire verif = new VerificateurDeFormulaire();
-//    @BeforeEach
-//            void setUp() throws Exception {
-//        verif.initialisationDuVerificateur("input.json");
-//    }
-
-    VerificateurDeFormulaireTest(){
+    @Override
+    protected boolean validerLeCycle() {
+        return true; // Implémentation fictive pour les tests
     }
 
-//    @Test
-//    @DisplayName("Vérifie l'ensemble du formulaire entrant")
-//    void verifierFormation()  {
-//        //Vérifie que l'objet formulaireSortant n'est pas nul après les vérifications.
-//        assertNotNull(verif.formulaireSortant);
-//    }
+    @Override
+    public void verificationDesHeures(ArrayList<Activite> listeDesActivites) {
+        // Implémentation fictive pour les tests
+    }
 
-//    @Test
-//    @DisplayName("Verifier le cycle de formation")
-//    void validerLeCycle() throws Exception {
-//
-//        verif.initialisationDuVerificateur("input.json");
-//        int debutCycle = 2023;
-//        int finCycle = 2025;
-//
-//        for (int i = 1900; i < 2200; i++){
-//            for (int j = 1900; j < 2200; j++){
-//                String cycle = (i) +"-" + (j);
-//                String[] annees = cycle.split("-");
-//                int i1 = Integer.parseInt(annees[0]);
-//                int i2 = Integer.parseInt(annees[1]);
-//
-//                if(i1 == debutCycle && i2 == finCycle){
-//
-//                    assertTrue(verif.validerLeCycle(cycle));
-//                }
-//                else{
-//                    assertFalse(verif.validerLeCycle(cycle));
-//                }
-//            }
-//        }
-//    }
-
-//    @Test
-//    @DisplayName("Vérifier l'erreur des activites principales")
-//    void verificationDesHeuresActivitesPrincipales() {
-//        verif.verificationDesHeuresActivitesPrincipales();
-//
-//        for (int heures = 0; heures <= 100 ; heures++) {
-//            verif.heuresCumulees=heures;
-//            if (heures <= 17){
-//                assertTrue(verif.heuresCumulees <= 17,"Correcte");
-//            }else {
-//                assertFalse(verif.heuresCumulees <= 17, "Erreur");
-//            }
-//
-//        }
-//    }
-
-    @Test
-    @DisplayName("Vérifie l'ensemble des heures pour une catégorie")
-    void verificateurHeuresCategoriesSecondaires() {
-        int heuresMaximum = 23;
-        for (int heures = 0; heures <= 100; heures++) {
-            if(heures <= heuresMaximum){
-                assertTrue(heures <= heuresMaximum);
-            }
-            else{
-                assertFalse(heures <= heuresMaximum);
-            }
-        }
+    @BeforeEach
+    void setUp() {
+        this.formulaireEntrant = Mockito.mock(FormulaireEntrant.class);
+        this.formulaireSortant = Mockito.mock(FormulaireSortant.class);
+        this.cheminDuFichierEntrant = "src/main/Ressources/input.json";
+        this.cheminDuFichierSortant = "src/main/Ressources/output.json";
+        this.ANNEE_MINUMUM_DU_CYCLE = "2020";
+        this.ANNEE_MAXIMUM_DU_CYCLE = "2023";
+        this.DATE_MINIMUM_ACCEPTE = LocalDate.of(2020, 1, 1);
+        this.DATE_MAXIMUM_ACCEPTE = LocalDate.of(2023, 12, 31);
     }
 
     @Test
-    @DisplayName("Verifier les heures de presentation")
-    void maximumHeureCategoriePresentation() {
-        int heuresMaximum = 23;
-        for (int i = -100; i < 100; i++){
-            int heures = i;
-            boolean estValide = heures <= heuresMaximum && heures >= 0;
-            if(estValide){
-                assertTrue(estValide);
-            }
-            else{
-                assertFalse(estValide);
-            }
-        }
+    void testCycleEstValide() {
+        Mockito.when(formulaireEntrant.getCycle()).thenReturn("2020-2023");
+        assertTrue(cycleEstValide());
     }
 
     @Test
-    @DisplayName("Verifier les heures de groupe de discussion")
-    void maximumHeureGroupeDiscussion() {
-        int heuresMaximum = 17;
-
-        for (int i = -100; i < 100; i++){
-            int heures = i;
-            boolean estValide = heures <= heuresMaximum && heures >= 0;
-            if(estValide){
-                assertTrue(estValide);
-            }
-            else{
-                assertFalse(estValide);
-            }
-        }
+    void testEstUneDateValide() throws IOException {
+        Activite activite = new Activite("Cours de Java", "cours", 5, "2021-06-15");
+        assertTrue(estUneDateValide(activite));
     }
 
     @Test
-    @DisplayName("Verifier les heures de projet de recherche")
-    void maximumHeureProjetRecherche() {
-        int heuresMaximum = 23;
-
-        for (int i = -100; i < 100; i++){
-            int heures = i;
-            boolean estValide = heures <= heuresMaximum && heures >= 0;
-            if(estValide){
-                assertTrue(estValide);
-            }
-            else{
-                assertFalse(estValide);
-            }
-        }
+    void testEstUneDateInvalide() throws IOException {
+        Activite activite = new Activite("Cours de Java", "cours", 5, "2024-06-15");
+        assertFalse(estUneDateValide(activite));
     }
 
     @Test
-    @DisplayName("Verifier les heures de rédaction professionnelle")
-    void maximumHeureRedactionProfessionnelle() {
-        int heuresMaximum = 17;
-
-        for (int i = -100; i < 100; i++){
-            int heures = i;
-            boolean estValide = heures <= heuresMaximum && heures >= 0;
-            if(estValide){
-                assertTrue(estValide);
-            }
-            else{
-                assertFalse(estValide);
-            }
-        }
+    void testValiderUneCategorieActivite() {
+        Activite activite = new Activite("Atelier de test", "atelier", 5, "2021-06-15");
+        assertTrue(validerUneCategorieActivite(activite));
     }
 
     @Test
-    void verifierDateActivite() {
-        LocalDate dateMinimum = LocalDate.of(2023, 4, 1);
-        LocalDate dateMaximum = LocalDate.of(2025, 4, 1);
-
-        for (int i = 2020; i < 2030; i++) { //annee
-            for (int j = 1; j < 13; j++) { //mois
-                LocalDate date = LocalDate.of(i, j, 1);
-                boolean estValide = !date.isBefore(dateMinimum) && !date.isAfter(dateMaximum);
-                if (estValide) {
-                    assertTrue(estValide);
-                } else {
-                    assertFalse(estValide);
-                }
-            }
-        }
+    void testValiderUneCategorieActiviteInvalide() {
+        Activite activite = new Activite("Activité inconnue", "inconnue", 5, "2021-06-15");
+        assertFalse(validerUneCategorieActivite(activite));
     }
 
     @Test
-    void validerLesActivitesSecondaires() {
-
+    void testCalculerHeuresCours() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Cours de Java", "cours", 5, "2021-06-15"));
+        activites.add(new Activite("Cours de Python", "cours", 8, "2021-06-16"));
+        assertEquals(13, calculerHeuresCours(activites));
     }
 
     @Test
-    void validerCategorieActivite() {
-        String[] LISTE_DES_ACTIVITEES_ACCEPTEES = {"cours", "atelier", "séminaire", "colloque", "conférence", "lecture dirigée", "présentation", "groupe de discussion", "projet de recherche", "rédaction professionnelle"};
-
-        for (String categorie : LISTE_DES_ACTIVITEES_ACCEPTEES){
-            boolean estValide = true;
-            for (String categorieValide : LISTE_DES_ACTIVITEES_ACCEPTEES){
-                if (!categorie.equals(categorieValide)){
-                    estValide = false;
-                }
-            }
-            if(estValide){
-                assertTrue(estValide);
-            }
-            else{
-                assertFalse(estValide);
-            }
-        }
+    void testCalculerHeuresCoursAvecErreur() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Cours de Java", "cours", 15, "2021-06-15")); // Doit générer une erreur
+        assertEquals(10, calculerHeuresCours(activites)); // Vérifie que seules 10 heures sont comptabilisées
     }
-
-//    @Test
-//    public void testCalculerLesHeuresReportes() throws Exception {
-//        VerificateurDeFormulaire verificateur = new VerificateurDeFormulaire();
-//        int heures = 5;
-//        assertEquals(5, verificateur.calculerLesHeuresReportes(heures));
-//    }
 
     @Test
-    @DisplayName("Verifier les heures reprortee")
-    void insererErreurHeuresReportees() {
-        int heuresMaximum = 7;
-
-        for (int i = -10; i < 20; i++){
-            int heures = i;
-            boolean estValide = heures >= 0 && heures <= heuresMaximum;
-            if(estValide){
-                assertTrue(estValide);
-            }
-            else{
-                assertFalse(estValide);
-            }
-        }
+    void testInserrerErreurHeureJournalieres() {
+        Activite activite = new Activite("Atelier de test", "atelier", 15, "2021-06-15");
+        int heures = inserrerErreurHeureJournalieres(activite);
+        assertEquals(10, heures);
     }
 
-//    @Test
-//    void testVerifierFormulaire() throws Exception {
-//        // Préparer les données de test
-//        VerificateurDeFormulaire verif = new VerificateurDeFormulaire();
-//        FormulaireSortant formulaireSortant = new FormulaireSortant();
-//        formulaireSortant.formulaireSortantInit();
-//        verif.formulaireSortant = formulaireSortant;
-//        File outputFile = new File("output.json");
-//        assertNotNull(outputFile);
-//        assertTrue(outputFile.exists());
-//    }
+    @Test
+    void testFinValidation() throws IOException {
+        finValidation("src/main/Ressources/output.json");
+        Mockito.verify(formulaireSortant).ecrireLesResultatAuFichier("src/main/Ressources/output.json");
+    }
+
+    @Test
+    void testVerifierDateActiviteValide() throws IOException {
+        Activite activite = new Activite("Cours de Java", "cours", 5, "2021-06-15");
+        assertTrue(verifierDateActivite(activite));
+    }
+
+    @Test
+    void testVerifierDateActiviteInvalide() throws IOException {
+        Activite activite = new Activite("Cours de Java", "cours", 5, "2024-06-15");
+        assertFalse(verifierDateActivite(activite));
+    }
+
+    @Test
+    void testValiderToutesLesCategoriesDesActivites() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Atelier de test", "atelier", 5, "2021-06-15"));
+        activites.add(new Activite("Activité inconnue", "inconnue", 5, "2021-06-15"));
+        ArrayList<Activite> resultats = validerToutesLesCategoriesDesActivites(activites);
+        assertEquals(1, resultats.size()); // Une seule activité valide
+    }
+
+    @Test
+    void testValiderToutesLesDatesDesActivites() throws IOException {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Cours de Java", "cours", 5, "2021-06-15"));
+        activites.add(new Activite("Cours de Java", "cours", 5, "2024-06-15")); // Date invalide
+        ArrayList<Activite> resultats = validerToutesLesDatesDesActivites(activites);
+        assertEquals(1, resultats.size()); // Une seule activité valide
+    }
+
+    @Test
+    void testValiderToutesLesHeuresDesActivites() throws IOException {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Cours de Java", "cours", -5, "2021-06-15")); // Heures invalides
+        activites.add(new Activite("Cours de Java", "cours", 5, "2021-06-15"));
+        ArrayList<Activite> resultats = validerToutesLesHeuresDesActivites(activites);
+        assertEquals(2, resultats.size()); // Une seule activité valide
+    }
+    @Test
+    void testCalculerHeuresAtelier() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Atelier 1", "atelier", 5, "2021-06-15"));
+        activites.add(new Activite("Atelier 2", "atelier", 8, "2021-06-16"));
+        assertEquals(13, calculerHeuresAtelier(activites)); // 5 + 5
+    }
+
+    @Test
+    void testCalculerHeuresAtelierAvecHeuresExcedentaires() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Atelier 1", "atelier", 15, "2021-06-15")); // Doit compter 10 heures
+        assertEquals(10, calculerHeuresAtelier(activites));
+    }
+
+    @Test
+    void testCalculerHeuresSeminaire() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Séminaire 1", "séminaire", 5, "2021-06-15"));
+        activites.add(new Activite("Séminaire 2", "séminaire", 8, "2021-06-16"));
+        assertEquals(13, calculerHeuresSeminaire(activites)); // 5 + 5
+    }
+
+    @Test
+    void testCalculerHeuresColloque() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Colloque 1", "colloque", 5, "2021-06-15"));
+        activites.add(new Activite("Colloque 2", "colloque", 8, "2021-06-16"));
+        assertEquals(13, calculerHeuresColloque(activites)); // 5 + 5
+    }
+
+    @Test
+    void testCalculerHeuresConference() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Conférence 1", "conférence", 5, "2021-06-15"));
+        activites.add(new Activite("Conférence 2", "conférence", 8, "2021-06-16"));
+        assertEquals(13, calculerHeuresConference(activites)); // 5 +  5
+    }
+
+    @Test
+    void testCalculerHeuresLectureDirige() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Lecture Dirigée 1", "lecture dirigée", 5, "2021-06-15"));
+        activites.add(new Activite("Lecture Dirigée 2", "lecture dirigée", 8, "2021-06-16"));
+        assertEquals(13, calculerHeuresLectureDirige(activites)); // 5 + 5
+    }
+
+    @Test
+    void testCalculerHeuresPresentation() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Présentation 1", "présentation", 5, "2021-06-15"));
+        activites.add(new Activite("Présentation 2", "présentation", 8, "2021-06-16"));
+        assertEquals(13, calculerHeuresPresentation(activites));
+    }
+
+    @Test
+    void testCalculerHeuresGroupeDeDiscussion() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Groupe de Discussion 1", "groupe de discussion", 5, "2021-06-15"));
+        activites.add(new Activite("Groupe de Discussion 2", "groupe de discussion", 8, "2021-06-16"));
+        assertEquals(13, calculerHeuresGroupeDeDiscussion(activites));
+    }
+
+    @Test
+    void testCalculerHeuresProjetDeRecherche() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Projet de Recherche 1", "projet de recherche", 5, "2021-06-15"));
+        activites.add(new Activite("Projet de Recherche 2", "projet de recherche", 8, "2021-06-16"));
+        assertEquals(13, calculerHeuresProjetDeRecherche(activites));
+    }
+
+    @Test
+    void testCalculerHeuresRedactionProfessionnelle() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Rédaction Professionnelle 1", "rédaction professionnelle", 5, "2021-06-15"));
+        activites.add(new Activite("Rédaction Professionnelle 2", "rédaction professionnelle", 8, "2021-06-16"));
+        assertEquals(13, calculerHeuresRedactionProfessionnelle(activites));
+    }
+
+
+    @Test
+    void testEstBisextileEtValideAvecDateValide() throws IOException {
+        String date = "2020-02-29";
+        estBisextileEtValide(date);
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
+    }
+
+
+
+    @Test
+    void testCalculerHeureAComptabiliser() {
+        Activite activite = new Activite("Atelier 1", "atelier", 15, "2021-06-15");
+        assertEquals(10, CalculerHeureAComptabiliser(activite)); // Doit compter 10 heures
+    }
+
+    @Test
+    void testCalculerHeureAComptabiliserAvecHeuresValides() {
+        Activite activite = new Activite("Atelier 2", "atelier", 5, "2021-06-15");
+        assertEquals(5, CalculerHeureAComptabiliser(activite)); // Doit compter 5 heures
+    }
+    @Test
+    void testCreerListeDActivitesValides() throws IOException {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Cours de Java", "cours", 5, "2021-06-15"));
+        activites.add(new Activite("Atelier de test", "atelier", 8, "2021-06-16"));
+        activites.add(new Activite("Séminaire invalide", "inconnu", 3, "2021-06-17")); // Catégorie invalide
+        activites.add(new Activite("Cours invalide", "cours", -5, "2021-06-18")); // Heures invalides
+        activites.add(new Activite("Conférence valide", "conférence", 4, "2021-06-19"));
+        Mockito.when(formulaireEntrant.getAllActivite()).thenReturn(activites);
+        Mockito.doNothing().when(formulaireSortant).ecrireLesResultatAuFichier(Mockito.anyString());
+        ArrayList<Activite> listeValide = creerListeDActivitesValides();
+        assertEquals(4, listeValide.size());
+        assertTrue(listeValide.stream().anyMatch(a -> a.getCategorie().equals("cours") && a.getHeures() == 5));
+        assertTrue(listeValide.stream().anyMatch(a -> a.getCategorie().equals("atelier") && a.getHeures() == 8));
+        assertTrue(listeValide.stream().anyMatch(a -> a.getCategorie().equals("conférence") && a.getHeures() == 4));
+    }
 }

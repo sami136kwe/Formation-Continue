@@ -1,118 +1,158 @@
+import org.json.simple.parser.ParseException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 
+import java.io.IOException;
+import java.time.LocalDate;
+import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
-public class VerificateurDeFormulaireGeologuesTest {
-
-    private VerificateurDeFormulaireGeologues verificateur;
-    private FormulaireEntrant formulaireEntrant;
-    private FormulaireSortant formulaireSortant;
+class VerificateurDeFormulaireGeologuesTest extends VerificateurDeFormulaireGeologues {
 
     @BeforeEach
-    public void setUp() {
-        verificateur = new VerificateurDeFormulaireGeologues();
-        formulaireEntrant = new FormulaireEntrant();
-        formulaireSortant = new FormulaireSortant();
-        verificateur.formulaireEntrant = formulaireEntrant;
-        verificateur.formulaireSortant = formulaireSortant;
+    void setUp() {
+        this.formulaireEntrant = Mockito.mock(FormulaireEntrant.class);
+        this.formulaireSortant = Mockito.mock(FormulaireSortant.class);
+        this.cheminDuFichierEntrant = "src/main/Ressources/input.json";
+        this.cheminDuFichierSortant = "src/main/Ressources/output.json";
     }
 
     @Test
-    public void testCycleInvalide() throws Exception {
-        formulaireEntrant.cycle = "2020-2023"; // Cycle invalide
-        verificateur.verificationDesHeures();
-        assertTrue(formulaireSortant.erreurs.contains("Le cycle 2020-2023 n'est pas valide. Seul le cycle '2021-2024' est supporté."));
+    void testCycleEstValide() {
+        Mockito.when(formulaireEntrant.getCycle()).thenReturn("2021-2024");
+        assertTrue(cycleEstValide());
     }
 
     @Test
-    public void testHeuresMinimales() throws Exception {
-        formulaireEntrant.cycle = "2021-2024";
-        Activite[] activites = new Activite[4];
-        activites[0] = new Activite("Cours 1", "cours", 20, "2022-01-01");
-        activites[1] = new Activite("Cours 2", "cours", 20, "2023-01-01");
-        activites[2] = new Activite("Projet de recherche 1", "projet de recherche", 3, "2022-01-01");
-        activites[3] = new Activite("Groupe de discussion 1", "groupe de discussion", 1, "2022-01-01");
-        formulaireEntrant.activites = activites;
-
-        verificateur.verificationDesHeures();
-        assertTrue(formulaireSortant.erreurs.isEmpty());
+    void testCycleEstInvalide() {
+        Mockito.when(formulaireEntrant.getCycle()).thenReturn("2020-2023");
+        assertFalse(cycleEstValide());
     }
 
     @Test
-    public void testHeuresMinimalesCours() throws Exception {
-        formulaireEntrant.cycle = "2021-2024";
-        Activite[] activites = new Activite[3];
-        activites[0] = new Activite("Cours 1", "cours", 15, "2022-01-01");
-        activites[1] = new Activite("Projet de recherche 1", "projet de recherche", 3, "2022-01-01");
-        activites[2] = new Activite("Groupe de discussion 1", "groupe de discussion", 1, "2022-01-01");
-        formulaireEntrant.activites = activites;
+    void testEstUneDateValide() {
+        // Initialisation des dates
+        DATE_MINIMUM_ACCEPTE = LocalDate.of(2021, 6, 1);
+        DATE_MAXIMUM_ACCEPTE = LocalDate.of(2024, 6, 1);
 
-        verificateur.verificationDesHeures();
-        assertTrue(formulaireSortant.erreurs.contains(VerificateurDeFormulaireGeologues.ERREUR_HEURES_DE_COURS_BASSE));
+        Activite activite = new Activite("Cours de Géologie", "cours", 5, "2021-06-15");
+        assertTrue(estUneDateValide(activite));
     }
 
     @Test
-    public void testHeuresMinimalesProjetRecherche() throws Exception {
-        formulaireEntrant.cycle = "2021-2024";
-        Activite[] activites = new Activite[3];
-        activites[0] = new Activite("Cours 1", "cours", 30, "2022-01-01");
-        activites[1] = new Activite("Cours 2", "cours", 20, "2023-01-01");
-        activites[2] = new Activite("Groupe de discussion 1", "groupe de discussion", 1, "2022-01-01");
-        formulaireEntrant.activites = activites;
+    void testEstUneDateInvalide() {
+        // Initialisation des dates
+        DATE_MINIMUM_ACCEPTE = LocalDate.of(2021, 6, 1);
+        DATE_MAXIMUM_ACCEPTE = LocalDate.of(2024, 6, 1);
 
-        verificateur.verificationDesHeures();
-        assertTrue(formulaireSortant.erreurs.contains(VerificateurDeFormulaireGeologues.ERREUR_HEURES_DE_PROJET_BASSE));
+        Activite activite = new Activite("Cours de Géologie", "cours", 5, "2024-06-15");
+        assertFalse(estUneDateValide(activite));
     }
 
     @Test
-    public void testHeuresMinimalesGroupeDiscussion() throws Exception {
-        formulaireEntrant.cycle = "2021-2024";
-        Activite[] activites = new Activite[2];
-        activites[0] = new Activite("Cours 1", "cours", 30, "2022-01-01");
-        activites[1] = new Activite("Projet de recherche", "projet de recherche", 30, "2023-01-01");
-        formulaireEntrant.activites = activites;
-
-        verificateur.verificationDesHeures();
-        assertTrue(formulaireSortant.erreurs.contains(VerificateurDeFormulaireGeologues.ERREUR_HEURES_DE_GROUPE_BASSE));
+    void testCalculerHeuresCours() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Cours de Géologie", "cours", 5, "2021-06-15"));
+        activites.add(new Activite("Cours de Chimie", "cours", 8, "2021-06-16"));
+        assertEquals(13, calculerHeuresCours(activites));
     }
 
     @Test
-    public void testHeuresMinimalesTotal() throws Exception {
-        formulaireEntrant.cycle = "2021-2024";
-        Activite[] activites = new Activite[3];
-        activites[0] = new Activite("Cours 1", "cours", 20, "2022-01-01");
-        activites[1] = new Activite("Cours 2", "cours", 20, "2023-01-01");
-        activites[2] = new Activite("Groupe de discussion 1", "groupe de discussion", 1, "2022-01-01");
-        formulaireEntrant.activites = activites;
-
-        verificateur.verificationDesHeures();
-        assertTrue(formulaireSortant.erreurs.contains(VerificateurDeFormulaireGeologues.ERREUR_HEURES_TOTAL_BASSE));
+    void testCalculerHeuresProjetDeRecherche() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Projet de Recherche", "projet de recherche", 3, "2021-06-15"));
+        assertEquals(3, calculerHeuresProjetDeRecherche(activites));
     }
 
     @Test
-    public void testActivitesHorsCycle() throws Exception {
-        formulaireEntrant.cycle = "2021-2024";
-        Activite[] activites = new Activite[2];
-        activites[0] = new Activite("Cours 1", "cours", 20, "2020-01-01");
-        activites[1] = new Activite("Cours 2", "cours", 20, "2023-01-01");
-        formulaireEntrant.activites = activites;
-
-        verificateur.verificationDesHeures();
-        assertTrue(formulaireSortant.erreurs.contains("Les activités doivent être effectuées entre le 1er juin 2021 et le 1er juin 2024."));
+    void testCalculerHeuresGroupeDeDiscussion() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Groupe de Discussion", "groupe de discussion", 1, "2021-06-15"));
+        assertEquals(1, calculerHeuresGroupeDeDiscussion(activites));
     }
 
     @Test
-    public void testActivitesValides() throws Exception {
-        formulaireEntrant.cycle = "2021-2024";
-        Activite[] activites = new Activite[4];
-        activites[0] = new Activite("Cours 1", "cours", 30, "2022-01-01");
-        activites[1] = new Activite("Cours 2", "cours", 30, "2023-01-01");
-        activites[2] = new Activite("Projet de recherche 1", "projet de recherche", 5, "2022-01-01");
-        activites[3] = new Activite("Groupe de discussion 1", "groupe de discussion", 1, "2022-01-01");
-        formulaireEntrant.activites = activites;
+    void testHeuresCoursAtteint() {
+        // Simuler une activité avec moins d'heures que le minimum requis
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Cours de Géologie", "cours", 21, "2021-06-15")); // Insuffisant
+        verificationDesHeures(activites); // Appel de la méthode qui utilise heuresCoursAtteint
 
-        verificateur.verificationDesHeures();
-        assertTrue(formulaireSortant.erreurs.isEmpty());
+        // Vérifiez que l'erreur a été ajoutée
+        verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_COURS_BASSE);
+    }
+
+    @Test
+    void testHeuresProjetDeRechercheAtteint() {
+        // Simuler une activité avec moins d'heures que le minimum requis
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Projet de Recherche", "projet de recherche", 2, "2021-06-15")); // Insuffisant
+        verificationDesHeures(activites); // Appel de la méthode qui utilise heuresProjetDeRechercheAtteint
+
+        // Vérifiez que l'erreur a été ajoutée
+        verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_PROJET_BASSE);
+    }
+
+    @Test
+    void testHeuresGroupeDeDiscussionAtteint() {
+        // Simuler une activité avec moins d'heures que le minimum requis
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Groupe de Discussion", "groupe de discussion", 0, "2021-06-15")); // Insuffisant
+        verificationDesHeures(activites); // Appel de la méthode qui utilise heuresGroupeDeDiscussionAtteint
+
+        // Vérifiez que l'erreur a été ajoutée
+        verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_GROUPE_BASSE);
+    }
+
+    @Test
+    void testVerifierHeuresMinimumGeologues() {
+        verifierHeuresMinimumGeologues(54);
+        verify(formulaireSortant).ajouterErreur("Un minimum de 55 heures de formation est requis pour les géologues");
+    }
+
+    @Test
+    void testVerifierHeuresMinimumGeologuesValide() {
+        verifierHeuresMinimumGeologues(55);
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
+    }
+
+    @Test
+    void testFinValidation() throws IOException {
+        finValidation("src/main/Ressources/output.json");
+        verify(formulaireSortant).ecrireLesResultatAuFichier("src/main/Ressources/output.json");
+    }
+
+    @Test
+    void testInitialisationDuVerificateur() throws IOException, ParseException {
+        initialisationDuVerificateur("src/main/Ressources/input.json");
+        assertEquals("2021", ANNEE_MINUMUM_DU_CYCLE);
+        assertEquals("2024", ANNEE_MAXIMUM_DU_CYCLE);
+        assertEquals(LocalDate.of(2021, 6, 1), DATE_MINIMUM_ACCEPTE);
+        assertEquals(LocalDate.of(2024, 6, 1), DATE_MAXIMUM_ACCEPTE);
+    }
+
+    @Test
+    void testCalculerHeuresAvecMinimum() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Cours de Géologie", "cours", 22, "2021-06-15"));
+        activites.add(new Activite("Projet de Recherche", "projet de recherche", 3, "2021-06-16"));
+        activites.add(new Activite("Groupe de Discussion", "groupe de discussion", 1, "2021-06-17"));
+        int heuresCumulees = CalculerHeuresAvecMinimum(activites);
+        assertEquals(14, heuresCumulees);
+    }
+
+    @Test
+    void testCalculerHeuresAvecMinimumInsuffisantes() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Cours de Géologie", "cours", 20, "2021-06-15")); // Insuffisant
+        activites.add(new Activite("Projet de Recherche", "projet de recherche", 2, "2021-06-16")); // Insuffisant
+        activites.add(new Activite("Groupe de Discussion", "groupe de discussion", 0, "2021-06-17")); // Insuffisant
+        int heuresCumulees = CalculerHeuresAvecMinimum(activites);
+        assertEquals(12, heuresCumulees); // Doit générer des erreurs
+        verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_COURS_BASSE);
+        verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_PROJET_BASSE);
+        verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_GROUPE_BASSE);
     }
 }

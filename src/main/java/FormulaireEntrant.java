@@ -69,7 +69,7 @@ class Activite{
  * le formulaire de formation continue qui sera analyzé.
  */
 public class FormulaireEntrant{
-    private String numeroDePermis;
+    protected String numeroDePermis;
     String cycle;
     private int heuresTransferees;
     private int nombreDactivites;

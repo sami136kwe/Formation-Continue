@@ -35,10 +35,10 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
 
     private static final int HEURES_MINIMUM_POUR_LES_ACTIVITES = 17;
 
-    private static final String    ERREUR_HEURES_REPORTEES_ELEVEES =  "Le nombre d'heures transférées ne peut pas " +
+   protected static final String    ERREUR_HEURES_REPORTEES_ELEVEES =  "Le nombre d'heures transférées ne peut pas " +
             "dépasser 7. Seulement 7 heures seront " +
             "comptabilisees pour le calcul";
-    private static final String    ERREUR_HEURES_REPORTEES_NEGATIF =  "Le nombre d'heures transférées ne peut pas " +
+    protected static final String    ERREUR_HEURES_REPORTEES_NEGATIF =  "Le nombre d'heures transférées ne peut pas " +
             "être négatif.";
     protected static final String  ERREUR_HEURES_MINIMUM_ACTIVITE =  "Un minimum de 17 heures doivent être " +
             "déclarées pour les catégories suivantes : " +
@@ -197,12 +197,11 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
         heuresMinimumCumulees += calculerHeuresCours(listeDesActivites);
         heuresMinimumCumulees += calculerHeuresAtelier(listeDesActivites);
         heuresMinimumCumulees += calculerHeuresSeminaire(listeDesActivites);
-        heuresMinimumCumulees += calculerHeuresColloque(listeDesActivites);
-        heuresMinimumCumulees += calculerHeuresConference(listeDesActivites);
-        heuresMinimumCumulees += calculerHeuresLectureDirige(listeDesActivites);
+        heuresMinimumCumulees += calculerHeuresCours(listeDesActivites);
+        heuresMinimumCumulees += calculerHeuresAtelier(listeDesActivites);
+        heuresMinimumCumulees += calculerHeuresSeminaire(listeDesActivites);
         return heuresMinimumCumulees;
     }
-
     /**
      * La méthode heuresAvecMinimumAtteint valide si le minimum d'heure requise pendant le cycle a été atteinte pour
      * les catégories exigés.
