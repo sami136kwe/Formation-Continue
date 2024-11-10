@@ -69,24 +69,26 @@ Au fil du projet on mettait à jour le projet à travers des commandes, voici le
 
 ## Documentation
 Le logiciel valide les informations selon plusieurs règles et exigences pour les ordres professionnels (architectes, géologues, psychologues). Les règles sont définies en fonction du type d'ordre, du cycle de formation, des catégories reconnues, des heures minimales et maximales, ainsi que des conditions de transfert d'heures.
+
 - `FormationContinue` : Classe principale qui gère le processus de validation.
-- `ParseurJSON` : Gère l'analyse des fichiers JSON.
-- `CreateurDeFichierSortieJSON` gère la création et la manipulation d'un fichier JSON de sortie, permettant d'ajouter des erreurs, de vérifier si un dossier est complet, d'afficher les résultats, et de sauvegarder le contenu formaté dans un fichier.
-  Formulaire : Représente le formulaire à valider, avec méthodes pour lire le JSON d'entrée.
+- `LectureDeFichierJSON` : Cette classe lit et analyse les fichiers JSON d'entrée. Elle extrait les données des formulaires de formation continue pour les ordres professionnels et les convertit en objets Java que le programme peut traiter.
+- `CreateurDeFichierSortieJSON` : Gère la création et la manipulation d'un fichier JSON de sortie, permettant d'ajouter des erreurs, de vérifier si un dossier est complet, d'afficher les résultats, et de sauvegarder le contenu formaté dans un fichier.
+- `Formulaire` : Représente le formulaire à valider, avec des méthodes pour lire le JSON d'entrée.
 - `FormulaireEntrant` et `FormulaireSortant` : Gèrent respectivement la lecture et l'écriture des fichiers JSON.
 - `Activite` : Représente une activité dans le formulaire.
 - `Utilitaire` : Contient des méthodes utilitaires pour la validation.
 - `VerificateurDePermis` : Valide les numéros de permis.
 - `VerificateurDeFormulaire` : Contient les méthodes de validation pour le formulaire (cycle, catégories, heures).
-- `VerificateurDeFormulairePsychologues`, `VerificateurFormulaireArchitectes`, et `VerificateurDeFormulaireGeologues` héritent de `VerificateurDeFormulaire` et appliquent des règles de validation spécifiques aux psychologues, architectes, et géologues respectivement.
+- `VerificateurDeFormulairePsychologues`, `VerificateurFormulaireArchitectes`, et `VerificateurDeFormulaireGeologues` : Héritent de `VerificateurDeFormulaire` et appliquent des règles de validation spécifiques aux psychologues, architectes, et géologues respectivement.
+
 ### Exigences Fonctionnelles
 1. Validation de la structure du fichier JSON d'entrée.
 2. Vérification du cycle de formation (uniquement les cycles spécifiés sont acceptés).
 3. Validation du numéro de permis (lettre suivie de 4 chiffres, parmi les lettres A, T, M, K).
 4. Contrôle de la durée minimale et maximale des heures selon les règles de chaque ordre :
-  - **Architectes** : Minimum de 40 heures par cycle, dont 17 heures dans les catégories principales.
-  - **Géologues** : Minimum de 55 heures par cycle, sans transfert d'heures.
-  - **Psychologues** : Minimum de 90 heures par cycle, sans transfert d'heures.
+   - **Architectes** : Minimum de 40 heures par cycle, dont 17 heures dans les catégories principales.
+   - **Géologues** : Minimum de 55 heures par cycle, sans transfert d'heures.
+   - **Psychologues** : Minimum de 90 heures par cycle, sans transfert d'heures.
 5. Validation des catégories reconnues et des dates des activités, avec gestion des heures pour les activités répétées sur plusieurs jours.
 
 ### Exemples de Fichiers
