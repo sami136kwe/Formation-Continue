@@ -12,10 +12,22 @@ Le projet utilise une branche principale et des branches temporaires pour les fo
 ### Branches de fonctionnalités :
 
 - **psychologue** : Branche de fonctionnalité dédiée aux tâches et ajouts requis pour les psychologues.
+
 - **add-order-field-and-validator** : Branche pour l’ajout du champ `ordre` et les fonctionnalités pour les architectes.
+
 - **fonctionnalites** : Branche pour la fonctionnalité géologues.
+
 - **architectes** : Branche pour ajouter des méthodes, tests et corrections pour les architectes.
+
 - **updatejsonreader** : Branche créée pour la séparation du parseur JSON en deux classes suivant le principe de responsabilité unique (SRP).
+
+- **Javadoc** : Cette branche est dédiée à la documentation du code. Elle contient les modifications apportées uniquement pour documenter les classes, méthodes, et attributs en utilisant le format de Javadoc. Cela permet de garder la documentation à jour sans toucher aux fonctionnalités ou à la logique de l'application.
+
+- **Refactoring** : Cette branche est utilisée pour améliorer le code sans en modifier le comportement. Les modifications incluent la simplification du code, la réorganisation de la structure, et l'optimisation de la lisibilité et de la maintenabilité. Le but est d'améliorer la qualité du code sans affecter les fonctionnalités existantes.
+
+
+
+
 
 ## 2. Workflow de Développement
 
@@ -32,7 +44,7 @@ Le projet utilise une branche principale et des branches temporaires pour les fo
 
 2. **Développer la fonctionnalité**
 
-   Travailler sur la branche (par exemple, `add-order-field-and-validator`, `psychologues`, `fonctionnalites`) et faire des commits réguliers. Utiliser des messages de commit clairs pour expliquer les changements.
+   Travailler sur la branche (par exemple, `add-order-field-and-validator`, `psychologues`, `fonctionnalites`,`architectes`,`updatejsonreader`,`Javadoc`,`Refactoring`) et faire des commits réguliers. Utiliser des messages de commit clairs pour expliquer les changements.
 
    ```bash
    git add .
