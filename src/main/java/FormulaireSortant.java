@@ -14,14 +14,22 @@ public class FormulaireSortant{
     protected ArrayList<String> erreurs = new ArrayList<String>();
     public JSONObject sortieDesResultats;
 
+    /**
+     * @param estComplet setter pour le boolean estComplet
+     */
     public void setEstComplet(boolean estComplet) {
         formulaireEstComplet = estComplet;
     }
 
+    /**
+     * La méthode ajouterErreur nous permet d'ajouter un message d'erreur dans la liste des erreurs se trouvant
+     * dans le formulaire sortant qui seront envoyer vers le fichier de sortie.
+     *
+     * @param erreur le message d'erreur qui sera ajouter a la liste d'erreurs.
+     */
     public void ajouterErreur(String erreur){
         erreurs.add(erreur);
     }
-
 
     /**
      * La méthode ecrireLesResultatAuFichier transmet les résultats receuillit à la classe CreateurDeFichierSortieJSON
@@ -31,17 +39,13 @@ public class FormulaireSortant{
      * @throws IOException si le chemin du fichier de sortie est invalide ou innaccessible.
      */
     public void ecrireLesResultatAuFichier(String fichierDeSortie) throws IOException {
-        if (erreurs.isEmpty()) {
-            sortieDesResultats.put("complet", true);
-        } else {
-            sortieDesResultats.put("complet", false);
-        }
-
+        if ( erreurs.isEmpty() ) { sortieDesResultats.put( "complet", true ); }
+        else { sortieDesResultats.put( "complet", false ); }
         JSONArray listeDesErreures = (JSONArray)sortieDesResultats.get("erreurs");
         listeDesErreures.addAll(erreurs);
 
-        CreateurDeFichierSortieJSON.sauvegarderFicherResultat(sortieDesResultats,fichierDeSortie);
-        CreateurDeFichierSortieJSON.afficherResultats(sortieDesResultats);
+        CreateurDeFichierSortieJSON.sauvegarderFicherResultat( sortieDesResultats,fichierDeSortie );
+        CreateurDeFichierSortieJSON.afficherResultats( sortieDesResultats );
     }
 
     /**

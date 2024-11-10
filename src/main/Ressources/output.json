@@ -1,6 +1,7 @@
 {
   "complet": false,
   "erreurs": [
-    "Erreur de test"
+    "Un minimum de 25 heures doivent être déclarées pour la catégorie : cours",
+    "Un minimum de 90 heures de formation est requis pour les psychologues"
   ]
 }

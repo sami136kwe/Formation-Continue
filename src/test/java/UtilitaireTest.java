@@ -1,9 +1,25 @@
+import org.json.simple.JSONObject;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import static org.junit.jupiter.api.Assertions.*;
 
-public class UtilitaireTest {
+class UtilitaireTest {
 
+    private static Path tempFileArchitectes;
+    private static Path tempFileGeologues;
+    private static Path tempFilePsychologues;
 
+    @BeforeAll
+    static void setUp() throws IOException {
+        // Create temporary JSON files with different "ordre" values
+        tempFileArchitectes = createTempJsonFile("Architectes");
+        tempFileGeologues = createTempJsonFile("Géologues");
+        tempFilePsychologues = createTempJsonFile("Psychologues");
+    }
 
     @Test
     void comparerStringEtTableau_STRING() {
@@ -23,8 +39,6 @@ public class UtilitaireTest {
         assertFalse(Utilitaire.comparerStringEtTableau("string1", tableauDeString));
     }
 
-
-
     @Test
     void comparerCharEtTableau_Char() {
         char[] lettre = {'a', 'b', 'c'};
@@ -43,8 +57,6 @@ public class UtilitaireTest {
         assertFalse(Utilitaire.comparerCharEtTableau('a', lettre));
     }
 
-
-
     @Test
     void charEstUnNombre_Chiffre() {
         assertTrue(Utilitaire.charEstUnNombre('5'));
@@ -54,8 +66,6 @@ public class UtilitaireTest {
     void charEstUnNombre_PasChiffre() {
         assertFalse(Utilitaire.charEstUnNombre('%'));
     }
-
-
 
     @Test
     void contientSeulementDesNombres_ChaineChiffre() {
@@ -70,6 +80,55 @@ public class UtilitaireTest {
     @Test
     void contientSeulementDesNombres_ChaineVide() {
         assertTrue(Utilitaire.contientSeulementDesNombres(""));
-
     }
+
+    private static Path createTempJsonFile(String ordreValue) throws IOException {
+        Path tempFile = Files.createTempFile("test_formulaire", ".json");
+        JSONObject mockJsonData = new JSONObject();
+        mockJsonData.put("ordre", ordreValue);
+
+        try (FileWriter writer = new FileWriter(tempFile.toFile())) {
+            writer.write(mockJsonData.toJSONString());
+        }
+        return tempFile;
+    }
+
+    @Test
+    void testComparerStringEtTableau() {
+        String[] acceptedStrings = {"Architectes", "Géologues", "Psychologues"};
+
+        assertTrue(Utilitaire.comparerStringEtTableau("Architectes", acceptedStrings));
+        assertFalse(Utilitaire.comparerStringEtTableau("Médecins", acceptedStrings));
+    }
+
+
+
+    @Test
+    void testMainAvecDeuxArgumentsValides() {
+        String[] fichiers = new String[2];
+        fichiers[0] = "src/main/Ressources/input.json"; // Chemin vers le fichier d'entrée
+        fichiers[1] = "src/main/Ressources/output.json"; // Chemin vers le fichier de sortie
+        FormationContinue formationContinue = new FormationContinue();
+        assertDoesNotThrow(() -> formationContinue.main(fichiers), "La méthode main devrait fonctionner sans lancer d'exception.");
+    }
+
+    @Test
+    void testComparerCharEtTableau() {
+        char[] allowedChars = {'A', 'B', 'C', 'D'};
+        assertTrue(Utilitaire.comparerCharEtTableau('A', allowedChars));
+        assertFalse(Utilitaire.comparerCharEtTableau('E', allowedChars));
+    }
+
+    @Test
+    void testCharEstUnNombre() {
+        assertTrue(Utilitaire.charEstUnNombre('3'));
+        assertFalse(Utilitaire.charEstUnNombre('a'));
+    }
+
+    @Test
+    void testContientSeulementDesNombres() {
+        assertTrue(Utilitaire.contientSeulementDesNombres("123456"));
+        assertFalse(Utilitaire.contientSeulementDesNombres("123A56"));
+    }
+
 }

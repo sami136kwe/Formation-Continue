@@ -1,9 +1,7 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
 import java.io.IOException;
 import java.util.ArrayList;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class VerificateurDeFormulairePsychologuesTest {
@@ -44,7 +42,7 @@ class VerificateurDeFormulairePsychologuesTest {
     }
 
     @Test
-    void testValiderLeCycleInvalide() throws IOException {
+    void testValiderLeCycleInvalide() {
         formulaireEntrant.cycle = "2018-2022"; // Mise à jour directe pour le test
         boolean resultat = verificateur.cycleEstValide();
         assertFalse(resultat);
@@ -64,7 +62,7 @@ class VerificateurDeFormulairePsychologuesTest {
         verificateur.heureDeCoursInsuffisantes();
         assertFalse(formulaireSortant.erreurs.isEmpty());
         assertEquals("Un minimum de 25 heures doivent être déclarées pour la catégorie : cours",
-                formulaireSortant.erreurs.get(0));
+                formulaireSortant.erreurs.getFirst());
     }
 
 
@@ -101,7 +99,7 @@ class VerificateurDeFormulairePsychologuesTest {
 
         assertFalse(formulaireSortant.erreurs.isEmpty(), "Des erreurs devraient exister pour heures insuffisantes.");
         assertEquals("Un minimum de 25 heures doivent être déclarées pour la catégorie : cours",
-                formulaireSortant.erreurs.get(0));
+                formulaireSortant.erreurs.getFirst());
         }
 
     @Test
@@ -109,6 +107,6 @@ class VerificateurDeFormulairePsychologuesTest {
         verificateur.verifierHeuresMinimumPsychologues(80);
         assertFalse(formulaireSortant.erreurs.isEmpty());
         assertEquals("Un minimum de 90 heures de formation est requis pour les psychologues",
-                formulaireSortant.erreurs.get(0));
+                formulaireSortant.erreurs.getFirst());
     }
 }
