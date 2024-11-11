@@ -12,7 +12,7 @@ Cest un logiciel qui consiste a faire la validation des déclarations d'activit�
 3. [Instructions d'Installation](#instructions-dinstallation)
 4. [Instructions d'Utilisation](#instructions-dutilisation)
 5. [Documentation](#documentation)
-6. [Exigences Techniques](#exigences-techniques)
+6. [Exigences fonctionnelles](#exigences-fonctionnelles)
 
 ## Technologies Utilisées
 - **Langage** : Java (openjdk-23)
@@ -84,7 +84,7 @@ Le logiciel valide les informations selon plusieurs règles et exigences pour le
 ### Exigences Fonctionnelles
 1. Validation de la structure du fichier JSON d'entrée.
 2. Vérification du cycle de formation (uniquement les cycles spécifiés sont acceptés).
-3. Validation du numéro de permis (lettre suivie de 4 chiffres, parmi les lettres A, T, M, K).
+3. Validation du numéro de permis (lettre suivie de 4 chiffres, parmi les lettres A, R, S ou Z.).
 4. Contrôle de la durée minimale et maximale des heures selon les règles de chaque ordre :
    - **Architectes** : Minimum de 40 heures par cycle, dont 17 heures dans les catégories principales.
    - **Géologues** : Minimum de 55 heures par cycle, sans transfert d'heures.
