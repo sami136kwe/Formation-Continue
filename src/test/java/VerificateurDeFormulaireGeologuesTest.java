@@ -15,7 +15,7 @@ class VerificateurDeFormulaireGeologuesTest extends VerificateurDeFormulaireGeol
     void setUp() {
         this.formulaireEntrant = Mockito.mock(FormulaireEntrant.class);
         this.formulaireSortant = Mockito.mock(FormulaireSortant.class);
-        this.cheminDuFichierEntrant = "src/main/Ressources/input.json";
+        this.cheminDuFichierEntrant = "src/main/Ressources/test.json";
         this.cheminDuFichierSortant = "src/main/Ressources/output.json";
     }
 
@@ -32,7 +32,7 @@ class VerificateurDeFormulaireGeologuesTest extends VerificateurDeFormulaireGeol
     }
 
     @Test
-    void testEstUneDateValide() {
+    void testEstUneDateValide() throws IOException {
         DATE_MINIMUM_ACCEPTE = LocalDate.of(2021, 6, 1);
         DATE_MAXIMUM_ACCEPTE = LocalDate.of(2024, 6, 1);
 
@@ -41,7 +41,7 @@ class VerificateurDeFormulaireGeologuesTest extends VerificateurDeFormulaireGeol
     }
 
     @Test
-    void testEstUneDateInvalide() {
+    void testEstUneDateInvalide() throws IOException {
         DATE_MINIMUM_ACCEPTE = LocalDate.of(2021, 6, 1);
         DATE_MAXIMUM_ACCEPTE = LocalDate.of(2024, 6, 1);
 
@@ -116,7 +116,7 @@ class VerificateurDeFormulaireGeologuesTest extends VerificateurDeFormulaireGeol
 
     @Test
     void testInitialisationDuVerificateur() throws IOException, ParseException {
-        initialisationDuVerificateur("src/main/Ressources/input.json");
+        initialisationDuVerificateur("src/main/Ressources/test.json");
         assertEquals("2021", ANNEE_MINUMUM_DU_CYCLE);
         assertEquals("2024", ANNEE_MAXIMUM_DU_CYCLE);
         assertEquals(LocalDate.of(2021, 6, 1), DATE_MINIMUM_ACCEPTE);

@@ -34,12 +34,12 @@ class FormulaireSortantTest {
     @Test
     void testFichierSortieInvalide() {
         String[] fichiers = new String[2];
-        fichiers[0] = "input.json";
+        fichiers[0] = "test.json";
         fichiers[1] = "output.js";
         boolean estValide = fichiers[1] != null && fichiers[1].endsWith(".json");
         assertFalse(estValide, "Le fichier d'entrée est invalide");
     }
-    //
+
     @Test
     void testFichierEntreeSortieInvalides() {
         String[] fichiers = new String[2];

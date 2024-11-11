@@ -1,42 +1,37 @@
 {
-  "numero_de_permis": "K0071",
-  "cycle": "2023-2025",
-  "heures_transferees_du_cycle_precedent": 0,
+  "numero_de_permis": "A0001",
+  "cycle": "2020-2025",
+  "heures_transferees_du_cycle_precedent": 2,
+  "ordre": "psychologues",
   "activites": [
     {
       "description": "Cours sur la déontologie",
-      "categorie": "cours",
-      "heures": 17,
-      "date": "2024-03-20"
+      "categorie": "projet de recherche",
+      "heures": 10,
+      "date": "2024-02-22"
     },
     {
       "description": "Séminaire sur l'architecture contemporaine",
-      "categorie": "séminaire",
-      "heures": 8,
-      "date": "2024-01-07"
+      "categorie": "groupe de discussion",
+      "heures": 10,
+      "date": "2024-02-21"
     },
     {
       "description": "Rédaction pour le magazine Architecture moderne",
-      "categorie": "rédaction professionnelle",
-      "heures":1,
-      "date": "2024-10-22"
+      "categorie": "cours",
+      "heures": 10,
+      "date": "2024-03-22"
     },
     {
-      "description": "Participation à un groupe de discussion sur le  partage des projets architecturaux de plus de 20 ans",
-      "categorie": "groupe de discussion",
+      "description": "Participation à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
+      "categorie": "cours",
       "heures": 1,
       "date": "2024-04-01"
     },
     {
       "description": "Visite d'établissements architecturaux",
-      "categorie": "présentation",
+      "categorie": "atelier",
       "heures": 1,
-      "date": "2024-02-02"
-    },
-    {
-      "description": "Etude sur les limaces",
-      "categorie": "projet de recherche",
-      "heures": 2,
       "date": "2024-02-02"
     }
   ]

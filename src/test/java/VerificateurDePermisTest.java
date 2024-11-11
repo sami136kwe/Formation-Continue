@@ -1,5 +1,6 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 
 import java.io.IOException;
 
@@ -8,13 +9,12 @@ import static org.junit.jupiter.api.Assertions.*;
 class VerificateurDePermisTest {
 
     public static final int NOMBRE_DE_CHARACTERE_DANS_LE_NUMEROS_DE_PERMIS = 5;
-    // TODO fix le formulaire pour charger le bon type
     public VerificateurDeFormulaire verificateurDeFormulaire = new VerificateurDeFormulairePsychologues();
     public String numeroDePermis;
     VerificateurDePermisTest() throws Exception {}
     @BeforeEach
     void setUp() throws Exception {
-        this.verificateurDeFormulaire.initialisationDuVerificateur("src/main/Ressources/input.json");
+        this.verificateurDeFormulaire.initialisationDuVerificateur("src/main/Ressources/test.json");
         numeroDePermis = verificateurDeFormulaire.formulaireEntrant.getNumeroDePermis();
     }
 
@@ -80,6 +80,39 @@ class VerificateurDePermisTest {
         verificateurDeFormulaire.formulaireSortant = sortie; // Initialiser formulaireSortant
         assertEquals(0, sortie.erreurs.size());
         assertEquals("le numero de permis A123X est invalide. Un numero valide doitdebuter par la lettre A, R, S ou Z, suivis de 4 chiffres entre 0 et 9","le numero de permis A123X est invalide. Un numero valide doitdebuter par la lettre A, R, S ou Z, suivis de 4 chiffres entre 0 et 9");
+    }
+
+    @Test
+    void testNumeroDePermisValideAvecLettreRMockito() throws IOException {
+        verificateurDeFormulaire = Mockito.mock(VerificateurDeFormulaire.class);
+        verificateurDeFormulaire.formulaireEntrant = Mockito.mock(FormulaireEntrant.class);
+        verificateurDeFormulaire.formulaireSortant = Mockito.mock(FormulaireSortant.class);
+        Mockito.when(verificateurDeFormulaire.formulaireEntrant.getNumeroDePermis()).thenReturn("R5678");
+
+        assertTrue(VerificateurDePermis.numeroDePermisEstValide(verificateurDeFormulaire));
+        Mockito.verify(verificateurDeFormulaire.formulaireSortant, Mockito.never()).ajouterErreur(Mockito.anyString());
+    }
+
+    @Test
+    void testNumeroDePermisValideAvecLettreSMockito() throws IOException {
+        verificateurDeFormulaire = Mockito.mock(VerificateurDeFormulaire.class);
+        verificateurDeFormulaire.formulaireEntrant = Mockito.mock(FormulaireEntrant.class);
+        verificateurDeFormulaire.formulaireSortant = Mockito.mock(FormulaireSortant.class);
+        Mockito.when(verificateurDeFormulaire.formulaireEntrant.getNumeroDePermis()).thenReturn("S1234");
+
+        assertTrue(VerificateurDePermis.numeroDePermisEstValide(verificateurDeFormulaire));
+        Mockito.verify(verificateurDeFormulaire.formulaireSortant, Mockito.never()).ajouterErreur(Mockito.anyString());
+    }
+
+    @Test
+    void testNumeroDePermisValideAvecLettreZMockito() throws IOException {
+        verificateurDeFormulaire = Mockito.mock(VerificateurDeFormulaire.class);
+        verificateurDeFormulaire.formulaireEntrant = Mockito.mock(FormulaireEntrant.class);
+        verificateurDeFormulaire.formulaireSortant = Mockito.mock(FormulaireSortant.class);
+        Mockito.when(verificateurDeFormulaire.formulaireEntrant.getNumeroDePermis()).thenReturn("Z9876");
+
+        assertTrue(VerificateurDePermis.numeroDePermisEstValide(verificateurDeFormulaire));
+        Mockito.verify(verificateurDeFormulaire.formulaireSortant, Mockito.never()).ajouterErreur(Mockito.anyString());
     }
 
 }
