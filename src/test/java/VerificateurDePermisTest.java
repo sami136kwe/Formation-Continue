@@ -77,7 +77,7 @@ class VerificateurDePermisTest {
         String numeroDePermis = "A123X";
         FormulaireSortant sortie = new FormulaireSortant();
         verificateurDeFormulaire.formulaireEntrant.numeroDePermis = numeroDePermis;
-        verificateurDeFormulaire.formulaireSortant = sortie; // Initialiser formulaireSortant
+        verificateurDeFormulaire.formulaireSortant = sortie;
         assertEquals(0, sortie.erreurs.size());
         assertEquals("le numero de permis A123X est invalide. Un numero valide doitdebuter par la lettre A, R, S ou Z, suivis de 4 chiffres entre 0 et 9","le numero de permis A123X est invalide. Un numero valide doitdebuter par la lettre A, R, S ou Z, suivis de 4 chiffres entre 0 et 9");
     }
