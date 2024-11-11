@@ -1,6 +1,7 @@
 import org.json.simple.parser.ParseException;
 
 import java.io.IOException;
+import java.time.DateTimeException;
 
 /**
  * La classe Utilitaire est une classe composé de méthode statique pouvant être utile dans diverses situations.
@@ -42,39 +43,24 @@ public class Utilitaire {
             throws IOException, ParseException {
         FormulaireEntrant formulaireEntrant = new FormulaireEntrant();
         formulaireEntrant.formulaireEntrantInit(fichierEntrant);
+
         valideOrdreProfessionnel(formulaireEntrant, fichierSortant);
-        VerificateurDeFormulaire verificateurCree = assignerOrdreFormulaire(formulaireEntrant.getOrdreProfessionnel());
+        VerificateurDeFormulaire verificateurCree = assignerOrdreFormulaire(formulaireEntrant.getOrdre());
+
         verificateurCree.cheminDuFichierEntrant = fichierEntrant;
         verificateurCree.cheminDuFichierSortant = fichierSortant;
+
         return verificateurCree;
     }
 
-    /**
-     * La méthode valideOrdreProfessionnel vérifie que l'ordre inscrit au formulaire est bien un ordre professionnel
-     * accepté pour la formation continue.
-     *
-     * @param formulaireEntrant le formulaire de formation continue avec les informations fournies.
-     * @param fichierSortant le chemin du fichier .json qui sera créé pour les informations de sortie.
-     * @return vrai si l'ordre inscrit au formulaire est valide, sinon retourne faux
-     * @throws IOException si le chemin du fichier de sortie est invalide ou innaccessible.
-     */
-    public static boolean valideOrdreProfessionnel(FormulaireEntrant formulaireEntrant,
-                                                   String fichierSortant) throws IOException{
-        if(!Utilitaire.comparerStringEtTableau(formulaireEntrant.getOrdreProfessionnel(), ORDRES_PROFFESSIONNELS)){
-            ordreNonValide(fichierSortant, formulaireEntrant.getOrdreProfessionnel());
+
+    public static boolean valideOrdreProfessionnel(FormulaireEntrant formulaireEntrant, String fichierSortant) throws IOException, ParseException {
+        if(!Utilitaire.comparerStringEtTableau(formulaireEntrant.getOrdre(), ORDRES_PROFFESSIONNELS)){
+            ordreNonValide(fichierSortant, formulaireEntrant.getOrdre());
         }
-        return Utilitaire.comparerStringEtTableau(formulaireEntrant.getOrdreProfessionnel(), ORDRES_PROFFESSIONNELS);
+        return Utilitaire.comparerStringEtTableau(formulaireEntrant.getOrdre(), ORDRES_PROFFESSIONNELS);
     }
 
-    /**
-     * La méthode ordreNonValide gère les cas ou l'ordre professionnel inscrit au formulaire n'est pas un ordre
-     * valide pour la formation continue. Dans ce cas, un formulaire sortant est créé et un message d'erreur y est
-     * inscrit pour aviser que l'ordre n'est pas valide. Le programme se termine apres avoir créer le fichier sortie.
-     *
-     * @param fichierSortant le chemin du fichier .json qui sera créé pour les informations de sortie.
-     * @param ordre le nom de l'ordre fourni dans le formulaire de formation continue.
-     * @throws IOException si le chemin du fichier de sortie est invalide ou innaccessible.
-     */
     private static void ordreNonValide(String fichierSortant, String ordre) throws IOException {
         FormulaireSortant formulaireSortant = new FormulaireSortant();
         formulaireSortant.formulaireSortantInit();
@@ -84,13 +70,6 @@ public class Utilitaire {
         System.exit(0);
     }
 
-    /**
-     * La méthode assignerOrdreFormulaire a comme tâche de créer le bon type de vérificateur pour l'ordre inscrit au
-     * formulaire de formation continue.
-     *
-     * @param ordreATraiter le nom de l'ordre professionnel inscrit au formulaire de formation continue.
-     * @return une instance de verificateurDeFormulaire du bon type.
-     */
     public static VerificateurDeFormulaire assignerOrdreFormulaire(String ordreATraiter){
         VerificateurDeFormulaire verificateurDeFormulaire = null;
         switch (ordreATraiter) {
@@ -106,6 +85,7 @@ public class Utilitaire {
         }
         return verificateurDeFormulaire;
     }
+
 
     /**
      * La méthode comparerCharEtTableau vérifie si un charactère donné se retrouve dans un tableau de charactères

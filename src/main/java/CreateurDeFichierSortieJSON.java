@@ -7,14 +7,6 @@ import java.io.StringWriter;
 
 public class CreateurDeFichierSortieJSON {
 
-    /**
-     * La méthode afficherResultats affiche à la console les informations qui se retrouvent sur le fichier
-     * de sortie à la fin de l'analyse du dossier.
-     *
-     * @param objetAModifier est le JSONObject contenant toutes les informations destinées au fichier
-     *                       de sortie
-     */
-
     public void insererErreur(JSONObject objetAModifier, String erreur){
         JSONArray erreurs = (JSONArray)objetAModifier.get("erreurs");
         erreurs.add(erreur);

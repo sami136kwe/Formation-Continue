@@ -53,6 +53,7 @@ public class LecteurDeFichierEntreeJSON {
         return activites.size();
     }
 
+
     /**
      * La méthode initialisationDuFichierEntree prépare un JSONObject contenant les information contenue dans le
      * fichier .json du formulaire de formation continue.
@@ -74,14 +75,16 @@ public class LecteurDeFichierEntreeJSON {
         }
         catch(ParseException e) {
             System.out.println("Le fichier fourni ne contient pas des information dans le bon format. " +
-                               "Veuillez vérifier que le fichier est bien un fichier .json");
-            System.exit(0);
+                    "Veuillez vérifier que le fichier est bien un fichier .json");
+            throw e;
         }
         catch(IOException e) {
             System.out.println("Le chemin de fichier donné n'existe pas ou est innaccessible. " +
-                               "Veuillez entrer un fichier valide");
-            System.exit(0);
+                    "Veuillez entrer un fichier valide");
+            throw e;
         }
         return objetEntree;
     }
+
+
 }
