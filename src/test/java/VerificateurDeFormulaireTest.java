@@ -23,7 +23,7 @@ class VerificateurDeFormulaireTest extends VerificateurDeFormulaire {
     void setUp() {
         this.formulaireEntrant = Mockito.mock(FormulaireEntrant.class);
         this.formulaireSortant = Mockito.mock(FormulaireSortant.class);
-        this.cheminDuFichierEntrant = "src/main/Ressources/input.json";
+        this.cheminDuFichierEntrant = "src/main/Ressources/test.json";
         this.cheminDuFichierSortant = "src/main/Ressources/output.json";
         this.ANNEE_MINUMUM_DU_CYCLE = "2020";
         this.ANNEE_MAXIMUM_DU_CYCLE = "2023";

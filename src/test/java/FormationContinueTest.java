@@ -48,7 +48,7 @@ class FormationContinueTest {
 
     @Test
     void testMainAvecDeuxArgumentsValides() {
-        fichiers[0] = "src/main/Ressources/input.json";
+        fichiers[0] = "src/main/Ressources/test.json";
         fichiers[1] = "src/main/Ressources/output.json";
         FormationContinue formationContinue = new FormationContinue();
         assertDoesNotThrow(() -> formationContinue.main(fichiers));
@@ -63,7 +63,7 @@ class FormationContinueTest {
 
     @Test
     void testMainAvecFichierSortieInvalide() {
-        fichiers[0] = "input.json";
+        fichiers[0] = "test.json";
         fichiers[1] = "output.js";
         assertFalse(estValide(fichiers), "Le fichier de sortie doit être un fichier .json");
     }
@@ -78,7 +78,7 @@ class FormationContinueTest {
     @Test
     void testMainAvecPlusDeDeuxArguments() {
         fichiers = new String[3];
-        fichiers[0] = "input.json";
+        fichiers[0] = "test.json";
         fichiers[1] = "output.json";
         fichiers[2] = "extra.json";
         assertTrue(estValide(new String[]{fichiers[0], fichiers[1]}),
@@ -94,14 +94,14 @@ class FormationContinueTest {
     }
     @Test
     void testMainAvecElementsSupplementairesDansLeTableau() {
-        fichiers = new String[]{"input.json", "output.json", "", null};
+        fichiers = new String[]{"test.json", "output.json", "", null};
         assertTrue(estValide(new String[]{fichiers[0], fichiers[1]}),
                 "Les éléments supplémentaires après les deux premiers fichiers devraient être ignorés.");
     }
 
     @Test
     void testMainAvecCheminsRelatifsNonStandard() {
-        fichiers[0] = "../input.json";
+        fichiers[0] = "../test.json";
         fichiers[1] = "./output.json";
         assertTrue(estValide(fichiers),
                 "Les chemins relatifs non standards devraient être considérés comme valides si les extensions sont correctes.");

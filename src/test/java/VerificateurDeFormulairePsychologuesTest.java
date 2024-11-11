@@ -17,7 +17,7 @@ class VerificateurDeFormulairePsychologuesTest {
         verificateur = new VerificateurDeFormulairePsychologues();
         formulaireEntrant = new FormulaireEntrant();
         formulaireSortant = new FormulaireSortant();
-        formulaireEntrant.formulaireEntrantInit("src/main/Ressources/input.json");
+        formulaireEntrant.formulaireEntrantInit("src/main/Ressources/test.json");
         verificateur.formulaireEntrant = formulaireEntrant;
         verificateur.formulaireSortant = formulaireSortant;
         verificateur.ANNEE_MINUMUM_DU_CYCLE = "2020";
@@ -26,7 +26,7 @@ class VerificateurDeFormulairePsychologuesTest {
 
     @Test
     void testInitialisationDuVerificateur() throws Exception {
-        verificateur.initialisationDuVerificateur("src/main/Ressources/input.json");
+        verificateur.initialisationDuVerificateur("src/main/Ressources/test.json");
         assertNotNull(verificateur);
         assertEquals("2020", verificateur.ANNEE_MINUMUM_DU_CYCLE);
         assertEquals("2025", verificateur.ANNEE_MAXIMUM_DU_CYCLE);

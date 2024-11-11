@@ -74,17 +74,11 @@ class FormulaireEntrantTest {
 
     @Test
     void testGetAllActivite() {
-        // Récupérer la liste d'activités à partir de FormulaireEntrant
         ArrayList<Activite> activitesList = formulaireEntrant.getAllActivite();
-
-        // Convertir ArrayList en tableau
         Activite[] activites = new Activite[activitesList.size()];
         activites = activitesList.toArray(activites);
-
         assertNotNull(activites);
         assertEquals(2, activites.length);
-
-        // Vérifier les détails de chaque activité
         for (int i = 0; i < activites.length; i++) {
             assertEquals("Description " + i, activites[i].getDescription());
             assertEquals("Categorie " + i, activites[i].getCategorie());

@@ -94,13 +94,4 @@ class LecteurDeFichierEntreeJSONTest {
             });
         }
 
-    // to do
-//         catch(FileNotFoundException e) {
-//            System.out.println("Input file not found. Please enter a valid JSON file.");
-//            System.exit(0);
-//        }
-//     catch(IOException e) {
-//            System.out.println("Error reading file. Please enter a valid JSON file.");
-//            throw e;
-//        }
     }

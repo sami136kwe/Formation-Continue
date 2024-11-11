@@ -42,6 +42,7 @@ class VerificateurFormulaireArchitectesTest extends VerificateurFormulaireArchit
         verify(formulaireSortant, never()).ajouterErreur(anyString());
     }
 
+
     @Test
     void testInsererErreurHeuresReportees_Negatif() {
         verificateur.insererErreurHeuresReportees(-1);
@@ -105,7 +106,7 @@ class VerificateurFormulaireArchitectesTest extends VerificateurFormulaireArchit
         Activite activite1 = new Activite();
         activite1.description = "Description 1";
         activite1.categorie = "cours";
-        activite1.heures = 10;
+        activite1.heures = 10;  // Augmenté pour atteindre le minimum requis
         activite1.date = "2023-10-10";
         Activite activite2 = new Activite();
         activite2.description = "Description 2";
@@ -118,13 +119,15 @@ class VerificateurFormulaireArchitectesTest extends VerificateurFormulaireArchit
         when(formulaireEntrant.getAllActivite()).thenReturn(activites);
         verificateur.verificationDesHeures(activites);
         verify(formulaireSortant, never()).ajouterErreur(anyString());
-        int heuresCumulees = verificateur.heuresCumulees;
+        int heuresCumulees = verificateur.heuresCumulees; // Assurez-vous que cette variable est accessible
         assertTrue(heuresCumulees >= 42, "Les heures cumulées devraient être au moins 42");
     }
 
     @Test
     void testVerificationDesHeures_Invalid() throws IOException {
         when(formulaireEntrant.getheuresTransferees()).thenReturn(5);
+
+        // Créez des instances d'Activite avec des catégories valides
         Activite activite1 = new Activite();
         activite1.description = "Description 1";
         activite1.categorie = "cours";
@@ -136,13 +139,20 @@ class VerificateurFormulaireArchitectesTest extends VerificateurFormulaireArchit
         activite2.categorie = "atelier";
         activite2.heures = 5;
         activite2.date = "2023-10-11";
+
         ArrayList<Activite> activites = new ArrayList<>();
         activites.add(activite1);
         activites.add(activite2);
+
         when(formulaireEntrant.getAllActivite()).thenReturn(activites);
+
         verificateur.verificationDesHeures(activites);
+
+        // Créer un captor pour capturer tous les messages d'erreur
         ArgumentCaptor<String> errorCaptor = ArgumentCaptor.forClass(String.class);
         verify(formulaireSortant, atLeastOnce()).ajouterErreur(errorCaptor.capture());
+
+        // Vérifier que les deux messages d'erreur attendus sont présents
         List<String> capturedErrors = errorCaptor.getAllValues();
         assertTrue(
                 capturedErrors.stream().anyMatch(error ->
