@@ -7,7 +7,7 @@ import java.io.StringWriter;
 
 public class CreateurDeFichierSortieJSON {
 
-    public void insererErreur(JSONObject objetAModifier, String erreur){
+    public static void insererErreur(JSONObject objetAModifier, String erreur){
         JSONArray erreurs = (JSONArray)objetAModifier.get("erreurs");
         erreurs.add(erreur);
     }

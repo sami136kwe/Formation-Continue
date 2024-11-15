@@ -64,7 +64,10 @@ public abstract class VerificateurDeFormulaire {
      */
     protected void VerifierFormation() throws IOException, ParseException {
         initialisationDuVerificateur(cheminDuFichierEntrant);
-        VerificateurDePermis.numeroDePermisEstValide(this);
+        validerNumeroPermis();
+        validerNom();
+        validerPrenom();
+        verifierSexe();
         validerLeCycle();
         verificationDesHeures(creerListeDActivitesValides());
         finValidation(cheminDuFichierSortant);
@@ -286,12 +289,57 @@ public abstract class VerificateurDeFormulaire {
         return listeActivite;
     }
 
+    public void verifierSexe() throws IOException {
+        int sexe = formulaireEntrant.getSexe();
+        if (sexe < 0 || sexe > 2) {
+            formulaireSortant.ajouterErreur("Le champ sexe dans le fichier d'entrée est invalide." +
+                    " Uniquement les valeurs 0, 1, ou 2 sont acceptées selon la norme ISO 5218.");
+            formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);
+            System.exit(0);
+        }
+
+    }
+    public void validerNom() throws IOException {
+        String nom = formulaireEntrant.getNom();
+        if (nom == null || nom.isEmpty() || !nom.matches("[a-zA-ZÀ-ÿ\\s'-]+")) {
+            formulaireSortant.ajouterErreur("Le champ 'nom' est invalide. Il doit contenir uniquement des lettres.");
+            formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);
+            System.exit(0); // Arrête le programme si le nom est invalide
+        }
+    }
+    public void validerPrenom() throws IOException{
+        String prenom = formulaireEntrant.getPrenom();
+        if (prenom == null || prenom.isEmpty() || !prenom.matches("[a-zA-ZÀ-ÿ\\s'-]+")) {
+            formulaireSortant.ajouterErreur("Le champ 'prénom' est invalide. Il doit contenir uniquement des lettres.");
+            formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);
+            System.exit(0); // Arrête le programme si le prénom est invalide
+        }
+    }
     /**
      * @param activite
      */
     protected int inserrerErreurHeureJournalieres(Activite activite) {
         formulaireSortant.ajouterErreur("L'activité " + activite.description + " dépasse la limite de 10 heures)");
         return Math.min(HEURES_MAX_PAR_JOUR, activite.getHeures());
+    }
+    public void validerNumeroPermis() throws IOException {
+        String ordre = formulaireEntrant.getOrdre().toLowerCase();
+        switch (ordre) {
+            case "architectes":
+                VerificateurFormulaireArchitectes.estUnNombreDePermisValideArchitectes(this);
+                 VerificateurFormulaireArchitectes.validerPermisArchitectes(this);
+                 VerificateurFormulaireArchitectes.estUneLettreDePermisValideArchitectes(this);
+                 break;
+            case "psychologues":
+                VerificateurDeFormulairePsychologues.validerPermisPsychologues(this);
+                break;
+            case "géologues":
+                VerificateurDeFormulaireGeologues.validerNumeroPermisGeologues(this);
+                break;
+            default:
+                formulaireSortant.ajouterErreur("Ordre professionnel non reconnu : " + ordre);
+        }
+
     }
 
     /**

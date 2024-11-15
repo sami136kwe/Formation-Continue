@@ -60,6 +60,9 @@ public class FormulaireEntrant{
     private int nombreDactivites;
     ArrayList<Activite> activites;
     private String ordre;
+    protected String nom;
+    protected String prenom;
+    protected int sexe;
 
 
     public String getCycle(){
@@ -81,6 +84,9 @@ public class FormulaireEntrant{
     public String getOrdre() {
         return ordre;
     }
+    public String getNom(){return nom; }
+    public String getPrenom(){ return prenom; }
+    public int getSexe(){return sexe;}
 
 
     /**
@@ -99,6 +105,9 @@ public class FormulaireEntrant{
         this.nombreDactivites = LecteurDeFichierEntreeJSON.getNombreActivite(formulaireEntrant);
         this.activites = new ArrayList<Activite>(nombreDactivites);
         this.ordre = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "ordre");
+        this.nom = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant,"nom");
+        this.prenom =LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "prenom");
+        this.sexe = Integer.parseInt(LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant,"sexe"));
         initializeActivites(formulaireEntrant);
     }
 

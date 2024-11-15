@@ -42,6 +42,7 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
             "conférence, lecture dirigée. Le cycle est " +
             "incomplet";
 
+    protected static final int NOMBRE_CARACTERE_PERMIS = 5;
 
     private boolean validerCycle2018_2020() throws IOException {
         if(formulaireEntrant.getCycle().split("-")[0].equals(ANNEE_MINUMUM_DU_CYCLE_2018_2020) &&
@@ -193,6 +194,38 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
         if (heuresCumulees < HEURES_MINIMUM_POUR_LE_CYCLE) {
             formulaireSortant.ajouterErreur("Un minimum de 42 heures de formation " +
                     "est requis pour les architectes");
+        }
+    }
+    public static void validerPermisArchitectes(VerificateurDeFormulaire verif) throws IOException {
+        String numeroPermis = verif.formulaireEntrant.getNumeroDePermis();
+        boolean estValide = ((numeroPermis.length() == NOMBRE_CARACTERE_PERMIS));
+        if (!estValide) {
+            verif.formulaireSortant.ajouterErreur("le numero de permis Architectes " + numeroPermis + " est invalide. " +
+                    "Un numero valide doit compter exactement 5 characteres.");
+            verif.formulaireSortant.ecrireLesResultatAuFichier(verif.cheminDuFichierSortant);
+            System.exit(0);
+        }
+    }
+    public static void estUneLettreDePermisValideArchitectes(VerificateurDeFormulaire verificateur) throws IOException {
+        char[] lettresPermises = { 'A', 'T'};
+        String numeroDePermis = verificateur.formulaireEntrant.getNumeroDePermis();
+        boolean estValide = Utilitaire.comparerCharEtTableau(numeroDePermis.charAt(0), lettresPermises);
+        if(!estValide){
+            verificateur.formulaireSortant.ajouterErreur("le numero de permis " + numeroDePermis + " est invalide. " +
+                    "Un numero valide doit debuter par la lettre A,ou T");
+            verificateur.formulaireSortant.ecrireLesResultatAuFichier(verificateur.cheminDuFichierSortant);
+            System.exit(0);
+        }
+    }
+    public static void estUnNombreDePermisValideArchitectes(VerificateurDeFormulaire verificateur) throws IOException {
+        String numeroDePermis = verificateur.formulaireEntrant.getNumeroDePermis();
+        if (numeroDePermis.length() != 6 ||
+                !(numeroDePermis.charAt(0) == 'A' || numeroDePermis.charAt(0) == 'T') ||
+                !Utilitaire.contientSeulementDesNombres(numeroDePermis.substring(1))) {
+            verificateur.formulaireSortant.ajouterErreur("Le numéro de permis " + numeroDePermis + " est invalide. " +
+                    "Un numéro valide doit commencer par la lettre A ou T, suivie de 4 chiffres.");
+            verificateur.formulaireSortant.ecrireLesResultatAuFichier(verificateur.cheminDuFichierSortant);
+            System.exit(0);
         }
     }
 }
