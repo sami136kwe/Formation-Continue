@@ -1,11 +1,11 @@
 {
-  "numero_de_permis": "LM3232",
-  "cycle": "2020-2025",
+  "numero_de_permis": "A1239",
+  "cycle": "2018-2020",
   "heures_transferees_du_cycle_precedent": 2,
-  "ordre": "géologues",
+  "ordre": "architectes",
   "nom" : "Lyafy",
   "prenom" : "Mehdi",
-  "sexe" : "9",
+  "sexe" : "0",
 
   "activites": [
     {
@@ -23,7 +23,7 @@
     {
       "description": "Rédaction pour le magazine Architecture moderne",
       "categorie": "cours",
-      "heures": 10,
+      "heures": 23,
       "date": "2024-03-22"
     },
     {

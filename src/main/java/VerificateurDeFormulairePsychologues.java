@@ -82,7 +82,7 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
         String numeroPermis = verif.formulaireEntrant.getNumeroDePermis();
         boolean estValide = numeroPermis.matches("\\d{5}-\\d{2}");
         if (!estValide){
-            verif.formulaireSortant.ajouterErreur("Le numéro de permis " + numeroPermis + " est invalide. " +
+            verif.formulaireSortant.ajouterErreur("Le numéro de permis psychologues " + numeroPermis + " est invalide. " +
                             "Le format attendu est : 5 chiffres, un tiret, et 2 chiffres");
             verif.formulaireSortant.ecrireLesResultatAuFichier(verif.cheminDuFichierSortant);
             System.exit(0);

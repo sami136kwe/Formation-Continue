@@ -8,7 +8,7 @@ import java.time.DateTimeException;
  */
 public class Utilitaire {
 
-    private static final String [] ORDRES_PROFFESSIONNELS = {"architectes", "géologues", "psychologues"};
+    private static final String [] ORDRES_PROFFESSIONNELS = {"architectes", "géologues", "psychologues", "podiatres"};
 
     /**
      * La méthode comparerStringEtTableau vérifie si un string donné est présent dans un tableaux de strings recherchés.
@@ -65,7 +65,7 @@ public class Utilitaire {
         FormulaireSortant formulaireSortant = new FormulaireSortant();
         formulaireSortant.formulaireSortantInit();
         formulaireSortant.ajouterErreur("L'ordre professionnel '" + ordre + "'n'est pas reconnu. Seul les architectes" +
-                ", les géologues et les psychologues sont acceptés ");
+                ", les géologues, les psychologues et les podiatres sont acceptés ");
         formulaireSortant.ecrireLesResultatAuFichier(fichierSortant);
         System.exit(0);
     }
@@ -81,6 +81,9 @@ public class Utilitaire {
                 break;
             case "psychologues":
                 verificateurDeFormulaire = new VerificateurDeFormulairePsychologues();
+                break;
+            case "podiatres":
+                verificateurDeFormulaire = new VerificateurDeFormulairePodiatres();
                 break;
         }
         return verificateurDeFormulaire;
