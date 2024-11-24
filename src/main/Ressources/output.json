@@ -1,6 +1,6 @@
 {
   "complet": false,
   "erreurs": [
-    "Le numéro de permis architectes a1239 est invalide. Un numéro valide doit commencer par la lettre A ou T, suivie de 4 chiffres."
+    "Le numéro de permis psychologues A0001 est invalide. Le format attendu est : 5 chiffres, un tiret, et 2 chiffres"
   ]
 }

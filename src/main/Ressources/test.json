@@ -1,8 +1,11 @@
 {
-  "numero_de_permis": "A0001",
+  "numero_de_permis": " 83723-34",
   "cycle": "2020-2025",
   "heures_transferees_du_cycle_precedent": 2,
   "ordre": "psychologues",
+  "nom" : "Lyafy",
+  "prenom" : "Mehdi",
+  "sexe" : "2",
   "activites": [
     {
       "description": "Cours sur la déontologie",
