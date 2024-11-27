@@ -43,6 +43,9 @@ public class FormulaireSortant{
         CreateurDeFichierSortieJSON.sauvegarderFicherResultat(sortieDesResultats,fichierDeSortie);
         CreateurDeFichierSortieJSON.afficherResultats(sortieDesResultats);
     }
+    public boolean contientErreur(String erreur) {
+        return erreurs.contains(erreur); // Vérifie si l'erreur existe déjà
+    }
 
     /**
      * La méthode formulaireSortantInit demande au créateur de fichier de créer un fichier qui sera utilisé pour

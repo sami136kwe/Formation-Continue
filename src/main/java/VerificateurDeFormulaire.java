@@ -24,7 +24,7 @@ public abstract class VerificateurDeFormulaire {
     private static final int       HEURES_MAXIMUM_REDACTION        =  17;
 
 
-    private static final String [] ORDRES_PROFFESSIONNELS = {"architectes", "géologues", "psychologues"};
+    private static final String [] ORDRES_PROFFESSIONNELS = {"architectes", "géologues", "psychologues", "podiatres"};
     protected static final int HEURES_MAX_PAR_JOUR = 10;
 
     public String cheminDuFichierEntrant;
@@ -64,7 +64,10 @@ public abstract class VerificateurDeFormulaire {
      */
     protected void VerifierFormation() throws IOException, ParseException {
         initialisationDuVerificateur(cheminDuFichierEntrant);
-        VerificateurDePermis.numeroDePermisEstValide(this);
+        validerNumeroPermis();
+        validerNom();
+        validerPrenom();
+        verifierSexe();
         validerLeCycle();
         verificationDesHeures(creerListeDActivitesValides());
         finValidation(cheminDuFichierSortant);
@@ -111,16 +114,21 @@ public abstract class VerificateurDeFormulaire {
 
     public abstract void verificationDesHeures(ArrayList<Activite> listeDesActivites) throws IOException;
 
-    public int calculerHeuresCours(ArrayList<Activite> listeDesActivites){
+    public int calculerHeuresCours(ArrayList<Activite> listeDesActivites) {
         int heuresCours = 0;
-        for( Activite activite : listeDesActivites){
-            if ( activite.getCategorie().equalsIgnoreCase("cours") ){
-                heuresCours = activite.getHeures() > HEURES_MAX_PAR_JOUR ?
-                        inserrerErreurHeureJournalieres(activite) : heuresCours + activite.getHeures();
+        for (Activite activite : listeDesActivites) {
+            if (activite.getCategorie().equalsIgnoreCase("cours")) {
+                if (activite.getHeures() > HEURES_MAX_PAR_JOUR) {
+                    heuresCours += Math.min(HEURES_MAX_PAR_JOUR, activite.getHeures());
+                    inserrerErreurHeureJournalieres(activite); // Ajouter erreur ici seulement
+                } else {
+                    heuresCours += activite.getHeures();
+                }
             }
         }
         return heuresCours;
     }
+
 
     public int calculerHeuresAtelier(ArrayList<Activite> listeDesActivites){
         int heuresAtelier = 0;
@@ -206,12 +214,14 @@ public abstract class VerificateurDeFormulaire {
 
     protected int CalculerHeureAComptabiliser(Activite activite) {
         int heuresComptabiliser = 0;
-        heuresComptabiliser = activite.getHeures() > HEURES_MAX_PAR_JOUR ?
-                heuresComptabiliser + inserrerErreurHeureJournalieres(activite) :
-                heuresComptabiliser + activite.getHeures();
-
+        if (activite.getHeures() > HEURES_MAX_PAR_JOUR) {
+            heuresComptabiliser += inserrerErreurHeureJournalieres(activite);
+        } else {
+            heuresComptabiliser += activite.getHeures();
+        }
         return heuresComptabiliser;
     }
+
 
     /**
      * @param activite
@@ -278,22 +288,68 @@ public abstract class VerificateurDeFormulaire {
     }
 
     protected ArrayList<Activite> creerListeDActivitesValides() throws IOException {
-
         ArrayList<Activite> listeActivite = validerToutesLesCategoriesDesActivites(formulaireEntrant.getAllActivite());
-        validerToutesLesDatesDesActivites(listeActivite);
-        validerToutesLesHeuresDesActivites(listeActivite);
-
+        listeActivite = validerToutesLesDatesDesActivites(listeActivite); // Mettre à jour la liste après chaque étape
+        listeActivite = validerToutesLesHeuresDesActivites(listeActivite); // Une seule validation des heures
         return listeActivite;
     }
 
+    public void verifierSexe() throws IOException {
+        int sexe = formulaireEntrant.getSexe();
+        if (sexe < 0 || sexe > 2) {
+            formulaireSortant.ajouterErreur("Le champ sexe dans le fichier d'entrée est invalide." +
+                    " Uniquement les valeurs 0, 1, ou 2 sont acceptées selon la norme ISO 5218.");
+            formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);
+            System.exit(0);
+        }
+
+    }
+    public void validerNom() throws IOException {
+        String nom = formulaireEntrant.getNom();
+        if (nom == null || nom.isEmpty() || !nom.matches("[a-zA-ZÀ-ÿ\\s'-]+")) {
+            formulaireSortant.ajouterErreur("Le champ 'nom' est invalide. Il doit contenir uniquement des lettres.");
+            formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);
+            System.exit(0); // Arrête le programme si le nom est invalide
+        }
+    }
+    public void validerPrenom() throws IOException{
+        String prenom = formulaireEntrant.getPrenom();
+        if (prenom == null || prenom.isEmpty() || !prenom.matches("[a-zA-ZÀ-ÿ\\s'-]+")) {
+            formulaireSortant.ajouterErreur("Le champ 'prénom' est invalide. Il doit contenir uniquement des lettres.");
+            formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);
+            System.exit(0); // Arrête le programme si le prénom est invalide
+        }
+    }
     /**
      * @param activite
      */
     protected int inserrerErreurHeureJournalieres(Activite activite) {
-        formulaireSortant.ajouterErreur("L'activité " + activite.description + " dépasse la limite de 10 heures)");
-        return Math.min(HEURES_MAX_PAR_JOUR, activite.getHeures());
+        if (!formulaireSortant.contientErreur("L'activité " + activite.description + " dépasse la limite de 10 heures)")) {
+            formulaireSortant.ajouterErreur("L'activité " + activite.description + " dépasse la limite de 10 heures)");
+        }
+        return HEURES_MAX_PAR_JOUR;
     }
 
+    public void validerNumeroPermis() throws IOException {
+        String ordre = formulaireEntrant.getOrdre().toLowerCase();
+        switch (ordre) {
+            case "architectes":
+                VerificateurFormulaireArchitectes.PermisValideArchitectes(this);
+                 break;
+            case "psychologues":
+                VerificateurDeFormulairePsychologues.validerPermisPsychologues(this);
+                break;
+            case "géologues":
+                VerificateurDeFormulaireGeologues.validerNumeroPermisGeologues(this);
+                break;
+            case "podiatres":
+                VerificateurDeFormulairePodiatres.validerNumeroDePermisPodiatres(this);
+                break;
+            default:
+                formulaireSortant.ajouterErreur("Ordre professionnel non reconnu : " + ordre);
+        }
+
+    }
     /**
      * @param fichierDeSortie
      * @throws Exception

@@ -1,7 +1,6 @@
 {
   "complet": false,
   "erreurs": [
-    "Un minimum de 25 heures doivent être déclarées pour la catégorie : cours",
-    "Un minimum de 90 heures de formation est requis pour les psychologues"
+    "Le numéro de permis psychologues A0001 est invalide. Le format attendu est : 5 chiffres, un tiret, et 2 chiffres"
   ]
 }

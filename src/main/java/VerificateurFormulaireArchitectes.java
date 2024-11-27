@@ -42,6 +42,7 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
             "conférence, lecture dirigée. Le cycle est " +
             "incomplet";
 
+    protected static final int NOMBRE_CARACTERE_PERMIS = 5;
 
     private boolean validerCycle2018_2020() throws IOException {
         if(formulaireEntrant.getCycle().split("-")[0].equals(ANNEE_MINUMUM_DU_CYCLE_2018_2020) &&
@@ -195,4 +196,17 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
                     "est requis pour les architectes");
         }
     }
+    public static void PermisValideArchitectes(VerificateurDeFormulaire verificateur) throws IOException {
+        String numeroDePermis = verificateur.formulaireEntrant.getNumeroDePermis();
+        if (numeroDePermis.length() != 5 ||
+                !(numeroDePermis.charAt(0) == 'A' || numeroDePermis.charAt(0) == 'T') ||
+                !Utilitaire.contientSeulementDesNombres(numeroDePermis.substring(1))) {
+            verificateur.formulaireSortant.ajouterErreur("Le numéro de permis architectes " + numeroDePermis + " est invalide. " +
+                    "Un numéro valide doit commencer par la lettre A ou T, suivie de 4 chiffres.");
+            verificateur.formulaireSortant.ecrireLesResultatAuFichier(verificateur.cheminDuFichierSortant);
+            System.exit(0);
+        }
+    }
+
+
 }

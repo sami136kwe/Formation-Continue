@@ -1,8 +1,12 @@
 {
-  "numero_de_permis": "A0001",
-  "cycle": "2020-2025",
+  "numero_de_permis": "A1239",
+  "cycle": "2018-2020",
   "heures_transferees_du_cycle_precedent": 2,
-  "ordre": "psychologues",
+  "ordre": "architectes",
+  "nom" : "Lyafy",
+  "prenom" : "Mehdi",
+  "sexe" : "0",
+
   "activites": [
     {
       "description": "Cours sur la déontologie",
@@ -19,7 +23,7 @@
     {
       "description": "Rédaction pour le magazine Architecture moderne",
       "categorie": "cours",
-      "heures": 10,
+      "heures": 23,
       "date": "2024-03-22"
     },
     {
