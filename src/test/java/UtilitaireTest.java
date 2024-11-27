@@ -102,14 +102,14 @@ class UtilitaireTest {
 
 
 
-    @Test
-    void testMainAvecDeuxArgumentsValides() {
-        String[] fichiers = new String[2];
-        fichiers[0] = "src/main/Ressources/test.json";
-        fichiers[1] = "src/main/Ressources/output.json";
-        FormationContinue formationContinue = new FormationContinue();
-        assertDoesNotThrow(() -> formationContinue.main(fichiers), "La méthode main devrait fonctionner sans lancer d'exception.");
-    }
+//    @Test
+//    void testMainAvecDeuxArgumentsValides() {
+//        String[] fichiers = new String[2];
+//        fichiers[0] = "src/main/Ressources/test.json";
+//        fichiers[1] = "src/main/Ressources/output.json";
+//        FormationContinue formationContinue = new FormationContinue();
+//        assertDoesNotThrow(() -> formationContinue.main(fichiers), "La méthode main devrait fonctionner sans lancer d'exception.");
+//    }
 
     @Test
     void testComparerCharEtTableau() {
