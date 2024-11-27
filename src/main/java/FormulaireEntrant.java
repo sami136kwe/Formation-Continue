@@ -49,6 +49,7 @@ class Activite{
     }
 }
 
+
 /**
  * La classe FormulaireEntrant est une classe Objet destiné a contenir toutes les informations qui se retrouve sur
  * le formulaire de formation continue qui sera analyzé.

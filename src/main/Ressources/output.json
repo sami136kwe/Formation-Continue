@@ -1,6 +1,10 @@
 {
   "complet": false,
   "erreurs": [
-    "Le numéro de permis architectes a1239 est invalide. Un numéro valide doit commencer par la lettre A ou T, suivie de 4 chiffres."
+    "La somme des heures pour le 2024-02-21 dépasse 10 heures pour Séminaire sur l'architecture contemporaine . Seulement 10 heures seront comptabilisées.",
+    "La somme des heures pour le 2024-03-22 dépasse 10 heures pour Rédaction pour le magazine Architecture moderne . Seulement 10 heures seront comptabilisées.",
+    "L'activité Rédaction pour le magazine Architecture moderne dépasse la limite de 10 heures",
+    "Un minimum de 25 heures doivent être déclarées pour la catégorie : cours",
+    "Un minimum de 90 heures de formation est requis pour les psychologues"
   ]
 }

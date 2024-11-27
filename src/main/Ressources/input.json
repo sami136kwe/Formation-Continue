@@ -1,11 +1,11 @@
 {
-  "numero_de_permis": "A1239",
-  "cycle": "2018-2020",
+  "numero_de_permis": "98324-32",
+  "cycle": "2020-2025",
   "heures_transferees_du_cycle_precedent": 2,
-  "ordre": "architectes",
+  "ordre": "psychologues",
   "nom" : "Lyafy",
   "prenom" : "Mehdi",
-  "sexe" : "0",
+  "sexe" : "2",
 
   "activites": [
     {
@@ -17,7 +17,7 @@
     {
       "description": "Séminaire sur l'architecture contemporaine",
       "categorie": "groupe de discussion",
-      "heures": 10,
+      "heures": 20,
       "date": "2024-02-21"
     },
     {
