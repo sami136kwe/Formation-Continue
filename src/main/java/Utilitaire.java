@@ -67,7 +67,8 @@ public class Utilitaire {
         formulaireSortant.ajouterErreur("L'ordre professionnel '" + ordre + "'n'est pas reconnu. Seul les architectes" +
                 ", les géologues, les psychologues et les podiatres sont acceptés ");
         formulaireSortant.ecrireLesResultatAuFichier(fichierSortant);
-        System.exit(0);
+        ExitManager exitManager = new ExitManager();
+        exitManager.terminate(0);
     }
 
     public static VerificateurDeFormulaire assignerOrdreFormulaire(String ordreATraiter){

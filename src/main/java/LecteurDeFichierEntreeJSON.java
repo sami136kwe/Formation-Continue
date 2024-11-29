@@ -70,8 +70,9 @@ public class LecteurDeFichierEntreeJSON {
             objetEntree = (JSONObject) obj;
         }
         catch(FileNotFoundException e) {
+            ExitManager exitManager = new ExitManager();
             System.out.println("Le fichier n'a pas été trouvé a l'emplacement donné. Veuillez vérifier le chemin");
-            System.exit(0);
+            exitManager.terminate(0);
         }
         catch(ParseException e) {
             System.out.println("Le fichier fourni ne contient pas des information dans le bon format. " +

@@ -1,6 +1,6 @@
 {
   "complet": false,
   "erreurs": [
-    "Le numéro de permis psychologues A0001 est invalide. Le format attendu est : 5 chiffres, un tiret, et 2 chiffres"
+    "Le champ sexe dans le fichier d'entrée est invalide. Uniquement les valeurs 0, 1, ou 2 sont acceptées selon la norme ISO 5218."
   ]
 }

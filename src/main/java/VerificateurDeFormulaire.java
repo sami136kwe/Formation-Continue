@@ -100,7 +100,8 @@ public abstract class VerificateurDeFormulaire {
                 " année bisextile, le 29 février n'est pas une date valide. Veuillez entrer seulement des dates" +
                 " valides.");
         formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);
-        System.exit(0);
+        ExitManager exitManager = new ExitManager();
+        exitManager.terminate(0);
     }
 
     protected void estBisextileEtValide(String date) throws IOException {
@@ -300,7 +301,8 @@ public abstract class VerificateurDeFormulaire {
             formulaireSortant.ajouterErreur("Le champ sexe dans le fichier d'entrée est invalide." +
                     " Uniquement les valeurs 0, 1, ou 2 sont acceptées selon la norme ISO 5218.");
             formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);
-            System.exit(0);
+            ExitManager exitManager = new ExitManager();
+            exitManager.terminate(0);
         }
 
     }
@@ -309,7 +311,8 @@ public abstract class VerificateurDeFormulaire {
         if (nom == null || nom.isEmpty() || !nom.matches("[a-zA-ZÀ-ÿ\\s'-]+")) {
             formulaireSortant.ajouterErreur("Le champ 'nom' est invalide. Il doit contenir uniquement des lettres.");
             formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);
-            System.exit(0); // Arrête le programme si le nom est invalide
+            ExitManager exitManager = new ExitManager();
+            exitManager.terminate(0);
         }
     }
     public void validerPrenom() throws IOException{
@@ -317,7 +320,8 @@ public abstract class VerificateurDeFormulaire {
         if (prenom == null || prenom.isEmpty() || !prenom.matches("[a-zA-ZÀ-ÿ\\s'-]+")) {
             formulaireSortant.ajouterErreur("Le champ 'prénom' est invalide. Il doit contenir uniquement des lettres.");
             formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);
-            System.exit(0); // Arrête le programme si le prénom est invalide
+            ExitManager exitManager = new ExitManager();
+            exitManager.terminate(0); // Arrête le programme si le prénom est invalide
         }
     }
     /**
@@ -335,7 +339,7 @@ public abstract class VerificateurDeFormulaire {
         switch (ordre) {
             case "architectes":
                 VerificateurFormulaireArchitectes.PermisValideArchitectes(this);
-                 break;
+                break;
             case "psychologues":
                 VerificateurDeFormulairePsychologues.validerPermisPsychologues(this);
                 break;

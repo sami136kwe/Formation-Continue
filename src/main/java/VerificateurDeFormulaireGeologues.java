@@ -26,7 +26,8 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
             formulaireSortant.ajouterErreur("Le cycle " + formulaireEntrant.getCycle() + " n'est pas valide. Seul le" +
                     " cycle '2021-2024' est supporté.");
             finValidation(cheminDuFichierSortant);
-            System.exit(0);
+            ExitManager exitManager = new ExitManager();
+            exitManager.terminate(0);
         }
         return cycleEstValide();
     }
@@ -134,12 +135,14 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
                    "Le format attendu est : la première lettre du nom suivi de la première lettre du prénom en majuscules, " +
                     "suivies de 4 chiffres.");
             verificateur.formulaireSortant.ecrireLesResultatAuFichier(verificateur.cheminDuFichierSortant);
-            System.exit(0);
+            ExitManager exitManager = new ExitManager();
+            exitManager.terminate(0);
         }
         if (numeroPermis.charAt(0) != nom.charAt(0) || numeroPermis.charAt(1) != prenom.charAt(0)) {
             verificateur.formulaireSortant.ajouterErreur("Les lettres du numéro de permis géologues ne correspondent pas aux initiales.");
             verificateur.formulaireSortant.ecrireLesResultatAuFichier(verificateur.cheminDuFichierSortant);
-            System.exit(0);
+            ExitManager exitManager = new ExitManager();
+            exitManager.terminate(0);
         }
     }
 }

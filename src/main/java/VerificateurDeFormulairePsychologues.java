@@ -26,7 +26,8 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
             formulaireSortant.ajouterErreur("Le cycle " + cycle + " n'est pas valide. Seul le cycle " +
                     "2020-2025 est accepté.");
             formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);
-            System.exit(0);
+            ExitManager exitManager = new ExitManager();
+            exitManager.terminate(0);
         }
         return true;
     }
@@ -85,7 +86,8 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
             verif.formulaireSortant.ajouterErreur("Le numéro de permis psychologues " + numeroPermis + " est invalide. " +
                             "Le format attendu est : 5 chiffres, un tiret, et 2 chiffres");
             verif.formulaireSortant.ecrireLesResultatAuFichier(verif.cheminDuFichierSortant);
-            System.exit(0);
+            ExitManager exitManager = new ExitManager();
+            exitManager.terminate(0);
         }
     }
 }

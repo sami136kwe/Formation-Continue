@@ -25,7 +25,8 @@ public class VerificateurDeFormulairePodiatres extends VerificateurDeFormulaire 
             formulaireSortant.ajouterErreur("Le cycle " + formulaireEntrant.getCycle() + " n'est pas valide. Seul le" +
                     " cycle '2021-2024' est supporté.");
             finValidation(cheminDuFichierSortant);
-            System.exit(0);
+            ExitManager exitManager = new ExitManager();
+            exitManager.terminate(0);
         }
         return cycleEstValide();
     }
@@ -123,7 +124,8 @@ public class VerificateurDeFormulairePodiatres extends VerificateurDeFormulaire 
             verificateur.formulaireSortant.ajouterErreur("Numéro de permis podiatre :" + numeroPermis
                     + " est invalide" + ". Le format attendu est : 5 chiffres.");
             verificateur.formulaireSortant.ecrireLesResultatAuFichier(verificateur.cheminDuFichierSortant);
-            System.exit(0);
+            ExitManager exitManager = new ExitManager();
+            exitManager.terminate(0);
         }
     }
     public void verifierHeuresMinimumPodiatre(int heuresCumulees) {

@@ -46,9 +46,18 @@
             <version>3.6.28</version>
             <scope>test</scope>
         </dependency>
-
+        <!-- https://mvnrepository.com/artifact/org.jacoco/jacoco-maven-plugin -->
 
     </dependencies>
+
+    <plugins>
+        <plugin>
+            <groupId>org.jacoco</groupId>
+            <artifactId>jacoco-maven-plugin</artifactId>
+            <version>0.8.13-SNAPSHOT</version>
+        </plugin>
+    </plugins>
+
 
 
 </project>

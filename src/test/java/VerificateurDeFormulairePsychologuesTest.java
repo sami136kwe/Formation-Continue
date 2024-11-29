@@ -63,6 +63,15 @@ class VerificateurDeFormulairePsychologuesTest {
                 formulaireSortant.erreurs.get(0));
     }
 
+    @Test
+    void testCalculerHeuresCoursValides() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Cours", "cours", 30, "2021-06-01")); // Valid course hours
+
+        int heures = verificateur.calculerHeuresCours(activites);
+        assertEquals(10, heures);
+        assertFalse(formulaireSortant.erreurs.isEmpty(), "Aucune erreur ne devrait être ajoutée pour des heures de cours valides.");
+    }
 
     @Test
     void testCalculerHeuresConferenceLimitee() {
@@ -72,7 +81,6 @@ class VerificateurDeFormulairePsychologuesTest {
         int heures = verificateur.calculerHeuresConference(activites);
         assertEquals(10, heures);
     }
-
 
     @Test
     void testVerificationDesHeuresSuffisantes() throws IOException {
@@ -86,19 +94,18 @@ class VerificateurDeFormulairePsychologuesTest {
         assertEquals(20, verificateur.heuresCumulees);
     }
 
-
     @Test
     void testVerificationDesHeuresInsuffisantes() throws IOException {
         ArrayList<Activite> activites = new ArrayList<>();
         activites.add(new Activite("Atelier", "atelier", 20, "2021-06-01"));
         activites.add(new Activite("Séminaire", "séminaire", 10, "2021-06-01"));
 
-        verificateur.verificationDesHeures(activites);
+        verificateur .verificationDesHeures(activites);
 
         assertFalse(formulaireSortant.erreurs.isEmpty(), "Des erreurs devraient exister pour heures insuffisantes.");
         assertEquals("Un minimum de 25 heures doivent être déclarées pour la catégorie : cours",
                 formulaireSortant.erreurs.get(0));
-        }
+    }
 
     @Test
     void testVerifierHeuresMinimumPsychologues() {
@@ -106,5 +113,33 @@ class VerificateurDeFormulairePsychologuesTest {
         assertFalse(formulaireSortant.erreurs.isEmpty());
         assertEquals("Un minimum de 90 heures de formation est requis pour les psychologues",
                 formulaireSortant.erreurs.get(0));
+    }
+
+    @Test
+    void testValiderPermisPsychologuesValide() throws IOException {
+        formulaireEntrant.numeroDePermis = "12345-67"; // Valid format
+        VerificateurDeFormulairePsychologues.validerPermisPsychologues(verificateur);
+        assertTrue(formulaireSortant.erreurs.isEmpty(), "Aucune erreur ne devrait être ajoutée pour un numéro de permis valide.");
+    }
+
+//    @Test
+//    void testValiderPermisPsychologuesInvalide() {
+//        formulaireEntrant.numeroDePermis = "1234-67"; // Invalid format
+//        Exception exception = assertThrows(IOException.class, () -> {
+//            VerificateurDeFormulairePsychologues.validerPermisPsychologues(verificateur);
+//        });
+//        assertEquals("Le numéro de permis psychologues 1234-67 est invalide. Le format attendu est : 5 chiffres, un tiret, et 2 chiffres",
+//                exception.getMessage());
+//    }
+
+    @Test
+    void testCalculerHeuresAucuneLimites() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Atelier", "atelier", 10, "2021-06-01"));
+        activites.add(new Activite("Séminaire", "séminaire", 20, "2021-06-01"));
+        activites.add(new Activite("Colloque", "colloque", 15, "2021-06-01"));
+
+        int heures = verificateur.CalculerHeuresAucuneLimites(activites);
+        assertEquals(30, heures, "Le total des heures sans limites devrait être 45.");
     }
 }

@@ -100,7 +100,8 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
             formulaireSortant.ajouterErreur("Le cycle " + formulaireEntrant.getCycle() + " n'est pas valide." +
                     "Seul les cycle 2018-2020, 2020-2022 et 2023-2025 sont valide en ce moment.");
             finValidation(cheminDuFichierSortant);
-            System.exit(0);
+            ExitManager exitManager = new ExitManager();
+            exitManager.terminate(0);
         }
         return validerCycle2018_2020() || validerCycle2020_2022() || validerCycle2023_2025();
     }
@@ -204,7 +205,8 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
             verificateur.formulaireSortant.ajouterErreur("Le numéro de permis architectes " + numeroDePermis + " est invalide. " +
                     "Un numéro valide doit commencer par la lettre A ou T, suivie de 4 chiffres.");
             verificateur.formulaireSortant.ecrireLesResultatAuFichier(verificateur.cheminDuFichierSortant);
-            System.exit(0);
+            ExitManager exitManager = new ExitManager();
+            exitManager.terminate(0);
         }
     }
 
