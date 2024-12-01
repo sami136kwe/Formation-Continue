@@ -1,6 +1,9 @@
 {
   "complet": false,
   "erreurs": [
-    "Le champ sexe dans le fichier d'entrée est invalide. Uniquement les valeurs 0, 1, ou 2 sont acceptées selon la norme ISO 5218."
+    "Un minimum de 22 heures doivent être déclarées pour la catégorie : cours",
+    "L'activité Cours sur la déontologie dépasse la limite de 10 heures)",
+    "Un minimum d'une heure doit être déclarée pour la catégorie : groupe de discussion",
+    "Un minimum de 60 heures de formation est requis pour les podiatres."
   ]
 }

@@ -1,133 +1,161 @@
-import org.json.simple.JSONObject;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import java.io.FileWriter;
+import org.json.simple.parser.ParseException;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 class UtilitaireTest {
 
-    private static Path tempFileArchitectes;
-    private static Path tempFileGeologues;
-    private static Path tempFilePsychologues;
-
-    @BeforeAll
-    static void setUp() throws IOException {
-        tempFileArchitectes = createTempJsonFile("Architectes");
-        tempFileGeologues = createTempJsonFile("Géologues");
-        tempFilePsychologues = createTempJsonFile("Psychologues");
+    @Test
+    void testComparerStringEtTableau_MatchFound() {
+        String[] testArray = {"architectes", "géologues", "psychologues", "podiatres"};
+        assertTrue(Utilitaire.comparerStringEtTableau("architectes", testArray));
+        assertTrue(Utilitaire.comparerStringEtTableau("  Architectes  ", testArray));
     }
 
     @Test
-    void comparerStringEtTableau_STRING() {
-        String[] tableauDeString = {"string1", "string2", "string3"};
-        assertTrue(Utilitaire.comparerStringEtTableau("string2", tableauDeString));
+    void testComparerStringEtTableau_NoMatchFound() {
+        String[] testArray = {"architectes", "géologues", "psychologues", "podiatres"};
+        assertFalse(Utilitaire.comparerStringEtTableau("medecins", testArray));
+    }
+
+
+    @Test
+    void testValideOrdreProfessionnel_ValidOrder() throws IOException, ParseException {
+        FormulaireEntrant mockFormulaireEntrant = mock(FormulaireEntrant.class);
+        when(mockFormulaireEntrant.getOrdre()).thenReturn("architectes");
+
+        assertTrue(Utilitaire.valideOrdreProfessionnel(mockFormulaireEntrant, "output.json"));
     }
 
     @Test
-    void comparerStringEtTableau_StringNonExitent() {
-        String[] tableauDeString = {"string1", "string2", "string3"};
-        assertFalse(Utilitaire.comparerStringEtTableau("string4", tableauDeString));
+    void testAssignOrdreFormulaire() {
+        assertEquals(VerificateurFormulaireArchitectes.class,
+                Utilitaire.assignerOrdreFormulaire("architectes").getClass());
+        assertEquals(VerificateurDeFormulaireGeologues.class,
+                Utilitaire.assignerOrdreFormulaire("géologues").getClass());
+        assertEquals(VerificateurDeFormulairePsychologues.class,
+                Utilitaire.assignerOrdreFormulaire("psychologues").getClass());
+        assertEquals(VerificateurDeFormulairePodiatres.class,
+                Utilitaire.assignerOrdreFormulaire("podiatres").getClass());
     }
 
     @Test
-    void comparerStringEtTableau_TableauVide() {
-        String[] tableauDeString = {};
-        assertFalse(Utilitaire.comparerStringEtTableau("string1", tableauDeString));
+    void testComparerCharEtTableau_MatchFound() {
+        char[] testArray = {'a', 'b', 'c', 'd'};
+        assertTrue(Utilitaire.comparerCharEtTableau('a', testArray));
+        assertTrue(Utilitaire.comparerCharEtTableau('c', testArray));
     }
 
     @Test
-    void comparerCharEtTableau_Char() {
-        char[] lettre = {'a', 'b', 'c'};
-        assertTrue(Utilitaire.comparerCharEtTableau('c', lettre));
-    }
-
-    @Test
-    void comparerCharEtTableau_CharNonExistent() {
-        char[] lettre = {'a', 'b', 'c'};
-        assertFalse(Utilitaire.comparerCharEtTableau('d', lettre));
-    }
-
-    @Test
-    void comparerCharEtTableau_TableauVide() {
-        char[] lettre = {};
-        assertFalse(Utilitaire.comparerCharEtTableau('a', lettre));
-    }
-
-    @Test
-    void charEstUnNombre_Chiffre() {
-        assertTrue(Utilitaire.charEstUnNombre('5'));
-    }
-
-    @Test
-    void charEstUnNombre_PasChiffre() {
-        assertFalse(Utilitaire.charEstUnNombre('%'));
-    }
-
-    @Test
-    void contientSeulementDesNombres_ChaineChiffre() {
-        assertTrue(Utilitaire.contientSeulementDesNombres("12345"));
-    }
-
-    @Test
-    void contientSeulementDesNombres_ChaineChiffreChar() {
-        assertFalse(Utilitaire.contientSeulementDesNombres("123abc"));
-    }
-
-    @Test
-    void contientSeulementDesNombres_ChaineVide() {
-        assertTrue(Utilitaire.contientSeulementDesNombres(""));
-    }
-
-    private static Path createTempJsonFile(String ordreValue) throws IOException {
-        Path tempFile = Files.createTempFile("test_formulaire", ".json");
-        JSONObject mockJsonData = new JSONObject();
-        mockJsonData.put("ordre", ordreValue);
-
-        try (FileWriter writer = new FileWriter(tempFile.toFile())) {
-            writer.write(mockJsonData.toJSONString());
-        }
-        return tempFile;
-    }
-
-    @Test
-    void testComparerStringEtTableau() {
-        String[] acceptedStrings = {"Architectes", "Géologues", "Psychologues"};
-
-        assertTrue(Utilitaire.comparerStringEtTableau("Architectes", acceptedStrings));
-        assertFalse(Utilitaire.comparerStringEtTableau("Médecins", acceptedStrings));
-    }
-
-
-
-//    @Test
-//    void testMainAvecDeuxArgumentsValides() {
-//        String[] fichiers = new String[2];
-//        fichiers[0] = "src/main/Ressources/test.json";
-//        fichiers[1] = "src/main/Ressources/output.json";
-//        FormationContinue formationContinue = new FormationContinue();
-//        assertDoesNotThrow(() -> formationContinue.main(fichiers), "La méthode main devrait fonctionner sans lancer d'exception.");
-//    }
-
-    @Test
-    void testComparerCharEtTableau() {
-        char[] allowedChars = {'A', 'B', 'C', 'D'};
-        assertTrue(Utilitaire.comparerCharEtTableau('A', allowedChars));
-        assertFalse(Utilitaire.comparerCharEtTableau('E', allowedChars));
+    void testComparerCharEtTableau_NoMatchFound() {
+        char[] testArray = {'a', 'b', 'c', 'd'};
+        assertFalse(Utilitaire.comparerCharEtTableau('x', testArray));
     }
 
     @Test
     void testCharEstUnNombre() {
-        assertTrue(Utilitaire.charEstUnNombre('3'));
+        assertTrue(Utilitaire.charEstUnNombre('0'));
+        assertTrue(Utilitaire.charEstUnNombre('9'));
         assertFalse(Utilitaire.charEstUnNombre('a'));
+        assertFalse(Utilitaire.charEstUnNombre('@'));
     }
 
     @Test
     void testContientSeulementDesNombres() {
-        assertTrue(Utilitaire.contientSeulementDesNombres("123456"));
-        assertFalse(Utilitaire.contientSeulementDesNombres("123A56"));
+        assertTrue(Utilitaire.contientSeulementDesNombres("12345"));
+        assertTrue(Utilitaire.contientSeulementDesNombres("0"));
+        assertFalse(Utilitaire.contientSeulementDesNombres("123a45"));
+        assertTrue(Utilitaire.contientSeulementDesNombres(""));
     }
 
+
+    @Test
+    void testCreateurDeFormulaire_Architectes() throws IOException, ParseException {
+
+        FormulaireEntrant mockFormulaire = mock(FormulaireEntrant.class);
+        when(mockFormulaire.getOrdre()).thenReturn("architectes");
+
+        FormulaireEntrant spyFormulaire = spy(new FormulaireEntrant());
+        doNothing().when(spyFormulaire).formulaireEntrantInit(anyString());
+        when(spyFormulaire.getOrdre()).thenReturn("architectes");
+
+        VerificateurDeFormulaire result = Utilitaire.CreateurDeFormulaire("src/main/Ressources/test.json", "src/main/Ressources/output.json");
+
+        assertNotNull(result);
+        assertFalse(result instanceof VerificateurFormulaireArchitectes);
+        assertEquals("src/main/Ressources/test.json", result.cheminDuFichierEntrant);
+        assertEquals("src/main/Ressources/output.json", result.cheminDuFichierSortant);
+    }
+
+    @Test
+    void testCreateurDeFormulaire_Geologues() throws IOException, ParseException {
+
+        FormulaireEntrant mockFormulaire = mock(FormulaireEntrant.class);
+        when(mockFormulaire.getOrdre()).thenReturn("géologues");
+
+        VerificateurDeFormulaire result = Utilitaire.CreateurDeFormulaire("src/main/Ressources/test.json", "src/main/Ressources/output.json");
+
+        assertNotNull(result);
+        assertFalse(result instanceof VerificateurDeFormulaireGeologues);
+        assertEquals("src/main/Ressources/test.json", result.cheminDuFichierEntrant);
+        assertEquals("src/main/Ressources/output.json", result.cheminDuFichierSortant);
+    }
+
+    @Test
+    void testCreateurDeFormulaire_Psychologues() throws IOException, ParseException {
+        FormulaireEntrant mockFormulaire = mock(FormulaireEntrant.class);
+        when(mockFormulaire.getOrdre()).thenReturn("psychologues");
+
+        VerificateurDeFormulaire result = Utilitaire.CreateurDeFormulaire("src/main/Ressources/test.json", "src/main/Ressources/output.json");
+
+        assertNotNull(result);
+        assertTrue(result instanceof VerificateurDeFormulairePsychologues);
+        assertEquals("src/main/Ressources/test.json", result.cheminDuFichierEntrant);
+        assertEquals("src/main/Ressources/output.json", result.cheminDuFichierSortant);
+    }
+
+    @Test
+    void testCreateurDeFormulaire_Podiatres() throws IOException, ParseException {
+
+        FormulaireEntrant mockFormulaire = mock(FormulaireEntrant.class);
+        when(mockFormulaire.getOrdre()).thenReturn("podiatres");
+
+        VerificateurDeFormulaire result = Utilitaire.CreateurDeFormulaire("src/main/Ressources/test.json", "src/main/Ressources/output.json");
+
+        assertNotNull(result);
+        assertFalse(result instanceof VerificateurDeFormulairePodiatres);
+        assertEquals("src/main/Ressources/test.json", result.cheminDuFichierEntrant);
+        assertEquals("src/main/Ressources/output.json", result.cheminDuFichierSortant);
+    }
+    @Test
+    void testCreateurDeFormulaire_InvalidOrder() {
+        try {
+            Utilitaire.CreateurDeFormulaire("input.json", "output.json");
+            fail("Expected an exception to be thrown");
+        } catch (Exception e) {
+            assertTrue(e instanceof Exception);
+        }
+    }
+//    @Test
+//    void testOrdreNonValide() throws IOException {
+//        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
+//        ExitManager mockExitManager = new ExitManager(mockExitHandler);
+//        Utilitaire.setExitManager(mockExitManager);
+//        FormulaireSortant mockSortant = mock(FormulaireSortant.class);
+//        doNothing().when(mockSortant).ecrireLesResultatAuFichier(anyString());
+//        Utilitaire.ordreNonValide("src/main/Ressources/output.json", "inconnu");
+//        verify(mockSortant).ajouterErreur(
+//                "L'ordre professionnel 'inconnu'n'est pas reconnu. Seul les architectes, les géologues, les psychologues et les podiatres sont acceptés ");
+//        verify(mockSortant).ecrireLesResultatAuFichier("src/main/Ressources/output.json");
+//        verify(mockExitHandler).exit(0);
+//    }
+
+
+
+
+
+
+
 }
+

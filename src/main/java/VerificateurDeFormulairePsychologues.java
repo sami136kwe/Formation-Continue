@@ -1,3 +1,5 @@
+
+
 import org.json.simple.parser.ParseException;
 
 import java.io.IOException;
@@ -10,6 +12,11 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
     private static final int HEURES_DE_COCONFERENCE_MAXIMUM = 15;
     protected static final String    ERREUR_HEURES_DE_COURS_BASSE =  "Un minimum de 25 heures doivent être " +
             "déclarées pour la catégorie : cours";
+
+    ExitManager exitManager;
+    public VerificateurDeFormulairePsychologues() {
+        this.exitManager = new ExitManager();
+    }
 
     @Override
     public void initialisationDuVerificateur(String entree) throws IOException, ParseException {
@@ -26,7 +33,6 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
             formulaireSortant.ajouterErreur("Le cycle " + cycle + " n'est pas valide. Seul le cycle " +
                     "2020-2025 est accepté.");
             formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);
-            ExitManager exitManager = new ExitManager();
             exitManager.terminate(0);
         }
         return true;
@@ -79,15 +85,16 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
                     "est requis pour les psychologues");
         }
     }
-    public static void validerPermisPsychologues(VerificateurDeFormulaire verif) throws IOException {
-        String numeroPermis = verif.formulaireEntrant.getNumeroDePermis();
-        boolean estValide = numeroPermis.matches("\\d{5}-\\d{2}");
-        if (!estValide){
-            verif.formulaireSortant.ajouterErreur("Le numéro de permis psychologues " + numeroPermis + " est invalide. " +
-                            "Le format attendu est : 5 chiffres, un tiret, et 2 chiffres");
-            verif.formulaireSortant.ecrireLesResultatAuFichier(verif.cheminDuFichierSortant);
-            ExitManager exitManager = new ExitManager();
-            exitManager.terminate(0);
+    public static void validerPermisPsychologues(VerificateurDeFormulaire verificateur) throws IOException {
+        String numeroPermis = verificateur.formulaireEntrant.getNumeroDePermis();
+
+        // Vérification du format attendu
+        if (!numeroPermis.matches("\\d{5}-\\d{2}")) {
+            verificateur.formulaireSortant.ajouterErreur("Le numéro de permis psychologues " + numeroPermis + " est invalide. " +
+                    "Le format attendu est : 5 chiffres, un tiret, et 2 chiffres.");
+            verificateur.formulaireSortant.ecrireLesResultatAuFichier(verificateur.cheminDuFichierSortant);
+            verificateur.exitManager.terminate(0);
         }
     }
+
 }

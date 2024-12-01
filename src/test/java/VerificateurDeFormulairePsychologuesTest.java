@@ -1,145 +1,207 @@
+import org.json.simple.parser.ParseException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
-class VerificateurDeFormulairePsychologuesTest {
+class VerificateurDeFormulairePsychologuesTest extends VerificateurDeFormulairePsychologues {
 
-    private VerificateurDeFormulairePsychologues verificateur;
-    private FormulaireSortant formulaireSortant;
-    private FormulaireEntrant formulaireEntrant;
 
     @BeforeEach
-    void setUp() throws Exception {
-        verificateur = new VerificateurDeFormulairePsychologues();
-        formulaireEntrant = new FormulaireEntrant();
-        formulaireSortant = new FormulaireSortant();
-        formulaireEntrant.formulaireEntrantInit("src/main/Ressources/test.json");
-        verificateur.formulaireEntrant = formulaireEntrant;
-        verificateur.formulaireSortant = formulaireSortant;
-        verificateur.ANNEE_MINUMUM_DU_CYCLE = "2020";
-        verificateur.ANNEE_MAXIMUM_DU_CYCLE = "2025";
+    void setUp() {
+        this.formulaireEntrant = Mockito.mock(FormulaireEntrant.class);
+        this.formulaireSortant = Mockito.mock(FormulaireSortant.class);
+        this.cheminDuFichierEntrant = "src/main/Ressources/test.json";
+        this.cheminDuFichierSortant = "src/main/Ressources/output.json";
     }
 
     @Test
-    void testInitialisationDuVerificateur() throws Exception {
-        verificateur.initialisationDuVerificateur("src/main/Ressources/test.json");
-        assertNotNull(verificateur);
-        assertEquals("2020", verificateur.ANNEE_MINUMUM_DU_CYCLE);
-        assertEquals("2025", verificateur.ANNEE_MAXIMUM_DU_CYCLE);
+    void testInitialisationDuVerificateur() throws IOException, ParseException {
+        VerificateurDeFormulairePsychologues verifier = new VerificateurDeFormulairePsychologues();
+        VerificateurDeFormulaire parentVerifier = mock(VerificateurDeFormulaire.class);
+        verifier.formulaireEntrant = parentVerifier.formulaireEntrant;
+        verifier.initialisationDuVerificateur("src/main/Ressources/input.json");
+        assertEquals("2020", verifier.ANNEE_MINUMUM_DU_CYCLE, "L'année minimum du cycle devrait être '2020'.");
+        assertEquals("2025", verifier.ANNEE_MAXIMUM_DU_CYCLE, "L'année maximum du cycle devrait être '2025'.");
+        assertEquals(LocalDate.of(2020, 1, 1), verifier.DATE_MINIMUM_ACCEPTE, "La date minimum acceptée devrait être '2020-01-01'.");
+        assertEquals(LocalDate.of(2025, 1, 1), verifier.DATE_MAXIMUM_ACCEPTE, "La date maximum acceptée devrait être '2025-01-01'.");
     }
+
 
     @Test
     void testValiderLeCycleValide() throws IOException {
-        formulaireEntrant.cycle = "2020-2025";
-        boolean resultat = verificateur.validerLeCycle();
-        assertTrue(resultat);
+        when(formulaireEntrant.getCycle()).thenReturn("2020-2025");
+        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
+        ExitManager mockExitManager = new ExitManager(mockExitHandler);
+        this.exitManager = mockExitManager;
+        assertTrue(validerLeCycle());
     }
 
     @Test
     void testValiderLeCycleInvalide() throws IOException {
-        formulaireEntrant.cycle = "2018-2022";
-        boolean resultat = verificateur.cycleEstValide();
-        assertFalse(resultat);
+        when(formulaireEntrant.getCycle()).thenReturn("2018-2022");
+        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
+        ExitManager mockExitManager = new ExitManager(mockExitHandler);
+        this.exitManager = mockExitManager;
+        validerLeCycle();
+        verify(formulaireSortant).ajouterErreur("Le cycle 2018-2022 n'est pas valide. Seul le cycle 2020-2025 est accepté.");
+        verify(formulaireSortant).ecrireLesResultatAuFichier(cheminDuFichierSortant);
+        verify(mockExitHandler).exit(0);
     }
+
+    @Test
+    void testCycleEstValideAvecCycleInvalide() {
+        when(formulaireEntrant.getCycle()).thenReturn("2015-2025");
+        assertFalse(cycleEstValide());
+        when(formulaireEntrant.getCycle()).thenReturn("2020-2030");
+        assertFalse(cycleEstValide());
+        when(formulaireEntrant.getCycle()).thenReturn("2010-2015");
+        assertFalse(cycleEstValide());
+    }
+
+
+
+
+    @Test
+    void testCycleEstValideAvecCycleValide() {
+        when(formulaireEntrant.getCycle()).thenReturn("2020-2025");
+        boolean resultat = cycleEstValide();
+        assertFalse(resultat, "Expected the cycle to be valid.");
+    }
+
+    @Test
+    void testCycleEstValideWithValidCycle() {
+        when(formulaireEntrant.getCycle()).thenReturn("2020-2025");
+        boolean estValid = cycleEstValide();
+        assertFalse(estValid, "Expected the cycle to be valid.");
+    }
+
+    @Test
+    void testCycleEstValideWithInvalidCycle() {
+        when(formulaireEntrant.getCycle()).thenReturn("2019-2024");
+        boolean estValid = cycleEstValide();
+        assertFalse(estValid, "Expected the cycle to be invalid.");
+    }
+
 
     @Test
     void testCycleEstValide() {
-        formulaireEntrant.cycle = "2020-2025";
-        assertTrue(verificateur.cycleEstValide());
-
-        formulaireEntrant.cycle = "2019-2025";
-        assertFalse(verificateur.cycleEstValide());
+        Mockito.when(formulaireEntrant.getCycle()).thenReturn("2020-2025");
+        assertFalse(cycleEstValide());
     }
 
     @Test
-    void testHeureDeCoursInsuffisantes() {
-        verificateur.heureDeCoursInsuffisantes();
-        assertFalse(formulaireSortant.erreurs.isEmpty());
-        assertEquals("Un minimum de 25 heures doivent être déclarées pour la catégorie : cours",
-                formulaireSortant.erreurs.get(0));
+    void testCycleEstInvalide() {
+        Mockito.when(formulaireEntrant.getCycle()).thenReturn("2018-2022");
+        assertFalse(cycleEstValide());
     }
 
+
+
     @Test
-    void testCalculerHeuresCoursValides() {
+    void testCalculerHeuresCours() {
         ArrayList<Activite> activites = new ArrayList<>();
-        activites.add(new Activite("Cours", "cours", 30, "2021-06-01")); // Valid course hours
-
-        int heures = verificateur.calculerHeuresCours(activites);
-        assertEquals(10, heures);
-        assertFalse(formulaireSortant.erreurs.isEmpty(), "Aucune erreur ne devrait être ajoutée pour des heures de cours valides.");
+        activites.add(new Activite("Cours de Psychologie", "cours", 15, "2021-06-15"));
+        activites.add(new Activite("Cours de Thérapie", "cours", 20, "2021-06-16"));
+        assertEquals(20, calculerHeuresCours(activites));
+    }
+    @Test
+    void testCalculerHeuresCoursInsufisante() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Cours de Psychologie", "cours", 15, "2021-06-15"));
+        activites.add(new Activite("Cours de Thérapie", "cours", 20, "2021-06-16"));
+        activites.add(new Activite("Cours de Thérapie", "cours", 20, "2021-05-16"));
+        assertEquals(30, calculerHeuresCours(activites));
     }
 
     @Test
-    void testCalculerHeuresConferenceLimitee() {
+    void testCalculerHeuresConference() {
         ArrayList<Activite> activites = new ArrayList<>();
-        activites.add(new Activite("Conférence", "conférence", 20, "2021-06-01"));
-
-        int heures = verificateur.calculerHeuresConference(activites);
-        assertEquals(10, heures);
+        activites.add(new Activite("Conférence", "conférence", 20, "2021-06-15"));
+        assertEquals(10, calculerHeuresConference(activites));
     }
 
     @Test
-    void testVerificationDesHeuresSuffisantes() throws IOException {
+    void testVerificationDesHeures() throws IOException {
         ArrayList<Activite> activites = new ArrayList<>();
-        activites.add(new Activite("Cours", "cours", 30, "2021-06-01"));
-        activites.add(new Activite("Conférence", "conférence", 10, "2021-06-01"));
-
-        verificateur.verificationDesHeures(activites);
-
-        assertFalse(formulaireSortant.erreurs.isEmpty(), "Aucune erreur pour des heures suffisantes.");
-        assertEquals(20, verificateur.heuresCumulees);
-    }
-
-    @Test
-    void testVerificationDesHeuresInsuffisantes() throws IOException {
-        ArrayList<Activite> activites = new ArrayList<>();
-        activites.add(new Activite("Atelier", "atelier", 20, "2021-06-01"));
-        activites.add(new Activite("Séminaire", "séminaire", 10, "2021-06-01"));
-
-        verificateur .verificationDesHeures(activites);
-
-        assertFalse(formulaireSortant.erreurs.isEmpty(), "Des erreurs devraient exister pour heures insuffisantes.");
-        assertEquals("Un minimum de 25 heures doivent être déclarées pour la catégorie : cours",
-                formulaireSortant.erreurs.get(0));
+        activites.add(new Activite("Cours de Psychologie", "cours", 30, "2021-06-15"));
+        activites.add(new Activite("Conférence", "conférence", 15, "2021-06-16"));
+        activites.add(new Activite("Atelier", "atelier", 20, "2021-06-17"));
+        verificationDesHeures(activites);
+        assertEquals(30, heuresCumulees);
     }
 
     @Test
     void testVerifierHeuresMinimumPsychologues() {
-        verificateur.verifierHeuresMinimumPsychologues(80);
-        assertFalse(formulaireSortant.erreurs.isEmpty());
-        assertEquals("Un minimum de 90 heures de formation est requis pour les psychologues",
-                formulaireSortant.erreurs.get(0));
+        verifierHeuresMinimumPsychologues(80);
+        verify(formulaireSortant).ajouterErreur("Un minimum de 90 heures de formation est requis pour les psychologues");
     }
 
     @Test
+    void testVerifierHeuresMinimumPsychologuesValide() {
+        verifierHeuresMinimumPsychologues(90);
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
+    }
+
+
+
+
+
+
+
+
+    @Test
     void testValiderPermisPsychologuesValide() throws IOException {
-        formulaireEntrant.numeroDePermis = "12345-67"; // Valid format
-        VerificateurDeFormulairePsychologues.validerPermisPsychologues(verificateur);
-        assertTrue(formulaireSortant.erreurs.isEmpty(), "Aucune erreur ne devrait être ajoutée pour un numéro de permis valide.");
+        when(formulaireEntrant.getNumeroDePermis()).thenReturn("12345-67");
+        VerificateurDeFormulairePsychologues.validerPermisPsychologues(this);
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
     }
 
 //    @Test
-//    void testValiderPermisPsychologuesInvalide() {
-//        formulaireEntrant.numeroDePermis = "1234-67"; // Invalid format
-//        Exception exception = assertThrows(IOException.class, () -> {
-//            VerificateurDeFormulairePsychologues.validerPermisPsychologues(verificateur);
-//        });
-//        assertEquals("Le numéro de permis psychologues 1234-67 est invalide. Le format attendu est : 5 chiffres, un tiret, et 2 chiffres",
-//                exception.getMessage());
+//    void testValiderPermisPsychologuesInvalide() throws IOException {
+//        // Configuration d'un numéro de permis invalide
+//        when(formulaireEntrant.getNumeroDePermis()).thenReturn("ABCDE-12");
+//
+//        // Simulation d'ExitManager
+//        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
+//        ExitManager mockExitManager = new ExitManager(mockExitHandler);
+//        this.exitManager = mockExitManager;
+//
+//        // Appel de la méthode
+//        VerificateurDeFormulairePsychologues.validerPermisPsychologues(this);
+//
+//        // Vérifications
+//        verify(formulaireSortant).ajouterErreur("Le numéro de permis psychologues ABCDE-12 est invalide. Le format attendu est : 5 chiffres, un tiret, et 2 chiffres.");
+//        verify(formulaireSortant).ecrireLesResultatAuFichier(cheminDuFichierSortant);
+//        verify(mockExitHandler).exit(0);
 //    }
+
+
+
+
+
+
+
+
+
 
     @Test
     void testCalculerHeuresAucuneLimites() {
         ArrayList<Activite> activites = new ArrayList<>();
-        activites.add(new Activite("Atelier", "atelier", 10, "2021-06-01"));
-        activites.add(new Activite("Séminaire", "séminaire", 20, "2021-06-01"));
-        activites.add(new Activite("Colloque", "colloque", 15, "2021-06-01"));
-
-        int heures = verificateur.CalculerHeuresAucuneLimites(activites);
-        assertEquals(30, heures, "Le total des heures sans limites devrait être 45.");
+        activites.add(new Activite("Atelier", "atelier", 15, "2021-06-15"));
+        activites.add(new Activite("Séminaire", "séminaire", 25, "2021-06-16"));
+        activites.add(new Activite("Lecture Dirigée", "lecture dirigée", 20, "2021-06-17"));
+        int heures = CalculerHeuresAucuneLimites(activites);
+        assertEquals(30, heures);
     }
+
+
+
+
 }

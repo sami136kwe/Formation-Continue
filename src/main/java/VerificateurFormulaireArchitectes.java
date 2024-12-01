@@ -44,6 +44,15 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
 
     protected static final int NOMBRE_CARACTERE_PERMIS = 5;
 
+
+    ExitManager exitManager;
+    public VerificateurFormulaireArchitectes() {
+        this.exitManager = new ExitManager();
+    }
+
+
+
+
     private boolean validerCycle2018_2020() throws IOException {
         if(formulaireEntrant.getCycle().split("-")[0].equals(ANNEE_MINUMUM_DU_CYCLE_2018_2020) &&
                 formulaireEntrant.getCycle().split("-")[1].equals(ANNEE_MAXIMUM_DU_CYCLE_2018_2020)){
@@ -100,7 +109,6 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
             formulaireSortant.ajouterErreur("Le cycle " + formulaireEntrant.getCycle() + " n'est pas valide." +
                     "Seul les cycle 2018-2020, 2020-2022 et 2023-2025 sont valide en ce moment.");
             finValidation(cheminDuFichierSortant);
-            ExitManager exitManager = new ExitManager();
             exitManager.terminate(0);
         }
         return validerCycle2018_2020() || validerCycle2020_2022() || validerCycle2023_2025();
@@ -173,7 +181,7 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
                 HEURES_MAXIMUM_REDACTION_PROFESSIONNELLE);
     }
 
-    private int CalculelesHeuresAvecMaximum(ArrayList<Activite> listeDesActivites){
+    protected int CalculelesHeuresAvecMaximum(ArrayList<Activite> listeDesActivites){
         int heuresAvecMaximum = 0;
         heuresAvecMaximum += calculerHeuresPresentation(listeDesActivites);
         heuresAvecMaximum += calculerHeuresGroupeDeDiscussion(listeDesActivites);
@@ -193,9 +201,9 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
 
     public void verifierHeuresMinimumArchitectes (int heuresCumulees){
         if (heuresCumulees < HEURES_MINIMUM_POUR_LE_CYCLE) {
-            formulaireSortant.ajouterErreur("Un minimum de 42 heures de formation " +
-                    "est requis pour les architectes");
+            formulaireSortant.ajouterErreur("Un minimum de 42 heures de formation est requis pour les architectes.");
         }
+
     }
     public static void PermisValideArchitectes(VerificateurDeFormulaire verificateur) throws IOException {
         String numeroDePermis = verificateur.formulaireEntrant.getNumeroDePermis();
@@ -205,8 +213,7 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
             verificateur.formulaireSortant.ajouterErreur("Le numéro de permis architectes " + numeroDePermis + " est invalide. " +
                     "Un numéro valide doit commencer par la lettre A ou T, suivie de 4 chiffres.");
             verificateur.formulaireSortant.ecrireLesResultatAuFichier(verificateur.cheminDuFichierSortant);
-            ExitManager exitManager = new ExitManager();
-            exitManager.terminate(0);
+            verificateur.exitManager.terminate(0);
         }
     }
 

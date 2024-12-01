@@ -19,6 +19,10 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
     protected static final String ERREUR_HEURES_TOTAL_BASSE = "Un minimum de 55 heures doivent être déclarées pour le cycle";
     protected static final String ERREUR_DATE_HORS_CYCLE = "Les activités doivent être effectuées entre le 1er juin 2021 et le 1er juin 2024.";
 
+    ExitManager exitManager;
+    public VerificateurDeFormulaireGeologues() {
+        this.exitManager = new ExitManager();
+    }
 
     @Override
     protected boolean validerLeCycle() throws IOException {
@@ -26,7 +30,6 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
             formulaireSortant.ajouterErreur("Le cycle " + formulaireEntrant.getCycle() + " n'est pas valide. Seul le" +
                     " cycle '2021-2024' est supporté.");
             finValidation(cheminDuFichierSortant);
-            ExitManager exitManager = new ExitManager();
             exitManager.terminate(0);
         }
         return cycleEstValide();
@@ -125,24 +128,25 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
                     "est requis pour les géologues");
         }
     }
+
     public static void validerNumeroPermisGeologues(VerificateurDeFormulaire verificateur) throws IOException {
         String numeroPermis = verificateur.formulaireEntrant.getNumeroDePermis();
         String nom = verificateur.formulaireEntrant.getNom();
         String prenom = verificateur.formulaireEntrant.getPrenom();
 
-        if (numeroPermis.length() != 6 || !numeroPermis.matches("[A-Z]{2}\\d{4}")){
+        if (numeroPermis.length() != 6 || !numeroPermis.matches("[A-Z]{2}\\d{4}")) {
             verificateur.formulaireSortant.ajouterErreur("Numéro de permis géologues " + numeroPermis + " est invalide. " +
-                   "Le format attendu est : la première lettre du nom suivi de la première lettre du prénom en majuscules, " +
+                    "Le format attendu est : la première lettre du nom suivi de la première lettre du prénom en majuscules, " +
                     "suivies de 4 chiffres.");
             verificateur.formulaireSortant.ecrireLesResultatAuFichier(verificateur.cheminDuFichierSortant);
-            ExitManager exitManager = new ExitManager();
-            exitManager.terminate(0);
+            verificateur.exitManager.terminate(0);
         }
         if (numeroPermis.charAt(0) != nom.charAt(0) || numeroPermis.charAt(1) != prenom.charAt(0)) {
             verificateur.formulaireSortant.ajouterErreur("Les lettres du numéro de permis géologues ne correspondent pas aux initiales.");
             verificateur.formulaireSortant.ecrireLesResultatAuFichier(verificateur.cheminDuFichierSortant);
-            ExitManager exitManager = new ExitManager();
-            exitManager.terminate(0);
+            verificateur.exitManager.terminate(0);
         }
     }
+
+
 }

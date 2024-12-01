@@ -1,3 +1,4 @@
+import org.json.simple.parser.ParseException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.io.IOException;
@@ -35,6 +36,100 @@ class VerificateurDeFormulaireTest extends VerificateurDeFormulaire {
     void testCycleEstValide() {
         Mockito.when(formulaireEntrant.getCycle()).thenReturn("2020-2023");
         assertTrue(cycleEstValide());
+    }
+    @Test
+    void testVerifierSexeValide() throws IOException {
+        when(formulaireEntrant.getSexe()).thenReturn(1);
+        verifierSexe();
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
+    }
+
+    @Test
+    void testVerifierSexeInvalide() throws IOException {
+        when(formulaireEntrant.getSexe()).thenReturn(3);
+
+        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
+        ExitManager exitManager = new ExitManager(mockExitHandler);
+        this.exitManager = exitManager;
+
+        verifierSexe();
+
+        verify(formulaireSortant).ajouterErreur("Le champ sexe dans le fichier d'entrée est invalide. Uniquement les valeurs 0, 1, ou 2 sont acceptées selon la norme ISO 5218.");
+        verify(formulaireSortant).ecrireLesResultatAuFichier(cheminDuFichierSortant);
+        verify(mockExitHandler).exit(0);
+    }
+
+    @Test
+    void testValiderNomValide() throws IOException {
+        when(formulaireEntrant.getNom()).thenReturn("Dupont");
+        validerNom();
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
+    }
+
+    @Test
+    void testValiderNomInvalide() throws IOException {
+        when(formulaireEntrant.getNom()).thenReturn("");
+
+        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
+        ExitManager exitManager = new ExitManager(mockExitHandler);
+        this.exitManager = exitManager;
+
+        validerNom();
+
+        verify(formulaireSortant).ajouterErreur("Le champ 'nom' est invalide. Il doit contenir uniquement des lettres.");
+        verify(formulaireSortant).ecrireLesResultatAuFichier(cheminDuFichierSortant);
+        verify(mockExitHandler).exit(0);
+    }
+
+    @Test
+    void testValiderNomAvecCaractereInvalide() throws IOException {
+        when(formulaireEntrant.getNom()).thenReturn("Dupont123");
+
+        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
+        ExitManager exitManager = new ExitManager(mockExitHandler);
+        this.exitManager = exitManager;
+
+        validerNom();
+
+        verify(formulaireSortant).ajouterErreur("Le champ 'nom' est invalide. Il doit contenir uniquement des lettres.");
+        verify(formulaireSortant).ecrireLesResultatAuFichier(cheminDuFichierSortant);
+        verify(mockExitHandler).exit(0);
+    }
+    @Test
+    void testValiderPrenomValide() throws IOException {
+        when(formulaireEntrant.getPrenom()).thenReturn("Jean");
+        validerPrenom();
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
+    }
+
+    @Test
+    void testValiderPrenomInvalide() throws IOException {
+        when(formulaireEntrant.getPrenom()).thenReturn("");
+
+        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
+        ExitManager exitManager = new ExitManager(mockExitHandler);
+        this.exitManager = exitManager;
+
+        validerPrenom();
+
+        verify(formulaireSortant).ajouterErreur("Le champ 'prénom' est invalide. Il doit contenir uniquement des lettres.");
+        verify(formulaireSortant).ecrireLesResultatAuFichier(cheminDuFichierSortant);
+        verify(mockExitHandler).exit(0);
+    }
+
+    @Test
+    void testValiderPrenomAvecCaractereInvalide() throws IOException {
+        when(formulaireEntrant.getPrenom()).thenReturn("Jean123");
+
+        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
+        ExitManager exitManager = new ExitManager(mockExitHandler);
+        this.exitManager = exitManager;
+
+        validerPrenom();
+
+        verify(formulaireSortant).ajouterErreur("Le champ 'prénom' est invalide. Il doit contenir uniquement des lettres.");
+        verify(formulaireSortant).ecrireLesResultatAuFichier(cheminDuFichierSortant);
+        verify(mockExitHandler).exit(0);
     }
 
     @Test
@@ -243,4 +338,83 @@ class VerificateurDeFormulaireTest extends VerificateurDeFormulaire {
         assertTrue(listeValide.stream().anyMatch(a -> a.getCategorie().equals("atelier") && a.getHeures() == 8));
         assertTrue(listeValide.stream().anyMatch(a -> a.getCategorie().equals("conférence") && a.getHeures() == 4));
     }
+
+
+    @Test
+    void testValiderToutesLesCategoriesDesActivitesAvecMix() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Cours de Java", "cours", 5, "2021-06-15"));
+        activites.add(new Activite("Activité inconnue", "inconnu", 5, "2021-06-16"));
+        activites.add(new Activite("Atelier de test", "atelier", 8, "2021-06-17"));
+
+        ArrayList<Activite> resultats = validerToutesLesCategoriesDesActivites(activites);
+
+        assertEquals(2, resultats.size());
+        assertTrue(resultats.stream().anyMatch(a -> a.getCategorie().equals("cours")));
+        assertTrue(resultats.stream().anyMatch(a -> a.getCategorie().equals("atelier")));
+    }
+
+    @Test
+    void testVerifierHeureActiviteAvecHeuresNegatives() throws IOException {
+        Activite activite = new Activite("Cours invalide", "cours", -5, "2021-06-15");
+
+        boolean result = verifierHeureActivite(activite);
+
+        assertTrue(result);
+        verify(formulaireSortant).ajouterErreur("L'activité Cours invalide a un nombre négatif d'heures Elle sera ignorée.");
+    }
+
+    @Test
+    void testValiderNumeroPermisOrdreNonReconnu() throws IOException {
+        when(formulaireEntrant.getOrdre()).thenReturn("inconnu");
+
+        validerNumeroPermis();
+
+        verify(formulaireSortant).ajouterErreur("Ordre professionnel non reconnu : inconnu");
+    }
+
+    @Test
+    void testErreurDateBisextile() throws IOException {
+        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
+        ExitManager exitManager = new ExitManager(mockExitHandler);
+        this.exitManager = exitManager;
+        String date = "2021-02-29";
+        estBisextileEtValide(date);
+        verify(formulaireSortant).ajouterErreur("L'année 2021 n'est pas une année bisextile, le 29 février n'est pas une date valide. Veuillez entrer seulement des dates valides.");
+        verify(mockExitHandler).exit(0);
+    }
+    @Test
+    void testDateBissextileValide() throws IOException {
+        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
+        ExitManager exitManager = new ExitManager(mockExitHandler);
+        this.exitManager = exitManager;
+        String date = "2024-02-29";
+        estBisextileEtValide(date);
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
+        verify(mockExitHandler, never()).exit(anyInt());
+    }
+
+
+
+    @Test
+    void testCalculerHeuresPresentationAvecMaxHeures() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Présentation 1", "présentation", 25, "2021-06-15"));
+        activites.add(new Activite("Présentation 2", "présentation", 20, "2021-06-16"));
+
+        int heures = calculerHeuresPresentation(activites);
+
+        assertEquals(20, heures);
+    }
+
+    @Test
+    void testInserrerErreurHeureJournalieresAvecErreur() {
+        Activite activite = new Activite("Atelier de test", "atelier", 15, "2021-06-15");
+
+        int heures = inserrerErreurHeureJournalieres(activite);
+
+        assertEquals(10, heures);
+        verify(formulaireSortant).ajouterErreur("L'activité Atelier de test dépasse la limite de 10 heures)");
+    }
+
 }

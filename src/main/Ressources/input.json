@@ -1,29 +1,35 @@
 {
-  "numero_de_permis": "A1239",
-  "cycle": "2018-2020",
+  "numero_de_permis": "21239",
+  "cycle": "2021-2024",
   "heures_transferees_du_cycle_precedent": 2,
-  "ordre": "architectes",
+  "ordre": "podiatres",
   "nom" : "Lyafy",
   "prenom" : "Mehdi",
-  "sexe" : "4",
+  "sexe" : "2",
 
   "activites": [
     {
       "description": "Cours sur la déontologie",
       "categorie": "projet de recherche",
-      "heures": 10,
+      "heures": 14,
+      "date": "2024-02-22"
+    },
+    {
+      "description": "Cours sur la déontologie",
+      "categorie": "projet de recherche",
+      "heures": 5,
       "date": "2024-02-22"
     },
     {
       "description": "Séminaire sur l'architecture contemporaine",
-      "categorie": "groupe de discussion",
+      "categorie": "cours",
       "heures": 10,
       "date": "2024-02-21"
     },
     {
       "description": "Rédaction pour le magazine Architecture moderne",
       "categorie": "cours",
-      "heures": 23,
+      "heures": 1,
       "date": "2024-03-22"
     },
     {
@@ -33,10 +39,10 @@
       "date": "2024-04-01"
     },
     {
-      "description": "Visite d'établissements architecturaux",
-      "categorie": "atelier",
+      "description": "Participation à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
+      "categorie": "cours",
       "heures": 1,
-      "date": "2024-02-02"
+      "date": "2024-04-01"
     }
   ]
 }

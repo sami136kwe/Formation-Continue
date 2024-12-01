@@ -38,6 +38,11 @@ public abstract class VerificateurDeFormulaire {
     protected LocalDate DATE_MAXIMUM_ACCEPTE;
     protected int heuresCumulees = 0;
 
+    protected ExitManager exitManager;
+    public VerificateurDeFormulaire() {
+        this.exitManager = new ExitManager();
+    }
+
     /**
      La méthode initialisationDuVerificateur crée une instance de formulaire entrant et une instance de formulaire
      * sortant et les sauvegarde dans des variable de classe. Elle appelle ensuite l'initialisation de ces
@@ -100,7 +105,6 @@ public abstract class VerificateurDeFormulaire {
                 " année bisextile, le 29 février n'est pas une date valide. Veuillez entrer seulement des dates" +
                 " valides.");
         formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);
-        ExitManager exitManager = new ExitManager();
         exitManager.terminate(0);
     }
 
@@ -121,7 +125,7 @@ public abstract class VerificateurDeFormulaire {
             if (activite.getCategorie().equalsIgnoreCase("cours")) {
                 if (activite.getHeures() > HEURES_MAX_PAR_JOUR) {
                     heuresCours += Math.min(HEURES_MAX_PAR_JOUR, activite.getHeures());
-                    inserrerErreurHeureJournalieres(activite); // Ajouter erreur ici seulement
+                    inserrerErreurHeureJournalieres(activite);
                 } else {
                     heuresCours += activite.getHeures();
                 }
@@ -301,7 +305,6 @@ public abstract class VerificateurDeFormulaire {
             formulaireSortant.ajouterErreur("Le champ sexe dans le fichier d'entrée est invalide." +
                     " Uniquement les valeurs 0, 1, ou 2 sont acceptées selon la norme ISO 5218.");
             formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);
-            ExitManager exitManager = new ExitManager();
             exitManager.terminate(0);
         }
 
@@ -311,7 +314,6 @@ public abstract class VerificateurDeFormulaire {
         if (nom == null || nom.isEmpty() || !nom.matches("[a-zA-ZÀ-ÿ\\s'-]+")) {
             formulaireSortant.ajouterErreur("Le champ 'nom' est invalide. Il doit contenir uniquement des lettres.");
             formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);
-            ExitManager exitManager = new ExitManager();
             exitManager.terminate(0);
         }
     }
@@ -320,8 +322,7 @@ public abstract class VerificateurDeFormulaire {
         if (prenom == null || prenom.isEmpty() || !prenom.matches("[a-zA-ZÀ-ÿ\\s'-]+")) {
             formulaireSortant.ajouterErreur("Le champ 'prénom' est invalide. Il doit contenir uniquement des lettres.");
             formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);
-            ExitManager exitManager = new ExitManager();
-            exitManager.terminate(0); // Arrête le programme si le prénom est invalide
+            exitManager.terminate(0);
         }
     }
     /**

@@ -1,122 +1,61 @@
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
-
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.times;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.io.IOException;
+import org.json.simple.parser.ParseException;
 
-class FormationContinueTest {
+public class FormationContinueTest {
 
-    private String[] fichiers;
 
-    @BeforeEach
-    void setUp() {
-        fichiers = new String[2]; // Initialisation pour deux fichiers
-    }
+        private static class MockExitManager extends ExitManager {
+            private int status = -1;
 
-    private boolean estValide(String[] fichiers) {
-        return fichiers.length >= 2 &&
-                fichiers[0] != null && !fichiers[0].isEmpty() &&
-                fichiers[1] != null && !fichiers[1].isEmpty() &&
-                fichiers[0].endsWith(".json") &&
-                fichiers[1].endsWith(".json");
-    }
+            public MockExitManager() {
+                super(status -> {});
+            }
 
-    @Test
-    void testMainAvecZeroArgument() {
-        fichiers = new String[0];
-        assertFalse(estValide(fichiers), "Il faut spécifier un fichier input.json et un fichier output.json");
-    }
+            @Override
+            public void terminate(int status) {
+                this.status = status;
+            }
 
-    @Test
-    void testMainAvecOneArgument() {
-        fichiers = new String[1];
-        fichiers[0] = "inputFile";
-        assertFalse(estValide(fichiers), "Il faut spécifier un fichier input.json et un fichier output.json");
-    }
+            public int getStatus() {
+                return status;
+            }
+        }
 
-    @Test
-    void testMainAvecUnArgumentNull() {
-        fichiers = new String[1];
-        fichiers[0] = null;
-        assertFalse(estValide(fichiers), "Il faut spécifier un fichier input.json et un fichier output.json");
-    }
+        @Test
+        public void testInvalidArguments() {
+            ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+            PrintStream originalOut = System.out;
+            System.setOut(new PrintStream(outContent));
+            MockExitManager mockExitManager = new MockExitManager();
+            FormationContinue formationContinue = new FormationContinue(mockExitManager);
 
-    @Test
-    void testMainAvecUnArgumentVide() {
-        fichiers = new String[1];
-        fichiers[0] = "";
-        assertFalse(estValide(fichiers), "Il faut spécifier un fichier input.json et un fichier output.json");
-    }
+            try {
+                String[] args = {};
+                formationContinue.run(args);
+                System.out.flush();
+                assertTrue(outContent.toString().trim().contains("Les arguments entrée sont invalides. Veuillez spécifier un fichier entrant et un fichier sortant."));
+                assertEquals(1, mockExitManager.getStatus(), "Exit status should be 1");
+            } catch (Exception e) {
+                fail("Exception should not be thrown");
+            } finally {
+                System.setOut(originalOut);
+            }
+        }
 
-    @Test
-    void testMainAvecDeuxArgumentsValides() {
-        fichiers[0] = "src/main/Ressources/test.json"; // Remplacez par un chemin valide
-        fichiers[1] = "src/main/Ressources/output.json"; // Remplacez par un chemin valide
-        assertTrue(estValide(fichiers), "Les fichiers doivent être valides");
-    }
 
     @Test
-    void testMainAvecFichierEntreeInvalide() {
-        fichiers[0] = "input.txt";
-        fichiers[1] = "output.json";
-        assertFalse(estValide(fichiers), "Le fichier d'entrée doit être un fichier .json");
+    public void testValidArguments() {
+        String[] args = {"src/main/Ressources/input.json", "src/main/Ressources/output.json"};
+        try {
+            FormationContinue.main(args);
+        } catch (IOException | ParseException e) {
+            fail("IOException or ParseException should not be thrown");
+        } catch (Exception e) {
+            fail("Unexpected exception: " + e.getMessage());
+        }
     }
-
-    @Test
-    void testMainAvecFichierSortieInvalide() {
-        fichiers[0] = "test.json";
-        fichiers[1] = "output.js";
-        assertFalse(estValide(fichiers), "Le fichier de sortie doit être un fichier .json");
-    }
-
-    @Test
-    void testMainAvecFichierEntreeEtSortieInvalides() {
-        fichiers[0] = "input_invalid.js";
-        fichiers[1] = "output_invalid";
-        assertFalse(estValide(fichiers), "Les fichiers d'entrée et de sortie doivent être des fichiers .json");
-    }
-
-    @Test
-    void testMainAvecPlusDeDeuxArguments() {
-        fichiers = new String[3];
-        fichiers[0] = "test.json";
-        fichiers[1] = "output.json";
-        fichiers[2] = "extra.json";
-        assertTrue(estValide(new String[]{fichiers[0], fichiers[1]}),
-                "Seuls les deux premiers fichiers devraient être validés comme valides.");
-    }
-
-    @Test
-    void testMainAvecNomsDeFichiersAvecEspaces() {
-        fichiers[0] = "input file.json";
-        fichiers[1] = "output file.json";
-        assertTrue(estValide(fichiers),
-                "Les fichiers avec des espaces dans leur nom devraient être considérés comme valides.");
-    }
-
-    @Test
-    void testMainAvecElementsSupplementairesDansLeTableau() {
-        fichiers = new String[]{"test.json", "output.json", "", null};
-        assertTrue(estValide(new String[]{fichiers[0], fichiers[1]}),
-                "Les éléments supplémentaires après les deux premiers fichiers devraient être ignorés.");
-    }
-
-    @Test
-    void testMainAvecCheminsRelatifsNonStandard() {
-        fichiers[0] = "../test.json";
-        fichiers[1] = "./output.json";
-        assertTrue(estValide(fichiers),
-                "Les chemins relatifs non standards devraient être considérés comme valides si les extensions sont correctes.");
-    }
-
-    @Test
-    void testMainAvecCaracteresUnicode() {
-        fichiers[0] = "entrée.json";
-        fichiers[1] = "sortie.json";
-        assertTrue(estValide(fichiers),
-                "Les fichiers avec des caractères Unicode dans le nom doivent être valides.");
-    }
-
 }

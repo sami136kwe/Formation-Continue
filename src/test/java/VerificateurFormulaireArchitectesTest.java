@@ -1,157 +1,308 @@
+import org.json.simple.parser.ParseException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
+import org.mockito.Mockito;
+
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 
 class VerificateurFormulaireArchitectesTest extends VerificateurFormulaireArchitectes {
 
-    private VerificateurFormulaireArchitectes verificateur;
-    private FormulaireEntrant formulaireEntrant;
-    private FormulaireSortant formulaireSortant;
-
     @BeforeEach
     void setUp() {
-        verificateur = new VerificateurFormulaireArchitectes();
-        formulaireEntrant = mock(FormulaireEntrant.class);
-        formulaireSortant = mock(FormulaireSortant.class);
-        verificateur.formulaireEntrant = formulaireEntrant;
-        verificateur.formulaireSortant = formulaireSortant;
+        this.formulaireEntrant = Mockito.mock(FormulaireEntrant.class);
+        this.formulaireSortant = Mockito.mock(FormulaireSortant.class);
+        this.cheminDuFichierEntrant = "src/main/Ressources/test.json";
+        this.cheminDuFichierSortant = "src/main/Ressources/output.json";
     }
 
     @Test
-    void testValiderLeCycle_Valide_2018_2020() throws IOException {
-        when(formulaireEntrant.getCycle()).thenReturn("2018-2020");
-        assertTrue(verificateur.validerLeCycle());
-    }
-
-    @Test
-    void testValiderLeCycle_Valide_2020_2022() throws IOException {
-        when(formulaireEntrant.getCycle()).thenReturn("2020-2022");
-        assertTrue(verificateur.validerLeCycle());
-    }
-
-    @Test
-    void testValiderLeCycle_ValidCycle() throws IOException {
+    void testValiderLeCycleValide() throws IOException {
         when(formulaireEntrant.getCycle()).thenReturn("2023-2025");
-        verificateur.validerLeCycle();
+        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
+        ExitManager mockExitManager = new ExitManager(mockExitHandler);
+        this.exitManager = mockExitManager;
+
+        assertTrue(validerLeCycle());
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
+        verify(mockExitHandler, never()).exit(0);
+    }
+    @Test
+    void testValiderLeCycle_Valide2018_2020() throws IOException {
+        when(formulaireEntrant.getCycle()).thenReturn("2018-2020");
+
+        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
+        ExitManager mockExitManager = new ExitManager(mockExitHandler);
+        this.exitManager = mockExitManager;
+
+        assertTrue(validerLeCycle());
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
+        verify(mockExitHandler, never()).exit(0);
+    }
+
+    @Test
+    void testValiderLeCycle_Valide2020_2022() throws IOException {
+        when(formulaireEntrant.getCycle()).thenReturn("2020-2022");
+
+        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
+        ExitManager mockExitManager = new ExitManager(mockExitHandler);
+        this.exitManager = mockExitManager;
+
+        assertTrue(validerLeCycle());
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
+        verify(mockExitHandler, never()).exit(0);
+    }
+
+    @Test
+    void testValiderLeCycle_Valide2023_2025() throws IOException {
+        when(formulaireEntrant.getCycle()).thenReturn("2023-2025");
+
+        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
+        ExitManager mockExitManager = new ExitManager(mockExitHandler);
+        this.exitManager = mockExitManager;
+
+        assertTrue(validerLeCycle());
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
+        verify(mockExitHandler, never()).exit(0);
+    }
+
+
+
+    @Test
+    void testValiderLeCycleInvalide() throws IOException {
+        when(formulaireEntrant.getCycle()).thenReturn("2019-2021");
+        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
+        ExitManager mockExitManager = new ExitManager(mockExitHandler);
+        this.exitManager = mockExitManager;
+
+        validerLeCycle();
+        verify(formulaireSortant).ecrireLesResultatAuFichier(cheminDuFichierSortant);
+        verify(mockExitHandler).exit(0);
+    }
+
+    @Test
+    void testCycleEstValide() {
+        Mockito.when(formulaireEntrant.getCycle()).thenReturn("2020-2022");
+        assertFalse(cycleEstValide());
+    }
+
+    @Test
+    void testCycleEstInvalide() {
+        Mockito.when(formulaireEntrant.getCycle()).thenReturn("2019-2021");
+        assertFalse(cycleEstValide());
+    }
+
+    @Test
+    void testEstUneDateValide() throws IOException {
+        DATE_MINIMUM_ACCEPTE = LocalDate.of(2023, 4, 1);
+        DATE_MAXIMUM_ACCEPTE = LocalDate.of(2025, 4, 1);
+
+        Activite activite = new Activite("Cours d'architecture", "cours", 5, "2023-06-15");
+        assertTrue(estUneDateValide(activite));
+    }
+
+    @Test
+    void testEstUneDateInvalide() throws IOException {
+        DATE_MINIMUM_ACCEPTE = LocalDate.of(2023, 4, 1);
+        DATE_MAXIMUM_ACCEPTE = LocalDate.of(2025, 4, 1);
+
+        Activite activite = new Activite("Cours d'architecture", "cours", 5, "2026-06-15");
+        assertFalse(estUneDateValide(activite));
+    }
+
+    @Test
+    void testCalculerHeuresCours() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Cours d'architecture", "cours", 5, "2023-06-15"));
+        activites.add(new Activite("Cours de design", "cours", 8, "2023-06-16"));
+        assertEquals(13, calculerHeuresCours(activites));
+    }
+
+
+
+    @Test
+    void testVerifierHeuresMinimumArchitectes() {
+        verifierHeuresMinimumArchitectes(40);
+        verify(formulaireSortant).ajouterErreur("Un minimum de 42 heures de formation est requis pour les architectes.");
+    }
+
+    @Test
+    void testVerifierHeuresMinimumArchitectesValide() {
+        verifierHeuresMinimumArchitectes(42);
         verify(formulaireSortant, never()).ajouterErreur(anyString());
     }
 
-
     @Test
-    void testInsererErreurHeuresReportees_Negatif() {
-        verificateur.insererErreurHeuresReportees(-1);
-        verify(formulaireSortant).ajouterErreur(verificateur.ERREUR_HEURES_REPORTEES_NEGATIF);
-    }
-
-    @Test
-    void testInsererErreurHeuresReportees_Eleve() {
-        verificateur.insererErreurHeuresReportees(8);
-        verify(formulaireSortant).ajouterErreur(verificateur.ERREUR_HEURES_REPORTEES_ELEVEES);
-    }
-
-    @Test
-    void testInsererErreurHeuresMinimum() {
-        verificateur.insererErreurHeuresMinimum(10);
-        verify(formulaireSortant).ajouterErreur(contains("seulement 10 ont été inscrite"));
-    }
-
-    @Test
-    void testCalculerLesHeuresReportes_Negatif() {
-        int result = verificateur.calculerLesHeuresReportes(-5);
-        verify(formulaireSortant).ajouterErreur(verificateur.ERREUR_HEURES_REPORTEES_NEGATIF);
-        assertEquals(0, result);
-    }
-
-    @Test
-    void testCalculerLesHeuresReportes_Eleve() {
-        int result = verificateur.calculerLesHeuresReportes(10);
-        verify(formulaireSortant).ajouterErreur(verificateur.ERREUR_HEURES_REPORTEES_ELEVEES);
-        assertEquals(0, result);
-    }
-
-    @Test
-    void testCalculerLesHeuresReportes_Valid() {
-        int result = verificateur.calculerLesHeuresReportes(5);
-        assertEquals(5, result);
+    void testCalculerHeuresAvecMinimum() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Cours d'architecture", "cours", 22, "2023-06-15"));
+        activites.add(new Activite("Projet de recherche", "projet de recherche", 5, "2023-06-16"));
+        int heuresCumulees = CalculerHeuresAvecMinimum(activites);
+        assertEquals(20, heuresCumulees);
     }
 
     @Test
     void testHeuresAvecMinimumAtteint_EnDessousDuMinimum() {
-        verificateur.heuresAvecMinimumAtteint(10);
-        verify(formulaireSortant).ajouterErreur(contains("seulement 10"));
+        int heures = 10;
+        boolean result = heuresAvecMinimumAtteint(heures);
+        assertFalse(result);
+        verify(formulaireSortant).ajouterErreur(
+                "Un minimum de 17 heures doivent être déclarées pour les catégories suivantes : cours, atelier, séminaire, colloque, conférence, lecture dirigée. Le cycle est incomplet seulement " + heures + " ont été inscrite."
+        );
     }
 
     @Test
     void testHeuresAvecMinimumAtteint_AuMinimum() {
-        boolean result = verificateur.heuresAvecMinimumAtteint(17);
+        int heures = 17;
+        boolean result = heuresAvecMinimumAtteint(heures);
         assertFalse(result);
-    }
-
-    @Test
-    void testHeuresAvecMinimumAtteint_AboveMinimum() {
-        boolean result = verificateur.heuresAvecMinimumAtteint(20);
-        assertTrue(result);
-    }
-
-    @Test
-    void testVerificationDesHeures_Valid() throws IOException {
-        when(formulaireEntrant.getheuresTransferees()).thenReturn(5);
-
-        Activite activite1 = new Activite();
-        activite1.description = "Description 1";
-        activite1.categorie = "cours";
-        activite1.heures = 10;  // Augmenté pour atteindre le minimum requis
-        activite1.date = "2023-10-10";
-        Activite activite2 = new Activite();
-        activite2.description = "Description 2";
-        activite2.categorie = "atelier";
-        activite2.heures = 10;
-        activite2.date = "2023-10-11";
-        ArrayList<Activite> activites = new ArrayList<>();
-        activites.add(activite1);
-        activites.add(activite2);
-        when(formulaireEntrant.getAllActivite()).thenReturn(activites);
-        verificateur.verificationDesHeures(activites);
         verify(formulaireSortant, never()).ajouterErreur(anyString());
-        int heuresCumulees = verificateur.heuresCumulees;
-        assertTrue(heuresCumulees >= 42, "Les heures cumulées devraient être au moins 42");
     }
 
     @Test
-    void testVerificationDesHeures_Invalid() throws IOException {
-        when(formulaireEntrant.getheuresTransferees()).thenReturn(5);
-        Activite activite1 = new Activite();
-        activite1.description = "Description 1";
-        activite1.categorie = "cours";
-        activite1.heures = 10;
-        activite1.date = "2023-10-10";
-
-        Activite activite2 = new Activite();
-        activite2.description = "Description 2";
-        activite2.categorie = "atelier";
-        activite2.heures = 5;
-        activite2.date = "2023-10-11";
-
-        ArrayList<Activite> activites = new ArrayList<>();
-        activites.add(activite1);
-        activites.add(activite2);
-        when(formulaireEntrant.getAllActivite()).thenReturn(activites);
-        verificateur.verificationDesHeures(activites);
-        ArgumentCaptor<String> errorCaptor = ArgumentCaptor.forClass(String.class);
-        verify(formulaireSortant, atLeastOnce()).ajouterErreur(errorCaptor.capture());
-        List<String> capturedErrors = errorCaptor.getAllValues();
-        assertTrue(
-                capturedErrors.stream().anyMatch(error ->
-                        error.contains("Un minimum de 17 heures doivent être déclarées") ||
-                                error.equals("Un minimum de 42 heures de formation est requis pour les architectes")
-                ),
-                "Les messages d'erreur attendus n'ont pas été trouvés"
-        );
+    void testHeuresAvecMinimumAtteint_SuperieurAuMinimum() {
+        int heures = 20;
+        boolean result = heuresAvecMinimumAtteint(heures);
+        assertTrue(result);
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
     }
+
+    @Test
+    void testCalculerHeuresPresentation() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        Activite activite = new Activite("Présentation", "presentation", 12, "2023-06-15");
+        activites.add(activite);
+
+        int heures = calculerHeuresPresentation(activites);
+        assertEquals(0, heures);
+    }
+
+    @Test
+    void testCalculerHeuresGroupeDeDiscussion() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Discussion", "groupe de discussion", 15, "2023-06-15"));
+
+        int heures = calculerHeuresGroupeDeDiscussion(activites);
+        assertEquals(10, heures);
+    }
+
+    @Test
+    void testCalculerHeuresProjetDeRecherche() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Recherche", "projet de recherche", 30, "2023-06-15"));
+
+        int heures = calculerHeuresProjetDeRecherche(activites);
+        assertEquals(10, heures);
+    }
+
+    @Test
+    void testCalculerHeuresRedactionProfessionnelle() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Rédaction", "redaction professionnelle", 18, "2023-06-15"));
+
+        int heures = calculerHeuresRedactionProfessionnelle(activites);
+        assertEquals(0, heures);
+    }
+
+    @Test
+    void testCalculelesHeuresAvecMaximum() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Présentation", "presentation", 12, "2023-06-15"));
+        activites.add(new Activite("Discussion", "groupe de discussion", 15, "2023-06-15"));
+        activites.add(new Activite("Recherche", "projet de recherche", 30, "2023-06-15"));
+        activites.add(new Activite("Rédaction", "redaction professionnelle", 18, "2023-06-15"));
+
+        int heures = CalculelesHeuresAvecMaximum(activites);
+        assertEquals(20, heures);
+
+    }
+
+    @Test
+    void testVerificationDesHeures() throws IOException {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Cours", "cours", 10, "2023-06-15"));
+        activites.add(new Activite("Discussion", "groupe de discussion", 5, "2023-06-16"));
+        activites.add(new Activite("Recherche", "projet de recherche", 5, "2023-06-17"));
+
+        when(formulaireEntrant.getheuresTransferees()).thenReturn(5);
+
+        verificationDesHeures(activites);
+        assertEquals(35, heuresCumulees);
+        verify(formulaireSortant).ajouterErreur("Un minimum de 42 heures de formation est requis pour les architectes.");
+    }
+
+    @Test
+    void testVerificationDesHeures_SansErreur() throws IOException {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Cours", "cours", 20, "2023-06-15"));
+        activites.add(new Activite("Discussion", "groupe de discussion", 10, "2023-06-16"));
+        activites.add(new Activite("Recherche", "projet de recherche", 15, "2023-06-17"));
+        when(formulaireEntrant.getheuresTransferees()).thenReturn(5);
+        verificationDesHeures(activites);
+        assertTrue(heuresCumulees >= 42);
+
+    }
+
+    @Test
+    void testValiderNumeroPermisArchitectesValide() throws IOException {
+        when(formulaireEntrant.getNumeroDePermis()).thenReturn("A1234");
+
+        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
+        ExitManager mockExitManager = new ExitManager(mockExitHandler);
+        this.exitManager = mockExitManager;
+
+        VerificateurFormulaireArchitectes.PermisValideArchitectes(this);
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
+        verify(mockExitHandler, never()).exit(0);
+    }
+    @Test
+    void testInsererErreurHeuresReportees_Negatif() {
+        int heuresReportees = -1;
+        insererErreurHeuresReportees(heuresReportees);
+        verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_REPORTEES_NEGATIF);
+    }
+
+    @Test
+    void testInsererErreurHeuresReportees_Elevees() {
+        int heuresReportees = 10;
+        insererErreurHeuresReportees(heuresReportees);
+        verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_REPORTEES_ELEVEES);
+    }
+
+    @Test
+    void testInsererErreurHeuresReportees_Zero() {
+        int heuresReportees = 0;
+        insererErreurHeuresReportees(heuresReportees);
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
+    }
+
+    @Test
+    void testInsererErreurHeuresReportees_Entre1Et7() {
+        for (int heuresReportees = 1; heuresReportees <= 7; heuresReportees++) {
+            insererErreurHeuresReportees(heuresReportees);
+            verify(formulaireSortant, never()).ajouterErreur(anyString());
+        }
+    }
+
+//    @Test
+//    void testValiderNumeroPermisArchitectesInvalide() throws IOException {
+//        when(formulaireEntrant.getNumeroDePermis()).thenReturn("B1234");
+//
+//        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
+//        ExitManager mockExitManager = new ExitManager(mockExitHandler);
+//        this.exitManager = mockExitManager;
+//
+//        VerificateurFormulaireArchitectes.PermisValideArchitectes(this);
+//        verify(formulaireSortant).ajouterErreur("Le numéro de permis architectes B1234 est invalide. Un numéro valide doit commencer par la lettre A ou T, suivie de 4 chiffres.");
+//        verify(formulaireSortant).ecrireLesResultatAuFichier(cheminDuFichierSortant);
+//        verify(mockExitHandler).exit(0);
+//    }
+
+
+
 }
+

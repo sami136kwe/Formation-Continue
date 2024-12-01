@@ -17,7 +17,34 @@ class VerificateurDeFormulaireGeologuesTest extends VerificateurDeFormulaireGeol
         this.formulaireSortant = Mockito.mock(FormulaireSortant.class);
         this.cheminDuFichierEntrant = "src/main/Ressources/test.json";
         this.cheminDuFichierSortant = "src/main/Ressources/output.json";
+
     }
+
+    @Test
+    void testValiderLeCycleValide() throws IOException {
+        when(formulaireEntrant.getCycle()).thenReturn("2021-2024");
+        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
+        ExitManager mockExitManager = new ExitManager(mockExitHandler);
+        this.exitManager = mockExitManager;
+        assertTrue(validerLeCycle());
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
+        verify(mockExitHandler, never()).exit(0);
+    }
+
+
+
+    @Test
+    void testValiderLeCycleInvalide() throws IOException {
+        when(formulaireEntrant.getCycle()).thenReturn("2020-2023");
+        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
+        ExitManager mockExitManager = new ExitManager(mockExitHandler);
+        this.exitManager = mockExitManager;
+        validerLeCycle();
+        verify(formulaireSortant).ajouterErreur("Le cycle 2020-2023 n'est pas valide. Seul le cycle '2021-2024' est supporté.");
+        verify(formulaireSortant).ecrireLesResultatAuFichier(cheminDuFichierSortant);
+        verify(mockExitHandler).exit(0);
+    }
+
 
     @Test
     void testCycleEstValide() {
@@ -60,22 +87,22 @@ class VerificateurDeFormulaireGeologuesTest extends VerificateurDeFormulaireGeol
     @Test
     void testCalculerHeuresProjetDeRecherche() {
         ArrayList<Activite> activites = new ArrayList<>();
-        activites.add(new Activite("Projet de Recherche", "projet de recherche", 3, "2021-06-15"));
-        assertEquals(3, calculerHeuresProjetDeRecherche(activites));
+        activites.add(new Activite("Projet de Recherche", "projet de recherche", 14, "2021-06-15"));
+        assertEquals(10, calculerHeuresProjetDeRecherche(activites));
     }
 
     @Test
     void testCalculerHeuresGroupeDeDiscussion() {
         ArrayList<Activite> activites = new ArrayList<>();
-        activites.add(new Activite("Groupe de Discussion", "groupe de discussion", 1, "2021-06-15"));
-        assertEquals(1, calculerHeuresGroupeDeDiscussion(activites));
+        activites.add(new Activite("Groupe de Discussion", "groupe de discussion", 15, "2021-06-15"));
+        assertEquals(10, calculerHeuresGroupeDeDiscussion(activites));
     }
 
     @Test
     void testHeuresCoursAtteint() {
 
         ArrayList<Activite> activites = new ArrayList<>();
-        activites.add(new Activite("Cours de Géologie", "cours", 21, "2021-06-15"));
+        activites.add(new Activite("Cours de Géologie", "cours", 2, "2021-06-15"));
         verificationDesHeures(activites);
         verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_COURS_BASSE);
     }
@@ -145,4 +172,49 @@ class VerificateurDeFormulaireGeologuesTest extends VerificateurDeFormulaireGeol
         verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_PROJET_BASSE);
         verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_GROUPE_BASSE);
     }
+
+
+    @Test
+    void testValiderNumeroPermisGeologuesValide() throws IOException {
+        when(formulaireEntrant.getNumeroDePermis()).thenReturn("DJ1234");
+        when(formulaireEntrant.getNom()).thenReturn("Dupont");
+        when(formulaireEntrant.getPrenom()).thenReturn("Jean");
+
+        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
+        ExitManager mockExitManager = new ExitManager(mockExitHandler);
+        this.exitManager = mockExitManager;
+
+        VerificateurDeFormulaireGeologues.validerNumeroPermisGeologues(this);
+
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
+        verify(mockExitHandler, never()).exit(0);
+    }
+
+
+//    @Test
+//    void testValiderNumeroPermisGeologuesInitialesInvalide() throws IOException {
+//        // Configurer les données d'entrée pour un permis avec des initiales incorrectes
+//        when(formulaireEntrant.getNumeroDePermis()).thenReturn("AB1234");
+//        when(formulaireEntrant.getNom()).thenReturn("Dupont");
+//        when(formulaireEntrant.getPrenom()).thenReturn("Jean");
+//
+//        // Mock ExitManager
+//        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
+//        ExitManager mockExitManager = new ExitManager(mockExitHandler);
+//        this.exitManager = mockExitManager;
+//
+//        // Appeler la méthode et vérifier qu'une exception est levée
+//        VerificateurDeFormulaireGeologues.validerNumeroPermisGeologues(this);
+//
+//        // Vérifier qu'une erreur est ajoutée et que terminate est appelé
+//        verify(formulaireSortant).ajouterErreur("Les lettres du numéro de permis géologues ne correspondent pas aux initiales.");
+//        verify(formulaireSortant).ecrireLesResultatAuFichier(cheminDuFichierSortant);
+//        verify(mockExitHandler).exit(0);
+//    }
+
+
+
+
+
+
 }

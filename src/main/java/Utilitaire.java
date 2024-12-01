@@ -7,6 +7,12 @@ import java.time.DateTimeException;
  * La classe Utilitaire est une classe composé de méthode statique pouvant être utile dans diverses situations.
  */
 public class Utilitaire {
+    private static ExitManager exitManager = new ExitManager(); // Initialisez ExitManager par défaut
+
+    // Méthode pour injecter un ExitManager
+    public static void setExitManager(ExitManager customExitManager) {
+        exitManager = customExitManager;
+    }
 
     private static final String [] ORDRES_PROFFESSIONNELS = {"architectes", "géologues", "psychologues", "podiatres"};
 
@@ -61,13 +67,13 @@ public class Utilitaire {
         return Utilitaire.comparerStringEtTableau(formulaireEntrant.getOrdre(), ORDRES_PROFFESSIONNELS);
     }
 
-    private static void ordreNonValide(String fichierSortant, String ordre) throws IOException {
+    protected static void ordreNonValide(String fichierSortant, String ordre) throws IOException {
         FormulaireSortant formulaireSortant = new FormulaireSortant();
         formulaireSortant.formulaireSortantInit();
         formulaireSortant.ajouterErreur("L'ordre professionnel '" + ordre + "'n'est pas reconnu. Seul les architectes" +
                 ", les géologues, les psychologues et les podiatres sont acceptés ");
         formulaireSortant.ecrireLesResultatAuFichier(fichierSortant);
-        ExitManager exitManager = new ExitManager();
+//        ExitManager exitManager = new ExitManager();
         exitManager.terminate(0);
     }
 
