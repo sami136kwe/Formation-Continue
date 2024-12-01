@@ -5,6 +5,8 @@ import java.io.IOException;
 import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * La classe VerificateurDeFormulaire est la classe de base qui vérifie que les critères d'admissibilités sont
@@ -355,6 +357,24 @@ public abstract class VerificateurDeFormulaire {
         }
 
     }
+    protected void verifierHeuresParJour(ArrayList<Activite> activites) throws IOException {
+        Map<String, Integer> heuresParJour = new HashMap<>();
+
+        for (Activite activite : activites) {
+            String date = activite.getDate();
+            String description = activite.getDescription();
+            int heures = activite.getHeures();
+
+            heuresParJour.put(date, heuresParJour.getOrDefault(date, 0) + heures);
+
+            if (heuresParJour.get(date) > HEURES_MAX_PAR_JOUR) {
+                heuresParJour.get(date);
+                heuresParJour.put(date, HEURES_MAX_PAR_JOUR); // Limite les heures à 10 pour ce jour
+                formulaireSortant.ajouterErreur("La somme des heures pour le " + date + " dépasse 10 heures pour " + description + " . Seulement 10 heures seront comptabilisées.");
+            }
+        }
+    }
+
     /**
      * @param fichierDeSortie
      * @throws Exception

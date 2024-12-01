@@ -417,4 +417,47 @@ class VerificateurDeFormulaireTest extends VerificateurDeFormulaire {
         verify(formulaireSortant).ajouterErreur("L'activité Atelier de test dépasse la limite de 10 heures)");
     }
 
+    @Test
+    void testVerifierHeuresParJourNouvelleDate() throws IOException {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Cours de Java", "cours", 5, "2021-06-15"));
+
+        verifierHeuresParJour(activites);
+
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
+    }
+
+    @Test
+    void testVerifierHeuresParJourCumulInferieurOuEgal10() throws IOException {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Cours de Java", "cours", 5, "2021-06-15"));
+        activites.add(new Activite("Atelier de Python", "atelier", 5, "2021-06-15"));
+
+        verifierHeuresParJour(activites);
+
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
+    }
+
+    @Test
+    void testVerifierHeuresParJourCumulDepasse10() throws IOException {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Cours de Java", "cours", 6, "2021-06-15"));
+        activites.add(new Activite("Atelier de Python", "atelier", 5, "2021-06-15"));
+
+        verifierHeuresParJour(activites);
+
+        verify(formulaireSortant).ajouterErreur("La somme des heures pour le 2021-06-15 dépasse 10 heures pour Atelier de Python . Seulement 10 heures seront comptabilisées.");
+    }
+
+    @Test
+    void testVerifierHeuresParJourLimitationAppliquee() throws IOException {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Cours de Java", "cours", 11, "2021-06-15"));
+
+        verifierHeuresParJour(activites);
+
+        verify(formulaireSortant).ajouterErreur("La somme des heures pour le 2021-06-15 dépasse 10 heures pour Cours de Java . Seulement 10 heures seront comptabilisées.");
+    }
+
+
 }
