@@ -1,0 +1,207 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > VerificateurDeFormulairePsychologues</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">&lt;empty package name&gt;</a>
+</div>
+
+<h1>Coverage Summary for Class: VerificateurDeFormulairePsychologues (&lt;empty package name&gt;)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">VerificateurDeFormulairePsychologues</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    90.9%
+  </span>
+  <span class="absValue">
+    (10/11)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (5/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    77.5%
+  </span>
+  <span class="absValue">
+    (31/40)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;import org.json.simple.parser.ParseException;
+&nbsp;
+&nbsp;import java.io.IOException;
+&nbsp;import java.time.LocalDate;
+&nbsp;import java.util.ArrayList;
+&nbsp;
+<b class="fc">&nbsp;public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulaire {</b>
+&nbsp;    private static final int HEURES_DE_COURS_REQUISE = 25;
+&nbsp;    private static final int HEURES_MINIMUM_POUR_LE_CYCLE = 90;
+&nbsp;    private static final int HEURES_DE_COCONFERENCE_MAXIMUM = 15;
+&nbsp;    protected static final String    ERREUR_HEURES_DE_COURS_BASSE =  &quot;Un minimum de 25 heures doivent être &quot; +
+&nbsp;            &quot;déclarées pour la catégorie : cours&quot;;
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void initialisationDuVerificateur(String entree) throws IOException, ParseException {
+<b class="fc">&nbsp;        super.initialisationDuVerificateur(entree);</b>
+<b class="fc">&nbsp;        ANNEE_MINUMUM_DU_CYCLE   = &quot;2020&quot;;</b>
+<b class="fc">&nbsp;        ANNEE_MAXIMUM_DU_CYCLE   = &quot;2025&quot;;</b>
+<b class="fc">&nbsp;        DATE_MINIMUM_ACCEPTE     = LocalDate.of(2020,01,01);</b>
+<b class="fc">&nbsp;        DATE_MAXIMUM_ACCEPTE     = LocalDate.of(2025,01,01);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    protected boolean validerLeCycle() throws IOException {
+<b class="fc">&nbsp;        String cycle = formulaireEntrant.getCycle();</b>
+<b class="pc">&nbsp;        if (!cycleEstValide()) {</b>
+<b class="nc">&nbsp;            formulaireSortant.ajouterErreur(&quot;Le cycle &quot; + cycle + &quot; n&#39;est pas valide. Seul le cycle &quot; +</b>
+&nbsp;                    &quot;2020-2025 est accepté.&quot;);
+<b class="nc">&nbsp;            formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);</b>
+<b class="nc">&nbsp;            System.exit(0);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return true;</b>
+&nbsp;    }
+&nbsp;    protected boolean cycleEstValide() {
+<b class="fc">&nbsp;        return (ANNEE_MINUMUM_DU_CYCLE.equals(formulaireEntrant.getCycle().split(&quot;-&quot;)[0]) &amp;&amp;</b>
+<b class="fc">&nbsp;                ANNEE_MAXIMUM_DU_CYCLE.equals(formulaireEntrant.getCycle().split(&quot;-&quot;)[1]));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    protected void heureDeCoursInsuffisantes(){
+<b class="fc">&nbsp;        formulaireSortant.ajouterErreur(ERREUR_HEURES_DE_COURS_BASSE);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public int calculerHeuresCours(ArrayList&lt;Activite&gt; listeDesActivites){
+<b class="pc">&nbsp;        if(super.calculerHeuresCours(listeDesActivites) &lt; HEURES_DE_COURS_REQUISE){</b>
+<b class="fc">&nbsp;            heureDeCoursInsuffisantes();</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return super.calculerHeuresCours(listeDesActivites);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public int calculerHeuresConference(ArrayList&lt;Activite&gt; listeDesActivites){
+<b class="fc">&nbsp;        return Math.min(super.calculerHeuresConference(listeDesActivites), HEURES_DE_COCONFERENCE_MAXIMUM);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    protected int CalculerHeuresAucuneLimites(ArrayList&lt;Activite&gt; listeDesActivites) {
+<b class="fc">&nbsp;        int heuresMinimumCumulees = calculerHeuresAtelier(listeDesActivites);</b>
+<b class="fc">&nbsp;        heuresMinimumCumulees += calculerHeuresSeminaire(listeDesActivites);</b>
+<b class="fc">&nbsp;        heuresMinimumCumulees += calculerHeuresColloque(listeDesActivites);</b>
+<b class="fc">&nbsp;        heuresMinimumCumulees += calculerHeuresLectureDirige(listeDesActivites);</b>
+<b class="fc">&nbsp;        heuresMinimumCumulees += calculerHeuresPresentation(listeDesActivites);</b>
+<b class="fc">&nbsp;        heuresMinimumCumulees += calculerHeuresGroupeDeDiscussion(listeDesActivites);</b>
+<b class="fc">&nbsp;        heuresMinimumCumulees += calculerHeuresProjetDeRecherche(listeDesActivites);</b>
+<b class="fc">&nbsp;        heuresMinimumCumulees += calculerHeuresRedactionProfessionnelle(listeDesActivites);</b>
+<b class="fc">&nbsp;        return heuresMinimumCumulees;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void verificationDesHeures(ArrayList&lt;Activite&gt; listeDesActivites) throws IOException {
+<b class="fc">&nbsp;        heuresCumulees += calculerHeuresCours(listeDesActivites);</b>
+<b class="fc">&nbsp;        heuresCumulees += calculerHeuresConference(listeDesActivites);</b>
+<b class="fc">&nbsp;        heuresCumulees += CalculerHeuresAucuneLimites(listeDesActivites);</b>
+<b class="fc">&nbsp;        verifierHeuresMinimumPsychologues (heuresCumulees);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifierHeuresMinimumPsychologues (int heuresCumulees){
+<b class="pc">&nbsp;        if (heuresCumulees &lt; HEURES_MINIMUM_POUR_LE_CYCLE) {</b>
+<b class="fc">&nbsp;            formulaireSortant.ajouterErreur(&quot;Un minimum de 90 heures de formation &quot; +</b>
+&nbsp;                    &quot;est requis pour les psychologues&quot;);
+&nbsp;        }
+&nbsp;    }
+&nbsp;    public static void validerPermisPsychologues(VerificateurDeFormulaire verif) throws IOException {
+<b class="nc">&nbsp;        String numeroPermis = verif.formulaireEntrant.getNumeroDePermis();</b>
+<b class="nc">&nbsp;        boolean estValide = numeroPermis.matches(&quot;\\d{5}-\\d{2}&quot;);</b>
+<b class="nc">&nbsp;        if (!estValide){</b>
+<b class="nc">&nbsp;            verif.formulaireSortant.ajouterErreur(&quot;Le numéro de permis psychologues &quot; + numeroPermis + &quot; est invalide. &quot; +</b>
+&nbsp;                            &quot;Le format attendu est : 5 chiffres, un tiret, et 2 chiffres&quot;);
+<b class="nc">&nbsp;            verif.formulaireSortant.ecrireLesResultatAuFichier(verif.cheminDuFichierSortant);</b>
+<b class="nc">&nbsp;            System.exit(0);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-11-27 12:37</div>
+</div>
+</body>
+</html>

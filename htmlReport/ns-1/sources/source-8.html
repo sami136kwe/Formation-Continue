@@ -1,0 +1,476 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > VerificateurDeFormulaire</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">&lt;empty package name&gt;</a>
+</div>
+
+<h1>Coverage Summary for Class: VerificateurDeFormulaire (&lt;empty package name&gt;)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">VerificateurDeFormulaire</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    81.2%
+  </span>
+  <span class="absValue">
+    (26/32)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    75%
+  </span>
+  <span class="absValue">
+    (66/88)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    74.1%
+  </span>
+  <span class="absValue">
+    (103/139)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;
+&nbsp;import org.json.simple.parser.ParseException;
+&nbsp;
+&nbsp;import java.io.IOException;
+&nbsp;import java.time.DateTimeException;
+&nbsp;import java.time.LocalDate;
+&nbsp;import java.util.ArrayList;
+&nbsp;
+&nbsp;/**
+&nbsp; * La classe VerificateurDeFormulaire est la classe de base qui vérifie que les critères d&#39;admissibilités sont
+&nbsp; * bien respectés et qui comptabilise les heures de formation continue qui ont été effectué pendant un cycle donné.
+&nbsp; */
+<b class="fc">&nbsp;public abstract class VerificateurDeFormulaire {</b>
+&nbsp;
+<b class="fc">&nbsp;    private static final String[]  ACTIVITES_PRINCIPALES_ACCEPTEES = {&quot;cours&quot;, &quot;atelier&quot;, &quot;séminaire&quot;, &quot;colloque&quot;,</b>
+&nbsp;            &quot;conférence&quot;, &quot;lecture dirigée&quot;};
+<b class="fc">&nbsp;    private static final String[]  LISTE_DES_ACTIVITEES_ACCEPTEES  = {&quot;cours&quot;, &quot;atelier&quot;, &quot;séminaire&quot;, &quot;colloque&quot;,</b>
+&nbsp;            &quot;conférence&quot;, &quot;lecture dirigée&quot;, &quot;présentation&quot;,
+&nbsp;            &quot;groupe de discussion&quot;, &quot;projet de recherche&quot;,
+&nbsp;            &quot;rédaction professionnelle&quot;};
+&nbsp;    private static final int       HEURES_MAXIMUM_PRESENTATION     =  23;
+&nbsp;    private static final int       HEURES_MAXIMUM_GRP_DISCUSSION   =  17;
+&nbsp;    private static final int       HEURES_MAXIMUM_PROJET_RECHERCHE =  23;
+&nbsp;    private static final int       HEURES_MAXIMUM_REDACTION        =  17;
+&nbsp;
+&nbsp;
+<b class="fc">&nbsp;    private static final String [] ORDRES_PROFFESSIONNELS = {&quot;architectes&quot;, &quot;géologues&quot;, &quot;psychologues&quot;, &quot;podiatres&quot;};</b>
+&nbsp;    protected static final int HEURES_MAX_PAR_JOUR = 10;
+&nbsp;
+&nbsp;    public String cheminDuFichierEntrant;
+&nbsp;    public String cheminDuFichierSortant;
+&nbsp;
+&nbsp;    public FormulaireEntrant formulaireEntrant;
+&nbsp;    public FormulaireSortant formulaireSortant;
+<b class="fc">&nbsp;    protected String    ANNEE_MINUMUM_DU_CYCLE = &quot;&quot;;</b>
+<b class="fc">&nbsp;    protected String    ANNEE_MAXIMUM_DU_CYCLE = &quot;&quot;;</b>
+&nbsp;    protected LocalDate DATE_MINIMUM_ACCEPTE;
+&nbsp;    protected LocalDate DATE_MAXIMUM_ACCEPTE;
+<b class="fc">&nbsp;    protected int heuresCumulees = 0;</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     La méthode initialisationDuVerificateur crée une instance de formulaire entrant et une instance de formulaire
+&nbsp;     * sortant et les sauvegarde dans des variable de classe. Elle appelle ensuite l&#39;initialisation de ces
+&nbsp;     * deux formulaires.
+&nbsp;     *
+&nbsp;     * @param entree un string contenant le chemin du fichier .json du formulaire qui a été fourni au programme.
+&nbsp;     * @throws IOException si le fichier .json n&#39;existe pas ou est innaccessible.
+&nbsp;     * @throws ParseException si le fichier .json ne respecte pas le bon format.
+&nbsp;     */
+&nbsp;    protected void initialisationDuVerificateur(String entree) throws IOException, ParseException {
+<b class="fc">&nbsp;        this.formulaireEntrant = new FormulaireEntrant();</b>
+<b class="fc">&nbsp;        this.formulaireEntrant.formulaireEntrantInit(entree);</b>
+&nbsp;
+<b class="fc">&nbsp;        this.formulaireSortant = new FormulaireSortant();</b>
+<b class="fc">&nbsp;        this.formulaireSortant.formulaireSortantInit();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * La méthode VerifierFormation est la méthode qui est en charge d&#39;appeller toutes les méthodes de vérifications
+&nbsp;     * qui seront utiliser pour faire l&#39;analyse du dossier de formation continue.
+&nbsp;     *
+&nbsp;     * @throws IOException
+&nbsp;     * @throws ParseException
+&nbsp;     */
+&nbsp;    protected void VerifierFormation() throws IOException, ParseException {
+<b class="nc">&nbsp;        initialisationDuVerificateur(cheminDuFichierEntrant);</b>
+<b class="nc">&nbsp;        validerNumeroPermis();</b>
+<b class="nc">&nbsp;        validerNom();</b>
+<b class="nc">&nbsp;        validerPrenom();</b>
+<b class="nc">&nbsp;        verifierSexe();</b>
+<b class="nc">&nbsp;        validerLeCycle();</b>
+<b class="nc">&nbsp;        verificationDesHeures(creerListeDActivitesValides());</b>
+<b class="nc">&nbsp;        finValidation(cheminDuFichierSortant);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    protected abstract boolean validerLeCycle() throws IOException;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * @return
+&nbsp;     */
+&nbsp;    protected boolean cycleEstValide(){
+<b class="fc">&nbsp;        return (ANNEE_MINUMUM_DU_CYCLE.equals(formulaireEntrant.getCycle().split(&quot;-&quot;)[0]) &amp;&amp;</b>
+<b class="fc">&nbsp;                ANNEE_MAXIMUM_DU_CYCLE.equals(formulaireEntrant.getCycle().split(&quot;-&quot;)[1]));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * @param activite
+&nbsp;     * @return
+&nbsp;     */
+&nbsp;    protected boolean estUneDateValide(Activite activite) throws IOException, DateTimeException {
+&nbsp;
+<b class="fc">&nbsp;        estBisextileEtValide(activite.getDate());</b>
+&nbsp;
+<b class="pc">&nbsp;        return (LocalDate.parse(activite.getDate()).isAfter(DATE_MINIMUM_ACCEPTE) &amp;&amp;</b>
+<b class="fc">&nbsp;                LocalDate.parse(activite.getDate()).isBefore(DATE_MAXIMUM_ACCEPTE));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    protected void erreurDateBisextile(String date) throws IOException {
+<b class="nc">&nbsp;        formulaireSortant.ajouterErreur(&quot;L&#39;année &quot; + date.split(&quot;-&quot;)[0] + &quot; n&#39;est pas une&quot; +</b>
+&nbsp;                &quot; année bisextile, le 29 février n&#39;est pas une date valide. Veuillez entrer seulement des dates&quot; +
+&nbsp;                &quot; valides.&quot;);
+<b class="nc">&nbsp;        formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);</b>
+<b class="nc">&nbsp;        System.exit(0);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    protected void estBisextileEtValide(String date) throws IOException {
+&nbsp;        try{
+<b class="fc">&nbsp;            LocalDate.parse(date).isLeapYear();</b>
+&nbsp;        }
+<b class="nc">&nbsp;        catch(DateTimeException e){</b>
+<b class="nc">&nbsp;            erreurDateBisextile(date);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public abstract void verificationDesHeures(ArrayList&lt;Activite&gt; listeDesActivites) throws IOException;
+&nbsp;
+&nbsp;    public int calculerHeuresCours(ArrayList&lt;Activite&gt; listeDesActivites) {
+<b class="fc">&nbsp;        int heuresCours = 0;</b>
+<b class="fc">&nbsp;        for (Activite activite : listeDesActivites) {</b>
+<b class="fc">&nbsp;            if (activite.getCategorie().equalsIgnoreCase(&quot;cours&quot;)) {</b>
+<b class="fc">&nbsp;                if (activite.getHeures() &gt; HEURES_MAX_PAR_JOUR) {</b>
+<b class="fc">&nbsp;                    heuresCours += Math.min(HEURES_MAX_PAR_JOUR, activite.getHeures());</b>
+<b class="fc">&nbsp;                    inserrerErreurHeureJournalieres(activite); // Ajouter erreur ici seulement</b>
+&nbsp;                } else {
+<b class="fc">&nbsp;                    heuresCours += activite.getHeures();</b>
+&nbsp;                }
+&nbsp;            }
+&nbsp;        }
+<b class="fc">&nbsp;        return heuresCours;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    public int calculerHeuresAtelier(ArrayList&lt;Activite&gt; listeDesActivites){
+<b class="fc">&nbsp;        int heuresAtelier = 0;</b>
+<b class="fc">&nbsp;        for( Activite activite : listeDesActivites){</b>
+<b class="fc">&nbsp;            if ( activite.getCategorie().equalsIgnoreCase(&quot;atelier&quot;) ){</b>
+<b class="fc">&nbsp;                heuresAtelier += Math.min(activite.getHeures(), HEURES_MAX_PAR_JOUR) ;</b>
+&nbsp;            }
+&nbsp;        }
+<b class="fc">&nbsp;        return heuresAtelier;</b>
+&nbsp;    }
+&nbsp;    public int calculerHeuresSeminaire(ArrayList&lt;Activite&gt; listeDesActivites){
+<b class="fc">&nbsp;        int heuresSeminaire = 0;</b>
+<b class="fc">&nbsp;        for( Activite activite : listeDesActivites){</b>
+<b class="fc">&nbsp;            if ( activite.getCategorie().equalsIgnoreCase(&quot;séminaire&quot;) ){</b>
+<b class="fc">&nbsp;                heuresSeminaire += Math.min(activite.getHeures(), HEURES_MAX_PAR_JOUR) ;</b>
+&nbsp;            }
+&nbsp;        }
+<b class="fc">&nbsp;        return heuresSeminaire;</b>
+&nbsp;    }
+&nbsp;    public int calculerHeuresColloque(ArrayList&lt;Activite&gt; listeDesActivites){
+<b class="fc">&nbsp;        int heuresColloque = 0;</b>
+<b class="fc">&nbsp;        for( Activite activite : listeDesActivites){</b>
+<b class="fc">&nbsp;            if ( activite.getCategorie().equalsIgnoreCase(&quot;colloque&quot;) ){</b>
+<b class="fc">&nbsp;                heuresColloque += Math.min(activite.getHeures(), HEURES_MAX_PAR_JOUR) ;</b>
+&nbsp;            }
+&nbsp;        }
+<b class="fc">&nbsp;        return heuresColloque;</b>
+&nbsp;    }
+&nbsp;    public int calculerHeuresConference(ArrayList&lt;Activite&gt; listeDesActivites){
+<b class="fc">&nbsp;        int heuresConference = 0;</b>
+<b class="fc">&nbsp;        for( Activite activite : listeDesActivites){</b>
+<b class="fc">&nbsp;            if ( activite.getCategorie().equalsIgnoreCase(&quot;conférence&quot;) ){</b>
+<b class="fc">&nbsp;                heuresConference += Math.min(activite.getHeures(), HEURES_MAX_PAR_JOUR) ;</b>
+&nbsp;            }
+&nbsp;        }
+<b class="fc">&nbsp;        return heuresConference;</b>
+&nbsp;    }
+&nbsp;    public int calculerHeuresLectureDirige(ArrayList&lt;Activite&gt; listeDesActivites){
+<b class="fc">&nbsp;        int heuresLectureDirige = 0;</b>
+<b class="fc">&nbsp;        for( Activite activite : listeDesActivites){</b>
+<b class="fc">&nbsp;            if ( activite.getCategorie().equalsIgnoreCase(&quot;lecture dirigée&quot;) ){</b>
+<b class="fc">&nbsp;                heuresLectureDirige += Math.min(activite.getHeures(), HEURES_MAX_PAR_JOUR) ;</b>
+&nbsp;            }
+&nbsp;        }
+<b class="fc">&nbsp;        return heuresLectureDirige;</b>
+&nbsp;    }
+&nbsp;    public int calculerHeuresPresentation(ArrayList&lt;Activite&gt; listeDesActivites){
+<b class="fc">&nbsp;        int heuresPresentation = 0;</b>
+<b class="fc">&nbsp;        for( Activite activite : listeDesActivites){</b>
+<b class="fc">&nbsp;            if ( activite.getCategorie().equalsIgnoreCase(&quot;présentation&quot;) ){</b>
+<b class="fc">&nbsp;                heuresPresentation += CalculerHeureAComptabiliser(activite) ;</b>
+&nbsp;            }
+&nbsp;        }
+<b class="fc">&nbsp;        return heuresPresentation;</b>
+&nbsp;    }
+&nbsp;    public int calculerHeuresGroupeDeDiscussion(ArrayList&lt;Activite&gt; listeDesActivites){
+<b class="fc">&nbsp;        int heuresGroupeDeDiscussion = 0;</b>
+<b class="fc">&nbsp;        for( Activite activite : listeDesActivites){</b>
+<b class="fc">&nbsp;            if ( activite.getCategorie().equalsIgnoreCase(&quot;groupe de discussion&quot;) ){</b>
+<b class="fc">&nbsp;                heuresGroupeDeDiscussion += Math.min(activite.getHeures(), HEURES_MAX_PAR_JOUR) ;</b>
+&nbsp;            }
+&nbsp;        }
+<b class="fc">&nbsp;        return heuresGroupeDeDiscussion;</b>
+&nbsp;    }
+&nbsp;    public int calculerHeuresProjetDeRecherche(ArrayList&lt;Activite&gt; listeDesActivites){
+<b class="fc">&nbsp;        int heuresProjetDeRecherche = 0;</b>
+<b class="fc">&nbsp;        for( Activite activite : listeDesActivites){</b>
+<b class="fc">&nbsp;            if ( activite.getCategorie().equalsIgnoreCase(&quot;projet de recherche&quot;) ){</b>
+<b class="fc">&nbsp;                heuresProjetDeRecherche += Math.min(activite.getHeures(), HEURES_MAX_PAR_JOUR) ;</b>
+&nbsp;            }
+&nbsp;        }
+<b class="fc">&nbsp;        return heuresProjetDeRecherche;</b>
+&nbsp;    }
+&nbsp;    public int calculerHeuresRedactionProfessionnelle(ArrayList&lt;Activite&gt; listeDesActivites){
+<b class="fc">&nbsp;        int RedactionProfessionnelle = 0;</b>
+<b class="fc">&nbsp;        for( Activite activite : listeDesActivites){</b>
+<b class="fc">&nbsp;            if ( activite.getCategorie().equalsIgnoreCase(&quot;rédaction professionnelle&quot;) ){</b>
+<b class="fc">&nbsp;                RedactionProfessionnelle += Math.min(activite.getHeures(), HEURES_MAX_PAR_JOUR) ;</b>
+&nbsp;            }
+&nbsp;        }
+<b class="fc">&nbsp;        return RedactionProfessionnelle;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    protected int CalculerHeureAComptabiliser(Activite activite) {
+<b class="fc">&nbsp;        int heuresComptabiliser = 0;</b>
+<b class="fc">&nbsp;        if (activite.getHeures() &gt; HEURES_MAX_PAR_JOUR) {</b>
+<b class="fc">&nbsp;            heuresComptabiliser += inserrerErreurHeureJournalieres(activite);</b>
+&nbsp;        } else {
+<b class="fc">&nbsp;            heuresComptabiliser += activite.getHeures();</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return heuresComptabiliser;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * @param activite
+&nbsp;     * @return
+&nbsp;     */
+&nbsp;    public boolean verifierDateActivite(Activite activite) throws IOException {
+<b class="fc">&nbsp;        if(!estUneDateValide(activite)){</b>
+<b class="fc">&nbsp;            formulaireSortant.ajouterErreur(&quot;L&#39;activité &quot; + activite.description + &quot; n&#39;est pas incluse dans le &quot; +</b>
+&nbsp;                    &quot;cycle courrant.  Elle sera ignorée.&quot;);
+&nbsp;        }
+<b class="fc">&nbsp;        return estUneDateValide(activite);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * @param toutesLesActivite
+&nbsp;     */
+&nbsp;    public ArrayList&lt;Activite&gt; validerToutesLesCategoriesDesActivites(ArrayList&lt;Activite&gt; toutesLesActivite){
+<b class="fc">&nbsp;        for(int i = 0; i &lt; toutesLesActivite.size() ; i++){</b>
+<b class="fc">&nbsp;            if(!validerUneCategorieActivite(toutesLesActivite.get(i))){</b>
+<b class="fc">&nbsp;                toutesLesActivite.remove(i);</b>
+&nbsp;            }
+&nbsp;        }
+<b class="fc">&nbsp;        return toutesLesActivite;</b>
+&nbsp;    }
+&nbsp;    /**
+&nbsp;     * @param toutesLesActivite
+&nbsp;     */
+&nbsp;    public ArrayList&lt;Activite&gt; validerToutesLesDatesDesActivites(ArrayList&lt;Activite&gt; toutesLesActivite) throws IOException {
+<b class="fc">&nbsp;        for(int i = 0; i &lt; toutesLesActivite.size() ; i++){</b>
+<b class="fc">&nbsp;            if(!verifierDateActivite(toutesLesActivite.get(i))){</b>
+<b class="fc">&nbsp;                toutesLesActivite.remove(i);</b>
+&nbsp;            }
+&nbsp;        }
+<b class="fc">&nbsp;        return toutesLesActivite;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public boolean verifierHeureActivite(Activite activite) throws IOException {
+<b class="fc">&nbsp;        if(activite.getHeures() &lt; 1){</b>
+<b class="fc">&nbsp;            formulaireSortant.ajouterErreur(&quot;L&#39;activité &quot; + activite.description + &quot; a un nombre négatif d&#39;heures &quot; +</b>
+&nbsp;                    &quot;Elle sera ignorée.&quot;);
+&nbsp;        }
+<b class="fc">&nbsp;        return estUneDateValide(activite);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    protected ArrayList&lt;Activite&gt; validerToutesLesHeuresDesActivites(ArrayList&lt;Activite&gt; toutesLesActivite) throws IOException {
+<b class="fc">&nbsp;        for(int i = 0; i &lt; toutesLesActivite.size() ; i++){</b>
+<b class="pc">&nbsp;            if(!verifierHeureActivite(toutesLesActivite.get(i))){</b>
+<b class="nc">&nbsp;                toutesLesActivite.remove(i);</b>
+&nbsp;            }
+&nbsp;        }
+<b class="fc">&nbsp;        return toutesLesActivite;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * @param activite
+&nbsp;     * @return
+&nbsp;     */
+&nbsp;    public boolean validerUneCategorieActivite(Activite activite){
+<b class="fc">&nbsp;        if (!(Utilitaire.comparerStringEtTableau(activite.getCategorie(), LISTE_DES_ACTIVITEES_ACCEPTEES))) {</b>
+<b class="fc">&nbsp;            formulaireSortant.ajouterErreur(&quot;L&#39;activité &quot; + activite.description + &quot; est dans une catégorie&quot; +</b>
+&nbsp;                    &quot; non reconnue. Elle sera ignoree.&quot;);
+&nbsp;        }
+<b class="fc">&nbsp;        return Utilitaire.comparerStringEtTableau(activite.getCategorie(), LISTE_DES_ACTIVITEES_ACCEPTEES);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    protected ArrayList&lt;Activite&gt; creerListeDActivitesValides() throws IOException {
+<b class="fc">&nbsp;        ArrayList&lt;Activite&gt; listeActivite = validerToutesLesCategoriesDesActivites(formulaireEntrant.getAllActivite());</b>
+<b class="fc">&nbsp;        listeActivite = validerToutesLesDatesDesActivites(listeActivite); // Mettre à jour la liste après chaque étape</b>
+<b class="fc">&nbsp;        listeActivite = validerToutesLesHeuresDesActivites(listeActivite); // Une seule validation des heures</b>
+<b class="fc">&nbsp;        return listeActivite;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifierSexe() throws IOException {
+<b class="nc">&nbsp;        int sexe = formulaireEntrant.getSexe();</b>
+<b class="nc">&nbsp;        if (sexe &lt; 0 || sexe &gt; 2) {</b>
+<b class="nc">&nbsp;            formulaireSortant.ajouterErreur(&quot;Le champ sexe dans le fichier d&#39;entrée est invalide.&quot; +</b>
+&nbsp;                    &quot; Uniquement les valeurs 0, 1, ou 2 sont acceptées selon la norme ISO 5218.&quot;);
+<b class="nc">&nbsp;            formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);</b>
+<b class="nc">&nbsp;            System.exit(0);</b>
+&nbsp;        }
+&nbsp;
+&nbsp;    }
+&nbsp;    public void validerNom() throws IOException {
+<b class="nc">&nbsp;        String nom = formulaireEntrant.getNom();</b>
+<b class="nc">&nbsp;        if (nom == null || nom.isEmpty() || !nom.matches(&quot;[a-zA-ZÀ-ÿ\\s&#39;-]+&quot;)) {</b>
+<b class="nc">&nbsp;            formulaireSortant.ajouterErreur(&quot;Le champ &#39;nom&#39; est invalide. Il doit contenir uniquement des lettres.&quot;);</b>
+<b class="nc">&nbsp;            formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);</b>
+<b class="nc">&nbsp;            System.exit(0); // Arrête le programme si le nom est invalide</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;    public void validerPrenom() throws IOException{
+<b class="nc">&nbsp;        String prenom = formulaireEntrant.getPrenom();</b>
+<b class="nc">&nbsp;        if (prenom == null || prenom.isEmpty() || !prenom.matches(&quot;[a-zA-ZÀ-ÿ\\s&#39;-]+&quot;)) {</b>
+<b class="nc">&nbsp;            formulaireSortant.ajouterErreur(&quot;Le champ &#39;prénom&#39; est invalide. Il doit contenir uniquement des lettres.&quot;);</b>
+<b class="nc">&nbsp;            formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);</b>
+<b class="nc">&nbsp;            System.exit(0); // Arrête le programme si le prénom est invalide</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;    /**
+&nbsp;     * @param activite
+&nbsp;     */
+&nbsp;    protected int inserrerErreurHeureJournalieres(Activite activite) {
+<b class="fc">&nbsp;        if (!formulaireSortant.contientErreur(&quot;L&#39;activité &quot; + activite.description + &quot; dépasse la limite de 10 heures)&quot;)) {</b>
+<b class="fc">&nbsp;            formulaireSortant.ajouterErreur(&quot;L&#39;activité &quot; + activite.description + &quot; dépasse la limite de 10 heures)&quot;);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return HEURES_MAX_PAR_JOUR;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void validerNumeroPermis() throws IOException {
+<b class="nc">&nbsp;        String ordre = formulaireEntrant.getOrdre().toLowerCase();</b>
+<b class="nc">&nbsp;        switch (ordre) {</b>
+&nbsp;            case &quot;architectes&quot;:
+<b class="nc">&nbsp;                VerificateurFormulaireArchitectes.PermisValideArchitectes(this);</b>
+&nbsp;                 break;
+&nbsp;            case &quot;psychologues&quot;:
+<b class="nc">&nbsp;                VerificateurDeFormulairePsychologues.validerPermisPsychologues(this);</b>
+&nbsp;                break;
+&nbsp;            case &quot;géologues&quot;:
+<b class="nc">&nbsp;                VerificateurDeFormulaireGeologues.validerNumeroPermisGeologues(this);</b>
+&nbsp;                break;
+&nbsp;            case &quot;podiatres&quot;:
+<b class="nc">&nbsp;                VerificateurDeFormulairePodiatres.validerNumeroDePermisPodiatres(this);</b>
+&nbsp;                break;
+&nbsp;            default:
+<b class="nc">&nbsp;                formulaireSortant.ajouterErreur(&quot;Ordre professionnel non reconnu : &quot; + ordre);</b>
+&nbsp;        }
+&nbsp;
+&nbsp;    }
+&nbsp;    /**
+&nbsp;     * @param fichierDeSortie
+&nbsp;     * @throws Exception
+&nbsp;     */
+&nbsp;    protected void finValidation(String fichierDeSortie) throws IOException {
+<b class="fc">&nbsp;        formulaireSortant.ecrireLesResultatAuFichier(fichierDeSortie);</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-11-27 12:37</div>
+</div>
+</body>
+</html>

@@ -1,9 +1,11 @@
 {
   "complet": false,
   "erreurs": [
-    "Un minimum de 22 heures doivent être déclarées pour la catégorie : cours",
-    "L'activité Cours sur la déontologie dépasse la limite de 10 heures)",
-    "Un minimum d'une heure doit être déclarée pour la catégorie : groupe de discussion",
-    "Un minimum de 60 heures de formation est requis pour les podiatres."
+    "La somme des heures pour le 2024-02-22 dépasse 10 heures pour Atelier de test . Seulement 10 heures seront comptabilisées.",
+    "La somme des heures pour le 2024-02-21 dépasse 10 heures pour Séminaire sur l'architecture contemporaine . Seulement 10 heures seront comptabilisées.",
+    "La somme des heures pour le 2024-03-22 dépasse 10 heures pour Rédaction pour le magazine Architecture moderne . Seulement 10 heures seront comptabilisées.",
+    "L'activité Rédaction pour le magazine Architecture moderne dépasse la limite de 10 heures",
+    "Un minimum de 25 heures doivent être déclarées pour la catégorie : cours",
+    "Un minimum de 90 heures de formation est requis pour les psychologues"
   ]
 }

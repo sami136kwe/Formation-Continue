@@ -1,0 +1,261 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > VerificateurDeFormulaireGeologues</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">&lt;empty package name&gt;</a>
+</div>
+
+<h1>Coverage Summary for Class: VerificateurDeFormulaireGeologues (&lt;empty package name&gt;)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">VerificateurDeFormulaireGeologues</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    86.7%
+  </span>
+  <span class="absValue">
+    (13/15)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    63%
+  </span>
+  <span class="absValue">
+    (29/46)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    71.9%
+  </span>
+  <span class="absValue">
+    (46/64)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;import org.json.simple.parser.ParseException;
+&nbsp;
+&nbsp;import java.io.IOException;
+&nbsp;import java.time.LocalDate;
+&nbsp;import java.util.ArrayList;
+&nbsp;
+<b class="fc">&nbsp;public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire {</b>
+&nbsp;    private static final String ANNEE_MINIMUM_DU_CYCLE_2021_2024 = &quot;2021&quot;;
+&nbsp;    private static final String ANNEE_MAXIMUM_DU_CYCLE_2021_2024 = &quot;2024&quot;;
+&nbsp;
+&nbsp;    private static final int HEURES_DE_COURS_REQUISE = 22;
+&nbsp;    private static final int HEURES_DE_PROJET_RECHERCHE_REQUISE = 3;
+&nbsp;    private static final int HEURES_DE_GROUPE_DISCUSSION_REQUISE = 1;
+&nbsp;    private static final int HEURES_MINIMUM_POUR_LE_CYCLE = 55;
+&nbsp;
+&nbsp;    protected static final String ERREUR_HEURES_DE_COURS_BASSE = &quot;Un minimum de 22 heures doivent être déclarées pour la catégorie : cours&quot;;
+&nbsp;    protected static final String ERREUR_HEURES_DE_PROJET_BASSE = &quot;Un minimum de 3 heures doivent être déclarées pour la catégorie : projet de recherche&quot;;
+&nbsp;    protected static final String ERREUR_HEURES_DE_GROUPE_BASSE = &quot;Un minimum d&#39;une heure doit être déclarée pour la catégorie : groupe de discussion&quot;;
+&nbsp;    protected static final String ERREUR_HEURES_TOTAL_BASSE = &quot;Un minimum de 55 heures doivent être déclarées pour le cycle&quot;;
+&nbsp;    protected static final String ERREUR_DATE_HORS_CYCLE = &quot;Les activités doivent être effectuées entre le 1er juin 2021 et le 1er juin 2024.&quot;;
+&nbsp;
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected boolean validerLeCycle() throws IOException {
+<b class="nc">&nbsp;        if (!cycleEstValide()){</b>
+<b class="nc">&nbsp;            formulaireSortant.ajouterErreur(&quot;Le cycle &quot; + formulaireEntrant.getCycle() + &quot; n&#39;est pas valide. Seul le&quot; +</b>
+&nbsp;                    &quot; cycle &#39;2021-2024&#39; est supporté.&quot;);
+<b class="nc">&nbsp;            finValidation(cheminDuFichierSortant);</b>
+<b class="nc">&nbsp;            System.exit(0);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return cycleEstValide();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    protected boolean cycleEstValide() {
+<b class="fc">&nbsp;        return (ANNEE_MINIMUM_DU_CYCLE_2021_2024.equals(formulaireEntrant.getCycle().split(&quot;-&quot;)[0]) &amp;&amp;</b>
+<b class="fc">&nbsp;                ANNEE_MAXIMUM_DU_CYCLE_2021_2024.equals(formulaireEntrant.getCycle().split(&quot;-&quot;)[1]));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void initialisationDuVerificateur(String entree) throws IOException, ParseException {
+<b class="fc">&nbsp;        super.initialisationDuVerificateur(entree);</b>
+&nbsp;
+<b class="fc">&nbsp;        ANNEE_MINUMUM_DU_CYCLE = &quot;2021&quot;;</b>
+<b class="fc">&nbsp;        ANNEE_MAXIMUM_DU_CYCLE = &quot;2024&quot;;</b>
+<b class="fc">&nbsp;        DATE_MINIMUM_ACCEPTE = LocalDate.of(2021, 6, 1);</b>
+<b class="fc">&nbsp;        DATE_MAXIMUM_ACCEPTE = LocalDate.of(2024, 6, 1);</b>
+&nbsp;    }
+&nbsp;    protected boolean estUneDateValide(Activite activite) {
+<b class="pc">&nbsp;        return (LocalDate.parse(activite.getDate()).isAfter(DATE_MINIMUM_ACCEPTE) &amp;&amp;</b>
+<b class="fc">&nbsp;                LocalDate.parse(activite.getDate()).isBefore(DATE_MAXIMUM_ACCEPTE));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    protected int CalculerHeuresAvecMinimum(ArrayList&lt;Activite&gt; listeDesActivites) {
+<b class="fc">&nbsp;        int heuresMinimumCumulees = calculerHeuresCours(listeDesActivites);</b>
+<b class="fc">&nbsp;        heuresCoursAtteint(calculerHeuresCours(listeDesActivites));</b>
+<b class="fc">&nbsp;        heuresMinimumCumulees += calculerHeuresProjetDeRecherche(listeDesActivites);</b>
+<b class="fc">&nbsp;        heuresProjetDeRechercheAtteint(calculerHeuresProjetDeRecherche(listeDesActivites));</b>
+<b class="fc">&nbsp;        heuresMinimumCumulees += calculerHeuresGroupeDeDiscussion(listeDesActivites);</b>
+<b class="fc">&nbsp;        heuresGroupeDeDiscussionAtteint(calculerHeuresGroupeDeDiscussion(listeDesActivites));</b>
+<b class="fc">&nbsp;        return heuresMinimumCumulees;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int calculerHeuresCours(ArrayList&lt;Activite&gt; listeDesActivites){
+<b class="fc">&nbsp;        int heuresCours = 0;</b>
+<b class="fc">&nbsp;        for( Activite activite : listeDesActivites){</b>
+<b class="fc">&nbsp;            if ( activite.getCategorie().equalsIgnoreCase(&quot;cours&quot;) ){</b>
+<b class="fc">&nbsp;                heuresCours = activite.getHeures() &gt; HEURES_MAX_PAR_JOUR ?</b>
+<b class="fc">&nbsp;                        inserrerErreurHeureJournalieres(activite) : heuresCours + activite.getHeures();</b>
+&nbsp;            }
+&nbsp;        }
+<b class="fc">&nbsp;        return heuresCours;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int calculerHeuresProjetDeRecherche(ArrayList&lt;Activite&gt; listeDesActivites){
+<b class="fc">&nbsp;        int heuresCours = 0;</b>
+<b class="fc">&nbsp;        for( Activite activite : listeDesActivites){</b>
+<b class="fc">&nbsp;            if ( activite.getCategorie().equalsIgnoreCase(&quot;projet de recherche&quot;) ){</b>
+<b class="pc">&nbsp;                heuresCours = activite.getHeures() &gt; HEURES_MAX_PAR_JOUR ?</b>
+<b class="nc">&nbsp;                        inserrerErreurHeureJournalieres(activite) : heuresCours + activite.getHeures();</b>
+&nbsp;            }
+&nbsp;        }
+<b class="fc">&nbsp;        return heuresCours;</b>
+&nbsp;
+&nbsp;    }
+&nbsp;    public int calculerHeuresGroupeDeDiscussion(ArrayList&lt;Activite&gt; listeDesActivites){
+<b class="fc">&nbsp;        int heuresCours = 0;</b>
+<b class="fc">&nbsp;        for( Activite activite : listeDesActivites){</b>
+<b class="fc">&nbsp;            if ( activite.getCategorie().equalsIgnoreCase(&quot;groupe de discussion&quot;) ){</b>
+<b class="pc">&nbsp;                heuresCours = activite.getHeures() &gt; HEURES_MAX_PAR_JOUR ?</b>
+<b class="nc">&nbsp;                        inserrerErreurHeureJournalieres(activite) : heuresCours + activite.getHeures();</b>
+&nbsp;            }
+&nbsp;        }
+<b class="fc">&nbsp;        return heuresCours;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private boolean heuresCoursAtteint(int nombreHeure){
+<b class="pc">&nbsp;        if(nombreHeure &lt; HEURES_DE_COURS_REQUISE){</b>
+<b class="fc">&nbsp;            formulaireSortant.ajouterErreur(ERREUR_HEURES_DE_COURS_BASSE);</b>
+&nbsp;        }
+<b class="pc">&nbsp;        return nombreHeure &gt; HEURES_DE_COURS_REQUISE;</b>
+&nbsp;    }
+&nbsp;    private boolean heuresProjetDeRechercheAtteint(int nombreHeure){
+<b class="fc">&nbsp;        if(nombreHeure &lt; HEURES_DE_PROJET_RECHERCHE_REQUISE){</b>
+<b class="fc">&nbsp;            formulaireSortant.ajouterErreur(ERREUR_HEURES_DE_PROJET_BASSE);</b>
+&nbsp;        }
+<b class="pc">&nbsp;        return nombreHeure &gt; HEURES_DE_PROJET_RECHERCHE_REQUISE;</b>
+&nbsp;    }
+&nbsp;    private boolean heuresGroupeDeDiscussionAtteint(int nombreHeure){
+<b class="fc">&nbsp;        if(nombreHeure &lt; HEURES_DE_GROUPE_DISCUSSION_REQUISE){</b>
+<b class="fc">&nbsp;            formulaireSortant.ajouterErreur(ERREUR_HEURES_DE_GROUPE_BASSE);</b>
+&nbsp;        }
+<b class="pc">&nbsp;        return nombreHeure &gt; HEURES_DE_GROUPE_DISCUSSION_REQUISE;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void verificationDesHeures(ArrayList&lt;Activite&gt; listeDesActivites){
+<b class="fc">&nbsp;        heuresCumulees += CalculerHeuresAvecMinimum(listeDesActivites);</b>
+<b class="fc">&nbsp;        verifierHeuresMinimumGeologues (heuresCumulees);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void verifierHeuresMinimumGeologues (int heuresCumulees){
+<b class="fc">&nbsp;        if (heuresCumulees &lt; HEURES_MINIMUM_POUR_LE_CYCLE) {</b>
+<b class="fc">&nbsp;            formulaireSortant.ajouterErreur(&quot;Un minimum de 55 heures de formation &quot; +</b>
+&nbsp;                    &quot;est requis pour les géologues&quot;);
+&nbsp;        }
+&nbsp;    }
+&nbsp;    public static void validerNumeroPermisGeologues(VerificateurDeFormulaire verificateur) throws IOException {
+<b class="nc">&nbsp;        String numeroPermis = verificateur.formulaireEntrant.getNumeroDePermis();</b>
+<b class="nc">&nbsp;        String nom = verificateur.formulaireEntrant.getNom();</b>
+<b class="nc">&nbsp;        String prenom = verificateur.formulaireEntrant.getPrenom();</b>
+&nbsp;
+<b class="nc">&nbsp;        if (numeroPermis.length() != 6 || !numeroPermis.matches(&quot;[A-Z]{2}\\d{4}&quot;)){</b>
+<b class="nc">&nbsp;            verificateur.formulaireSortant.ajouterErreur(&quot;Numéro de permis géologues &quot; + numeroPermis + &quot; est invalide. &quot; +</b>
+&nbsp;                   &quot;Le format attendu est : la première lettre du nom suivi de la première lettre du prénom en majuscules, &quot; +
+&nbsp;                    &quot;suivies de 4 chiffres.&quot;);
+<b class="nc">&nbsp;            verificateur.formulaireSortant.ecrireLesResultatAuFichier(verificateur.cheminDuFichierSortant);</b>
+<b class="nc">&nbsp;            System.exit(0);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        if (numeroPermis.charAt(0) != nom.charAt(0) || numeroPermis.charAt(1) != prenom.charAt(0)) {</b>
+<b class="nc">&nbsp;            verificateur.formulaireSortant.ajouterErreur(&quot;Les lettres du numéro de permis géologues ne correspondent pas aux initiales.&quot;);</b>
+<b class="nc">&nbsp;            verificateur.formulaireSortant.ecrireLesResultatAuFichier(verificateur.cheminDuFichierSortant);</b>
+<b class="nc">&nbsp;            System.exit(0);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-11-27 12:37</div>
+</div>
+</body>
+</html>

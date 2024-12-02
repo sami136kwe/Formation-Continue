@@ -1,0 +1,250 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Utilitaire</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">&lt;empty package name&gt;</a>
+</div>
+
+<h1>Coverage Summary for Class: Utilitaire (&lt;empty package name&gt;)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Utilitaire</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (5/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    72.7%
+  </span>
+  <span class="absValue">
+    (16/22)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    41%
+  </span>
+  <span class="absValue">
+    (16/39)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;import org.json.simple.parser.ParseException;
+&nbsp;
+&nbsp;import java.io.IOException;
+&nbsp;import java.time.DateTimeException;
+&nbsp;
+&nbsp;/**
+&nbsp; * La classe Utilitaire est une classe composé de méthode statique pouvant être utile dans diverses situations.
+&nbsp; */
+<b class="nc">&nbsp;public class Utilitaire {</b>
+&nbsp;
+<b class="fc">&nbsp;    private static final String [] ORDRES_PROFFESSIONNELS = {&quot;architectes&quot;, &quot;géologues&quot;, &quot;psychologues&quot;, &quot;podiatres&quot;};</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * La méthode comparerStringEtTableau vérifie si un string donné est présent dans un tableaux de strings recherchés.
+&nbsp;     *
+&nbsp;     * @param string le string que l&#39;on désire vérifier.
+&nbsp;     * @param tableauDeString un tableau de tout les strings qui sont acceptés.
+&nbsp;     * @return vrai si le string est dans la liste, sinon retourne faux.
+&nbsp;     */
+&nbsp;    public static boolean comparerStringEtTableau(String string, String[] tableauDeString) {
+<b class="fc">&nbsp;        boolean estValide = false;</b>
+&nbsp;
+<b class="fc">&nbsp;        for (int i = 0; i &lt; tableauDeString.length; i++) {</b>
+<b class="fc">&nbsp;            if (tableauDeString[i].trim().equalsIgnoreCase(string.trim())) {</b>
+<b class="fc">&nbsp;                estValide = true;</b>
+&nbsp;            }
+&nbsp;        }
+<b class="fc">&nbsp;        return estValide;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * La méthode CreateurDeFormulaire utilise l&#39;information contenue dans un fichier .json fichierEntrant pour
+&nbsp;     * vérifier l&#39;ordre professionnel inscrit au formulaire de formation continue. Si le formulaire appartient
+&nbsp;     * à un des ordres acceptés la méthode retourne un vérificateur de formulaire du bon type pour l&#39;ordre en question.
+&nbsp;     *
+&nbsp;     * @param fichierEntrant un string contenant le chemin du fichier .json du formulaire qui a été fourni au programme.
+&nbsp;     * @param fichierSortant le chemin du fichier .json qui sera créé pour les informations de sortie.
+&nbsp;     * @return
+&nbsp;     * @throws IOException si le fichier .json n&#39;existe pas ou est innaccessible.
+&nbsp;     * @throws ParseException si le fichier .json ne respecte pas le bon format.
+&nbsp;     */
+&nbsp;    public static VerificateurDeFormulaire CreateurDeFormulaire(String fichierEntrant, String fichierSortant)
+&nbsp;            throws IOException, ParseException {
+<b class="nc">&nbsp;        FormulaireEntrant formulaireEntrant = new FormulaireEntrant();</b>
+<b class="nc">&nbsp;        formulaireEntrant.formulaireEntrantInit(fichierEntrant);</b>
+&nbsp;
+<b class="nc">&nbsp;        valideOrdreProfessionnel(formulaireEntrant, fichierSortant);</b>
+<b class="nc">&nbsp;        VerificateurDeFormulaire verificateurCree = assignerOrdreFormulaire(formulaireEntrant.getOrdre());</b>
+&nbsp;
+<b class="nc">&nbsp;        verificateurCree.cheminDuFichierEntrant = fichierEntrant;</b>
+<b class="nc">&nbsp;        verificateurCree.cheminDuFichierSortant = fichierSortant;</b>
+&nbsp;
+<b class="nc">&nbsp;        return verificateurCree;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    public static boolean valideOrdreProfessionnel(FormulaireEntrant formulaireEntrant, String fichierSortant) throws IOException, ParseException {
+<b class="nc">&nbsp;        if(!Utilitaire.comparerStringEtTableau(formulaireEntrant.getOrdre(), ORDRES_PROFFESSIONNELS)){</b>
+<b class="nc">&nbsp;            ordreNonValide(fichierSortant, formulaireEntrant.getOrdre());</b>
+&nbsp;        }
+<b class="nc">&nbsp;        return Utilitaire.comparerStringEtTableau(formulaireEntrant.getOrdre(), ORDRES_PROFFESSIONNELS);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private static void ordreNonValide(String fichierSortant, String ordre) throws IOException {
+<b class="nc">&nbsp;        FormulaireSortant formulaireSortant = new FormulaireSortant();</b>
+<b class="nc">&nbsp;        formulaireSortant.formulaireSortantInit();</b>
+<b class="nc">&nbsp;        formulaireSortant.ajouterErreur(&quot;L&#39;ordre professionnel &#39;&quot; + ordre + &quot;&#39;n&#39;est pas reconnu. Seul les architectes&quot; +</b>
+&nbsp;                &quot;, les géologues, les psychologues et les podiatres sont acceptés &quot;);
+<b class="nc">&nbsp;        formulaireSortant.ecrireLesResultatAuFichier(fichierSortant);</b>
+<b class="nc">&nbsp;        System.exit(0);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public static VerificateurDeFormulaire assignerOrdreFormulaire(String ordreATraiter){
+<b class="nc">&nbsp;        VerificateurDeFormulaire verificateurDeFormulaire = null;</b>
+<b class="nc">&nbsp;        switch (ordreATraiter) {</b>
+&nbsp;            case &quot;architectes&quot;:
+<b class="nc">&nbsp;                verificateurDeFormulaire = new VerificateurFormulaireArchitectes();</b>
+&nbsp;                break;
+&nbsp;            case &quot;géologues&quot;:
+<b class="nc">&nbsp;                verificateurDeFormulaire = new VerificateurDeFormulaireGeologues();</b>
+&nbsp;                break;
+&nbsp;            case &quot;psychologues&quot;:
+<b class="nc">&nbsp;                verificateurDeFormulaire = new VerificateurDeFormulairePsychologues();</b>
+&nbsp;                break;
+&nbsp;            case &quot;podiatres&quot;:
+<b class="nc">&nbsp;                verificateurDeFormulaire = new VerificateurDeFormulairePodiatres();</b>
+&nbsp;                break;
+&nbsp;        }
+<b class="nc">&nbsp;        return verificateurDeFormulaire;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * La méthode comparerCharEtTableau vérifie si un charactère donné se retrouve dans un tableau de charactères
+&nbsp;     * recherchés.
+&nbsp;     *
+&nbsp;     * @param charPourVerification le charactère que l&#39;on désire vérifier.
+&nbsp;     * @param tableauDeChar le tableau de charactère dans lequel on désire vérifier si le charactère est présent.
+&nbsp;     * @return vrai si le charactère est dans le tableau, sinon retourne faux.
+&nbsp;     */
+&nbsp;    public static boolean comparerCharEtTableau(char charPourVerification, char[] tableauDeChar) {
+<b class="fc">&nbsp;        boolean estValide = false;</b>
+<b class="fc">&nbsp;        for (char c : tableauDeChar) {</b>
+<b class="fc">&nbsp;            if (charPourVerification == c) {</b>
+<b class="fc">&nbsp;                estValide = true;</b>
+&nbsp;            }
+&nbsp;        }
+<b class="fc">&nbsp;        return estValide;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * La méthode charEstUnNombre vérifie si un charactère donné est bien un chiffres contenu entre 0 à 9.
+&nbsp;     *
+&nbsp;     * @param charPourVerification le charactère que l&#39;on désire vérifier.
+&nbsp;     * @return vrai si le charactère est un chiffre contenu entre 0 et 9, sinon retourne faux.
+&nbsp;     */
+&nbsp;    public static boolean charEstUnNombre(char charPourVerification){
+<b class="fc">&nbsp;        return ((charPourVerification &gt;= (char)48) &amp;&amp; (charPourVerification &lt;= (char)57));</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * La méthode contientSeulementDesNombres vérifie si un String ne contient que des chiffres contenu entre 0 à 9.
+&nbsp;     *
+&nbsp;     * @param stringEnEntree le String que l&#39;on désire vérifier.
+&nbsp;     * @return @return vrai si le String ne contient que des chiffre contenu entre 0 et 9, sinon retourne faux.
+&nbsp;     */
+&nbsp;    public static boolean contientSeulementDesNombres(String stringEnEntree) {
+<b class="fc">&nbsp;        boolean estValide = true;</b>
+<b class="fc">&nbsp;        for (int i = 0; i &lt; stringEnEntree.length(); i++) {</b>
+<b class="fc">&nbsp;            estValide = estValide &amp;&amp; charEstUnNombre(stringEnEntree.charAt(i));;</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return estValide;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-11-27 12:37</div>
+</div>
+</body>
+</html>

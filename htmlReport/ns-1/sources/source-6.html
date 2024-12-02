@@ -1,0 +1,194 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > LecteurDeFichierEntreeJSON</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">&lt;empty package name&gt;</a>
+</div>
+
+<h1>Coverage Summary for Class: LecteurDeFichierEntreeJSON (&lt;empty package name&gt;)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">LecteurDeFichierEntreeJSON</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    80%
+  </span>
+  <span class="absValue">
+    (4/5)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    65%
+  </span>
+  <span class="absValue">
+    (13/20)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;import org.json.simple.JSONArray;
+&nbsp;import org.json.simple.JSONObject;
+&nbsp;import org.json.simple.parser.JSONParser;
+&nbsp;import org.json.simple.parser.ParseException;
+&nbsp;
+&nbsp;import java.io.FileNotFoundException;
+&nbsp;import java.io.FileReader;
+&nbsp;import java.io.IOException;
+&nbsp;
+&nbsp;/**
+&nbsp; * La classe est utilisé pour retrouver des informations contenu dans un fichier .json et les retourné pour
+&nbsp; * qu&#39;elle puissent être utilisées plus facilement.
+&nbsp; */
+<b class="nc">&nbsp;public class LecteurDeFichierEntreeJSON {</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * La méthode getAttributEntree retourne la valeur présente dans le fichier .json a l&#39;endroit identifié
+&nbsp;     * par la cleDemande.
+&nbsp;     *
+&nbsp;     * @param objetALire est le JSONObject contenant les information du formulaire de formation continue.
+&nbsp;     * @param cleDemande est la valeur qu&#39;on désire trouver dans le formulaire.
+&nbsp;     * @return le contenu de la section identifié par la cleDemande.
+&nbsp;     */
+&nbsp;    public static String getAttributEntree(JSONObject objetALire, String cleDemande) {
+<b class="fc">&nbsp;        return objetALire.get(cleDemande).toString();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * La méthode getAttributEntree surchagée ici retourne spécifiquement une valeur d&#39;un parametre d&#39;une activité
+&nbsp;     * se trouvant au rank de l&#39;index entré parmis la liste d&#39;activité se trouvant dans le JSONObject contenant
+&nbsp;     * les informations du formulaire de formation continue.
+&nbsp;     *
+&nbsp;     * @param objetALire est le JSONObject contenant les information du formulaire de formation continue.
+&nbsp;     * @param index le rank de l&#39;activité désiré dans la liste d&#39;activités.
+&nbsp;     * @param cle Le nom de la valeur recherché pour l&#39;activité en question.
+&nbsp;     * @return le contenu de la section identifié par la cleDemande.
+&nbsp;     */
+&nbsp;    public static String getAttributEntree(JSONObject objetALire, int index, String cle) {
+<b class="fc">&nbsp;        JSONArray activites = (JSONArray) objetALire.get(&quot;activites&quot;);</b>
+<b class="fc">&nbsp;        JSONObject valeur = (JSONObject) activites.get(index);</b>
+<b class="fc">&nbsp;        return valeur.get(cle).toString();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * La méthode getNombreActivite est utiliser pour obtenir le nombre d&#39;activités totales qui sont inscrite dans un
+&nbsp;     * formulaire de formation continue.
+&nbsp;     *
+&nbsp;     * @param objetALire le JSONObject contenant les information du formulaire de formation continue.
+&nbsp;     * @return le nombre totales d&#39;activitéees dans la liste d&#39;activité du formulaire de formation continue.
+&nbsp;     */
+&nbsp;    public static  int getNombreActivite(JSONObject objetALire){
+<b class="fc">&nbsp;        JSONArray activites = (JSONArray) objetALire.get(&quot;activites&quot;);</b>
+<b class="fc">&nbsp;        return activites.size();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * La méthode initialisationDuFichierEntree prépare un JSONObject contenant les information contenue dans le
+&nbsp;     * fichier .json du formulaire de formation continue.
+&nbsp;     *
+&nbsp;     * @param fichierALire un string contenant le chemin du fichier .json du formulaire qui a été fourni au programme.
+&nbsp;     * @return un JSONObject contenant toutes les information du formulaire de formation continue.
+&nbsp;     * @throws IOException si le fichier .json n&#39;existe pas ou est innaccessible.
+&nbsp;     * @throws ParseException si le fichier .json ne respecte pas le bon format.
+&nbsp;     */
+&nbsp;    protected static JSONObject initialisationDuFichierEntree(String fichierALire) throws IOException, ParseException{
+<b class="fc">&nbsp;        JSONObject objetEntree = null;</b>
+&nbsp;        try {
+<b class="fc">&nbsp;            Object obj = new JSONParser().parse(new FileReader(fichierALire));</b>
+<b class="fc">&nbsp;            objetEntree = (JSONObject) obj;</b>
+&nbsp;        }
+<b class="nc">&nbsp;        catch(FileNotFoundException e) {</b>
+<b class="nc">&nbsp;            System.out.println(&quot;Le fichier n&#39;a pas été trouvé a l&#39;emplacement donné. Veuillez vérifier le chemin&quot;);</b>
+<b class="nc">&nbsp;            System.exit(0);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        catch(ParseException e) {</b>
+<b class="fc">&nbsp;            System.out.println(&quot;Le fichier fourni ne contient pas des information dans le bon format. &quot; +</b>
+&nbsp;                    &quot;Veuillez vérifier que le fichier est bien un fichier .json&quot;);
+<b class="fc">&nbsp;            throw e;</b>
+&nbsp;        }
+<b class="nc">&nbsp;        catch(IOException e) {</b>
+<b class="nc">&nbsp;            System.out.println(&quot;Le chemin de fichier donné n&#39;existe pas ou est innaccessible. &quot; +</b>
+&nbsp;                    &quot;Veuillez entrer un fichier valide&quot;);
+<b class="nc">&nbsp;            throw e;</b>
+&nbsp;        }
+<b class="fc">&nbsp;        return objetEntree;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-11-27 12:37</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,238 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > Activite</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">&lt;empty package name&gt;</a>
+</div>
+
+<h1>Coverage Summary for Class: Activite (&lt;empty package name&gt;)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Activite</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (6/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (10/10)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;import org.json.simple.JSONObject;
+&nbsp;import org.json.simple.parser.ParseException;
+&nbsp;import java.io.IOException;
+&nbsp;import java.util.ArrayList;
+&nbsp;
+&nbsp;/**
+&nbsp; * La classe Activite est une classe créé pour contenir les informations contenues dans une activité se trouvant
+&nbsp; * au formulaire analysé.
+&nbsp; */
+&nbsp;class Activite{
+&nbsp;    protected String description;
+&nbsp;    protected String categorie;
+&nbsp;    protected int heures;
+&nbsp;    protected String date;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Constructeur paramétrique de la classe Activité prenant toutes les données se retrouvant dans une activité.
+&nbsp;     *
+&nbsp;     * @param description est un String contenant une description de l&#39;activité.
+&nbsp;     * @param categorie est un String contenant la catégorie à laquelle appartient l&#39;activité et servira a valider
+&nbsp;     *                  les activités.
+&nbsp;     * @param heures est un int qui contient la durée en heure de l&#39;activité en question.
+&nbsp;     * @param date est un string contenant la date à laquelle l&#39;activité a été réalisée.
+&nbsp;     */
+<b class="fc">&nbsp;    public Activite(String description, String categorie, int heures, String date) {</b>
+<b class="fc">&nbsp;        this.description = description;</b>
+<b class="fc">&nbsp;        this.categorie = categorie;</b>
+<b class="fc">&nbsp;        this.heures = heures;</b>
+<b class="fc">&nbsp;        this.date = date;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Constructeur vide pour la classe qui doit être créé, étant donné la création du constructeur paramétrique
+&nbsp;     * ci haut.
+&nbsp;     */
+<b class="fc">&nbsp;    public Activite() {}</b>
+&nbsp;
+&nbsp;    public String getDate(){
+<b class="fc">&nbsp;        return date;</b>
+&nbsp;    }
+&nbsp;    public String getDescription(){
+<b class="fc">&nbsp;        return description;</b>
+&nbsp;    }
+&nbsp;    public int getHeures(){
+<b class="fc">&nbsp;        return heures;</b>
+&nbsp;    }
+&nbsp;    public String getCategorie(){
+<b class="fc">&nbsp;        return categorie;</b>
+&nbsp;    }
+&nbsp;}
+&nbsp;
+&nbsp;/**
+&nbsp; * La classe FormulaireEntrant est une classe Objet destiné a contenir toutes les informations qui se retrouve sur
+&nbsp; * le formulaire de formation continue qui sera analyzé.
+&nbsp; */
+&nbsp;public class FormulaireEntrant{
+&nbsp;    protected String numeroDePermis;
+&nbsp;    String cycle;
+&nbsp;    private int heuresTransferees;
+&nbsp;    private int nombreDactivites;
+&nbsp;    ArrayList&lt;Activite&gt; activites;
+&nbsp;    private String ordre;
+&nbsp;    protected String nom;
+&nbsp;    protected String prenom;
+&nbsp;    protected int sexe;
+&nbsp;
+&nbsp;
+&nbsp;    public String getCycle(){
+&nbsp;        return cycle;
+&nbsp;    }
+&nbsp;    public String getNumeroDePermis(){
+&nbsp;        return numeroDePermis;
+&nbsp;    }
+&nbsp;    public int getNombreDactivites() { return nombreDactivites; }
+&nbsp;    public int getheuresTransferees(){
+&nbsp;        return heuresTransferees;
+&nbsp;    }
+&nbsp;    public Activite getActivite(int index){
+&nbsp;        return activites.get(index);
+&nbsp;    }
+&nbsp;    public ArrayList&lt;Activite&gt; getAllActivite(){
+&nbsp;        return activites;
+&nbsp;    }
+&nbsp;    public String getOrdre() {
+&nbsp;        return ordre;
+&nbsp;    }
+&nbsp;    public String getNom(){return nom; }
+&nbsp;    public String getPrenom(){ return prenom; }
+&nbsp;    public int getSexe(){return sexe;}
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * La méthode formulaireEntrantInit a pour but d&#39;assigné les valeurs aux variables qui compose la classe en les
+&nbsp;     * lisant dans le formulaire .json fourni au programme.
+&nbsp;     *
+&nbsp;     * @param entree un string contenant le chemin du fichier .json du formulaire qui a été fourni au programme.
+&nbsp;     * @throws IOException si le fichier .json n&#39;existe pas ou est innaccessible.
+&nbsp;     * @throws ParseException si le fichier .json ne respecte pas le bon format.
+&nbsp;     */
+&nbsp;    public void formulaireEntrantInit(String entree) throws IOException, ParseException {
+&nbsp;        JSONObject formulaireEntrant = LecteurDeFichierEntreeJSON.initialisationDuFichierEntree(entree);
+&nbsp;        this.numeroDePermis = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, &quot;numero_de_permis&quot;);
+&nbsp;        this.cycle = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, &quot;cycle&quot;);
+&nbsp;        this.heuresTransferees = Integer.parseInt(LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, &quot;heures_transferees_du_cycle_precedent&quot;));
+&nbsp;        this.nombreDactivites = LecteurDeFichierEntreeJSON.getNombreActivite(formulaireEntrant);
+&nbsp;        this.activites = new ArrayList&lt;Activite&gt;(nombreDactivites);
+&nbsp;        this.ordre = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, &quot;ordre&quot;);
+&nbsp;        this.nom = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant,&quot;nom&quot;);
+&nbsp;        this.prenom =LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, &quot;prenom&quot;);
+&nbsp;        this.sexe = Integer.parseInt(LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant,&quot;sexe&quot;));
+&nbsp;        initializeActivites(formulaireEntrant);
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * La classe initializeActivites va ajouter un objet Activite au formulaire entrant pour chaque activité
+&nbsp;     * retrouvé sur le formulaire analysé.
+&nbsp;     *
+&nbsp;     * @param formulaireEntrant est le JSONObject dans lequel se trouve les données provenant du formulaire de
+&nbsp;     *                          formation continue.
+&nbsp;     * @throws IOException si le fichier .json n&#39;existe pas ou est innaccessible.
+&nbsp;     * @throws ParseException si le fichier .json ne respecte pas le bon format.
+&nbsp;     */
+&nbsp;    protected void initializeActivites(JSONObject formulaireEntrant) throws IOException, ParseException {
+&nbsp;        for(int i = 0; i &lt; nombreDactivites; i++){
+&nbsp;            activites.add(new Activite());
+&nbsp;            activites.get(i).description = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, i, &quot;description&quot;);
+&nbsp;            activites.get(i).categorie = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, i, &quot;categorie&quot;);
+&nbsp;            activites.get(i).heures = Integer.parseInt(LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, i, &quot;heures&quot;));
+&nbsp;            activites.get(i).date = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, i, &quot;date&quot;);
+&nbsp;
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-11-27 12:37</div>
+</div>
+</body>
+</html>

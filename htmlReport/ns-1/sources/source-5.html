@@ -1,0 +1,212 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > FormulaireSortant</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">&lt;empty package name&gt;</a>
+</div>
+
+<h1>Coverage Summary for Class: FormulaireSortant (&lt;empty package name&gt;)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">FormulaireSortant</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (6/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (13/13)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">FormulaireSortant$MockitoMock$820402744</td>
+  </tr>
+  <tr>
+    <td class="name">FormulaireSortant$MockitoMock$820402744$auxiliary$9Jq6Tm6m</td>
+  </tr>
+  <tr>
+    <td class="name">FormulaireSortant$MockitoMock$820402744$auxiliary$fYcPH0gm</td>
+  </tr>
+  <tr>
+    <td class="name">FormulaireSortant$MockitoMock$820402744$auxiliary$jlVRqIXF</td>
+  </tr>
+  <tr>
+    <td class="name">FormulaireSortant$MockitoMock$820402744$auxiliary$MUCryhUk</td>
+  </tr>
+  <tr>
+    <td class="name">FormulaireSortant$MockitoMock$820402744$auxiliary$S6CBX4j5</td>
+  </tr>
+  <tr>
+    <td class="name">FormulaireSortant$MockitoMock$820402744$auxiliary$XelFQmzw</td>
+  </tr>
+  <tr>
+    <td class="name">FormulaireSortant$MockitoMock$820402744$auxiliary$zVVxoG92</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (6/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (13/13)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;import org.json.simple.JSONArray;
+&nbsp;import org.json.simple.JSONObject;
+&nbsp;import org.json.simple.parser.ParseException;
+&nbsp;import java.io.IOException;
+&nbsp;import java.util.ArrayList;
+&nbsp;
+&nbsp;/**
+&nbsp; * La classe FormulaireSortant est une classe destiné a contenir les données qui seront imprimées sur le
+&nbsp; * fichier .json. Il contient donc les résultats de l&#39;analyze du dossier de formation continue.
+&nbsp; */
+<b class="fc">&nbsp;public class FormulaireSortant{</b>
+&nbsp;
+&nbsp;    protected boolean formulaireEstComplet;
+<b class="fc">&nbsp;    protected ArrayList&lt;String&gt; erreurs = new ArrayList&lt;String&gt;();</b>
+&nbsp;    public JSONObject sortieDesResultats;
+&nbsp;
+&nbsp;    public void setEstComplet(boolean estComplet) {
+<b class="fc">&nbsp;        formulaireEstComplet = estComplet;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void ajouterErreur(String erreur){
+<b class="fc">&nbsp;        erreurs.add(erreur);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * La méthode ecrireLesResultatAuFichier transmet les résultats receuillit à la classe CreateurDeFichierSortieJSON
+&nbsp;     * et lui demande de sauvegarder le fichier et d&#39;imprimer les résultats.
+&nbsp;     *
+&nbsp;     * @param fichierDeSortie le chemin du fichier .json qui sera créé pour les informations de sortie.
+&nbsp;     * @throws IOException si le chemin du fichier de sortie est invalide ou innaccessible.
+&nbsp;     */
+&nbsp;    public void ecrireLesResultatAuFichier(String fichierDeSortie) throws IOException {
+<b class="fc">&nbsp;        if (erreurs.isEmpty()) {</b>
+<b class="fc">&nbsp;            sortieDesResultats.put(&quot;complet&quot;, true);</b>
+&nbsp;        } else {
+<b class="fc">&nbsp;            sortieDesResultats.put(&quot;complet&quot;, false);</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        JSONArray listeDesErreures = (JSONArray)sortieDesResultats.get(&quot;erreurs&quot;);</b>
+<b class="fc">&nbsp;        listeDesErreures.addAll(erreurs);</b>
+&nbsp;
+<b class="fc">&nbsp;        CreateurDeFichierSortieJSON.sauvegarderFicherResultat(sortieDesResultats,fichierDeSortie);</b>
+<b class="fc">&nbsp;        CreateurDeFichierSortieJSON.afficherResultats(sortieDesResultats);</b>
+&nbsp;    }
+&nbsp;    public boolean contientErreur(String erreur) {
+<b class="fc">&nbsp;        return erreurs.contains(erreur); // Vérifie si l&#39;erreur existe déjà</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * La méthode formulaireSortantInit demande au créateur de fichier de créer un fichier qui sera utilisé pour
+&nbsp;     * inscrire les résultats de l&#39;analyze du dossier de formation continue.
+&nbsp;     */
+&nbsp;    public void formulaireSortantInit()  {
+<b class="fc">&nbsp;        sortieDesResultats = CreateurDeFichierSortieJSON.initialisationDuFichierSortie();</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-11-27 12:37</div>
+</div>
+</body>
+</html>
