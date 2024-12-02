@@ -85,16 +85,14 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
                     "est requis pour les psychologues");
         }
     }
-    public static void validerPermisPsychologues(VerificateurDeFormulaire verificateur) throws IOException {
-        String numeroPermis = verificateur.formulaireEntrant.getNumeroDePermis();
-
-        // Vérification du format attendu
-        if (!numeroPermis.matches("\\d{5}-\\d{2}")) {
-            verificateur.formulaireSortant.ajouterErreur("Le numéro de permis psychologues " + numeroPermis + " est invalide. " +
-                    "Le format attendu est : 5 chiffres, un tiret, et 2 chiffres.");
-            verificateur.formulaireSortant.ecrireLesResultatAuFichier(verificateur.cheminDuFichierSortant);
-            verificateur.exitManager.terminate(0);
+    public static void validerPermisPsychologues(VerificateurDeFormulaire verif) throws IOException {
+        String numeroPermis = verif.formulaireEntrant.getNumeroDePermis();
+        boolean estValide = numeroPermis.matches("\\d{5}-\\d{2}");
+        if (!estValide){
+            verif.formulaireSortant.ajouterErreur("Le numéro de permis psychologues " + numeroPermis + " est invalide. " +
+                    "Le format attendu est : 5 chiffres, un tiret, et 2 chiffres");
+            verif.formulaireSortant.ecrireLesResultatAuFichier(verif.cheminDuFichierSortant);
+            verif.exitManager.terminate(0);
         }
     }
-
 }

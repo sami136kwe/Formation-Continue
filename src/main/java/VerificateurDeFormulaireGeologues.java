@@ -128,13 +128,12 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
                     "est requis pour les géologues");
         }
     }
-
     public static void validerNumeroPermisGeologues(VerificateurDeFormulaire verificateur) throws IOException {
         String numeroPermis = verificateur.formulaireEntrant.getNumeroDePermis();
         String nom = verificateur.formulaireEntrant.getNom();
         String prenom = verificateur.formulaireEntrant.getPrenom();
 
-        if (numeroPermis.length() != 6 || !numeroPermis.matches("[A-Z]{2}\\d{4}")) {
+        if (numeroPermis.length() != 6 || !numeroPermis.matches("[A-Z]{2}\\d{4}")){
             verificateur.formulaireSortant.ajouterErreur("Numéro de permis géologues " + numeroPermis + " est invalide. " +
                     "Le format attendu est : la première lettre du nom suivi de la première lettre du prénom en majuscules, " +
                     "suivies de 4 chiffres.");
@@ -147,6 +146,4 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
             verificateur.exitManager.terminate(0);
         }
     }
-
-
 }

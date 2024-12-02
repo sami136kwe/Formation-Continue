@@ -410,11 +410,9 @@ class VerificateurDeFormulaireTest extends VerificateurDeFormulaire {
     @Test
     void testInserrerErreurHeureJournalieresAvecErreur() {
         Activite activite = new Activite("Atelier de test", "atelier", 15, "2021-06-15");
-
         int heures = inserrerErreurHeureJournalieres(activite);
-
         assertEquals(10, heures);
-        verify(formulaireSortant).ajouterErreur("L'activité Atelier de test dépasse la limite de 10 heures)");
+        verify(formulaireSortant).ajouterErreur("L'activité Atelier de test dépasse la limite de 10 heures");
     }
 
     @Test

@@ -45,6 +45,10 @@ public abstract class VerificateurDeFormulaire {
         this.exitManager = new ExitManager();
     }
 
+
+
+
+
     /**
      La méthode initialisationDuVerificateur crée une instance de formulaire entrant et une instance de formulaire
      * sortant et les sauvegarde dans des variable de classe. Elle appelle ensuite l'initialisation de ces
@@ -76,6 +80,10 @@ public abstract class VerificateurDeFormulaire {
         validerPrenom();
         verifierSexe();
         validerLeCycle();
+
+        ArrayList<Activite> activitesValides = creerListeDActivitesValides();
+        verifierHeuresParJour(activitesValides); // Vérification des heures par jour
+
         verificationDesHeures(creerListeDActivitesValides());
         finValidation(cheminDuFichierSortant);
     }
@@ -121,13 +129,14 @@ public abstract class VerificateurDeFormulaire {
 
     public abstract void verificationDesHeures(ArrayList<Activite> listeDesActivites) throws IOException;
 
+
     public int calculerHeuresCours(ArrayList<Activite> listeDesActivites) {
         int heuresCours = 0;
         for (Activite activite : listeDesActivites) {
             if (activite.getCategorie().equalsIgnoreCase("cours")) {
                 if (activite.getHeures() > HEURES_MAX_PAR_JOUR) {
                     heuresCours += Math.min(HEURES_MAX_PAR_JOUR, activite.getHeures());
-                    inserrerErreurHeureJournalieres(activite);
+                    inserrerErreurHeureJournalieres(activite); // Ajouter erreur ici seulement
                 } else {
                     heuresCours += activite.getHeures();
                 }
@@ -316,7 +325,7 @@ public abstract class VerificateurDeFormulaire {
         if (nom == null || nom.isEmpty() || !nom.matches("[a-zA-ZÀ-ÿ\\s'-]+")) {
             formulaireSortant.ajouterErreur("Le champ 'nom' est invalide. Il doit contenir uniquement des lettres.");
             formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);
-            exitManager.terminate(0);
+            exitManager.terminate(0); // Arrête le programme si le nom est invalide
         }
     }
     public void validerPrenom() throws IOException{
@@ -324,15 +333,15 @@ public abstract class VerificateurDeFormulaire {
         if (prenom == null || prenom.isEmpty() || !prenom.matches("[a-zA-ZÀ-ÿ\\s'-]+")) {
             formulaireSortant.ajouterErreur("Le champ 'prénom' est invalide. Il doit contenir uniquement des lettres.");
             formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);
-            exitManager.terminate(0);
+            exitManager.terminate(0); // Arrête le programme si le prénom est invalide
         }
     }
     /**
      * @param activite
      */
     protected int inserrerErreurHeureJournalieres(Activite activite) {
-        if (!formulaireSortant.contientErreur("L'activité " + activite.description + " dépasse la limite de 10 heures)")) {
-            formulaireSortant.ajouterErreur("L'activité " + activite.description + " dépasse la limite de 10 heures)");
+        if (!formulaireSortant.contientErreur("L'activité " + activite.description + " dépasse la limite de 10 heures")) {
+            formulaireSortant.ajouterErreur("L'activité " + activite.description + " dépasse la limite de 10 heures");
         }
         return HEURES_MAX_PAR_JOUR;
     }
@@ -374,7 +383,6 @@ public abstract class VerificateurDeFormulaire {
             }
         }
     }
-
     /**
      * @param fichierDeSortie
      * @throws Exception
@@ -382,4 +390,5 @@ public abstract class VerificateurDeFormulaire {
     protected void finValidation(String fichierDeSortie) throws IOException {
         formulaireSortant.ecrireLesResultatAuFichier(fichierDeSortie);
     }
+
 }
