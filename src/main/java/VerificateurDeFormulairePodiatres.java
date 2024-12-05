@@ -54,15 +54,14 @@ public class VerificateurDeFormulairePodiatres extends VerificateurDeFormulaire 
                 LocalDate.parse(activite.getDate()).isBefore(DATE_MAXIMUM_ACCEPTE));
     }
 
+
     protected int CalculerHeuresAvecMinimum(ArrayList<Activite> listeDesActivites) {
         int heuresMinimumCumulees = calculerHeuresCours(listeDesActivites);
-        heuresCoursAtteint(calculerHeuresCours(listeDesActivites));
         heuresMinimumCumulees += calculerHeuresProjetDeRecherche(listeDesActivites);
-        heuresProjetDeRechercheAtteint(calculerHeuresProjetDeRecherche(listeDesActivites));
         heuresMinimumCumulees += calculerHeuresGroupeDeDiscussion(listeDesActivites);
-        heuresGroupeDeDiscussionAtteint(calculerHeuresGroupeDeDiscussion(listeDesActivites));
         return heuresMinimumCumulees;
     }
+
 
     public int calculerHeuresCours(ArrayList<Activite> listeDesActivites){
         int heuresCours = 0;

@@ -101,15 +101,20 @@ public class FormulaireEntrant{
         JSONObject formulaireEntrant = LecteurDeFichierEntreeJSON.initialisationDuFichierEntree(entree);
         this.numeroDePermis = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "numero_de_permis");
         this.cycle = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "cycle");
-        this.heuresTransferees = Integer.parseInt(LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "heures_transferees_du_cycle_precedent"));
         this.nombreDactivites = LecteurDeFichierEntreeJSON.getNombreActivite(formulaireEntrant);
-        this.activites = new ArrayList<Activite>(nombreDactivites);
+        this.activites = new ArrayList<>(nombreDactivites);
         this.ordre = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "ordre");
-        this.nom = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant,"nom");
-        this.prenom =LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "prenom");
-        this.sexe = Integer.parseInt(LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant,"sexe"));
+        this.nom = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "nom");
+        this.prenom = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "prenom");
+        this.sexe = Integer.parseInt(LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "sexe"));
+
+        if (!ordre.equalsIgnoreCase("architectes") && formulaireEntrant.containsKey("heures_transferees_du_cycle_precedent")) {
+            throw new IllegalArgumentException("Le champ 'heures_transferees_du_cycle_precedent' n'est valide que pour les architectes.");
+        }
+
         initializeActivites(formulaireEntrant);
     }
+
 
 
     /**

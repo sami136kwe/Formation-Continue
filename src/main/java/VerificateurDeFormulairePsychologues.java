@@ -25,6 +25,7 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
         ANNEE_MAXIMUM_DU_CYCLE   = "2025";
         DATE_MINIMUM_ACCEPTE     = LocalDate.of(2020,01,01);
         DATE_MAXIMUM_ACCEPTE     = LocalDate.of(2025,01,01);
+
     }
 
     protected boolean validerLeCycle() throws IOException {
