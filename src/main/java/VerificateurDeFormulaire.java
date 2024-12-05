@@ -46,9 +46,6 @@ public abstract class VerificateurDeFormulaire {
     }
 
 
-
-
-
     /**
      La méthode initialisationDuVerificateur crée une instance de formulaire entrant et une instance de formulaire
      * sortant et les sauvegarde dans des variable de classe. Elle appelle ensuite l'initialisation de ces
@@ -316,6 +313,7 @@ public abstract class VerificateurDeFormulaire {
             formulaireSortant.ajouterErreur("Le champ sexe dans le fichier d'entrée est invalide." +
                     " Uniquement les valeurs 0, 1, ou 2 sont acceptées selon la norme ISO 5218.");
             formulaireSortant.ecrireLesResultatAuFichier(cheminDuFichierSortant);
+            GestionaireDeStatistiques.ajustementDesStatistiquesDeclarationInvalide(this);
             exitManager.terminate(0);
         }
 

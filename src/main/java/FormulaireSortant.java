@@ -33,8 +33,10 @@ public class FormulaireSortant{
     public void ecrireLesResultatAuFichier(String fichierDeSortie) throws IOException {
         if (erreurs.isEmpty()) {
             sortieDesResultats.put("complet", true);
+            formulaireEstComplet = true;
         } else {
             sortieDesResultats.put("complet", false);
+            formulaireEstComplet = false;
         }
 
         JSONArray listeDesErreures = (JSONArray)sortieDesResultats.get("erreurs");

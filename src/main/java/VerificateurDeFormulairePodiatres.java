@@ -128,6 +128,7 @@ public class VerificateurDeFormulairePodiatres extends VerificateurDeFormulaire 
             verificateur.formulaireSortant.ajouterErreur("Numéro de permis podiatre :" + numeroPermis
                     + " est invalide" + ". Le format attendu est : 5 chiffres.");
             verificateur.formulaireSortant.ecrireLesResultatAuFichier(verificateur.cheminDuFichierSortant);
+            GestionaireDeStatistiques.ajustementDesStatistiquesDeclarationInvalide(verificateur);
             verificateur.exitManager.terminate(0);
         }
     }

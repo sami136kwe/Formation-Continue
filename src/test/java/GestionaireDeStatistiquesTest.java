@@ -1,4 +1,3 @@
-import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.ParseException;
 import org.junit.jupiter.api.BeforeEach;
@@ -55,7 +54,7 @@ class GestionaireDeStatistiquesTest {
     }
 
     @Test
-    void sauvegarderFicherStatistiques() throws IOException, ParseException {
+    void sauvegarderFicherStatistiques() throws IOException {
         objetAModifier = GestionaireDeStatistiques.creationDuFichierStatistiqueVierge();
 
 
