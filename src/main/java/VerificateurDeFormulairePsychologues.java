@@ -93,6 +93,7 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
             verif.formulaireSortant.ajouterErreur("Le numéro de permis psychologues " + numeroPermis + " est invalide. " +
                     "Le format attendu est : 5 chiffres, un tiret, et 2 chiffres");
             verif.formulaireSortant.ecrireLesResultatAuFichier(verif.cheminDuFichierSortant);
+            GestionaireDeStatistiques.ajustementDesStatistiquesDeclarationInvalide(verif);
             verif.exitManager.terminate(0);
         }
     }

@@ -213,6 +213,7 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
             verificateur.formulaireSortant.ajouterErreur("Le numéro de permis architectes " + numeroDePermis + " est invalide. " +
                     "Un numéro valide doit commencer par la lettre A ou T, suivie de 4 chiffres.");
             verificateur.formulaireSortant.ecrireLesResultatAuFichier(verificateur.cheminDuFichierSortant);
+            GestionaireDeStatistiques.ajustementDesStatistiquesDeclarationInvalide(verificateur);
             verificateur.exitManager.terminate(0);
         }
     }

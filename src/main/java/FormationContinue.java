@@ -6,15 +6,37 @@ public class FormationContinue {
         this.exitManager = exitManager;
     }
 
-    public void run(String[] fichiers) throws Exception {
-        if (fichiers.length < 2) {
-            System.out.println("Les arguments entrée sont invalides. Veuillez spécifier un fichier entrant et un fichier sortant.");
+    public void run(String[] arguments) throws Exception {
+
+        if (arguments.length > 2 || arguments.length < 1) {
+            System.out.println("Les arguments entrée sont invalides. Veuillez spécifier un fichier entrant " +
+                    "et un fichier sortant pour traiter une demande. Sinon entrez -S pour afficher les" +
+                    " statistiques ou -SR pour remettre celles-ci à 0");
             exitManager.terminate(1);
             return;
         }
 
-        VerificateurDeFormulaire verificateur = Utilitaire.CreateurDeFormulaire(fichiers[0], fichiers[1]);
-        verificateur.VerifierFormation();
+        else if( arguments.length == 1 ){
+            switch (arguments[0]) {
+                case "-S":
+                    GestionaireDeStatistiques.afficherLesStatistiquesALaConsole();
+                    break;
+                case "-SR":
+                    GestionaireDeStatistiques.creationDuFichierStatistiqueVierge();
+                    break;
+                default:
+                    System.out.println("Les arguments entrée sont invalides. Veuillez spécifier un fichier entrant " +
+                            "et un fichier sortant pour traiter une demande. Sinon entrez -S pour afficher les" +
+                            " statistiques ou -SR pour remettre celles-ci à 0");
+                    exitManager.terminate(1);
+                    break;
+            }
+        }
+        else {
+            VerificateurDeFormulaire verificateur = Utilitaire.CreateurDeFormulaire(arguments[0], arguments[1]);
+            verificateur.VerifierFormation();
+            GestionaireDeStatistiques.ajustementDesStatistiquesDeclarationValide(verificateur);
+        }
     }
 
     public static void main(String[] fichiers) throws Exception {
