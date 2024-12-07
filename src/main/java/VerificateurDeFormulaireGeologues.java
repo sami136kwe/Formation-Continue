@@ -138,11 +138,14 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
                     "Le format attendu est : la première lettre du nom suivi de la première lettre du prénom en majuscules, " +
                     "suivies de 4 chiffres.");
             verificateur.formulaireSortant.ecrireLesResultatAuFichier(verificateur.cheminDuFichierSortant);
+            GestionaireDeStatistiques.ajustementDesStatistiquesDeclarationInvalide(verificateur);
             verificateur.exitManager.terminate(0);
         }
-        if (numeroPermis.charAt(0) != nom.charAt(0) || numeroPermis.charAt(1) != prenom.charAt(0)) {
-            verificateur.formulaireSortant.ajouterErreur("Les lettres du numéro de permis géologues ne correspondent pas aux initiales.");
+        else if (numeroPermis.charAt(0) != nom.charAt(0) || numeroPermis.charAt(1) != prenom.charAt(0)) {
+            verificateur.formulaireSortant.ajouterErreur("Les lettres du numéro de permis géologues invalide," +
+                                                         " ne correspondent pas aux initiales.");
             verificateur.formulaireSortant.ecrireLesResultatAuFichier(verificateur.cheminDuFichierSortant);
+            GestionaireDeStatistiques.ajustementDesStatistiquesDeclarationInvalide(verificateur);
             verificateur.exitManager.terminate(0);
         }
     }
