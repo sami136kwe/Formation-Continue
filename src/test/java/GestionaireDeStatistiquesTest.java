@@ -21,15 +21,15 @@ class GestionaireDeStatistiquesTest {
     }
 
     @Test
-    void incrementerUneStatistique() throws IOException, ParseException {
-        objetAModifier = GestionaireDeStatistiques.incrementerUneStatistique("nombre_total_de_declarations_traitées");
+    void incrementerUneStatistique() throws IOException {
+        objetAModifier = GestionaireDeStatistiques.incrementerUneStatistique("nombre_total_de_declarations_traitées", 1);
         assertEquals(1, Integer.parseInt(objetAModifier.get("nombre_total_de_declarations_traitées").toString()));
 
-        objetAModifier = GestionaireDeStatistiques.incrementerUneStatistique("nombre_total_de_declarations_traitées");
+        objetAModifier = GestionaireDeStatistiques.incrementerUneStatistique("nombre_total_de_declarations_traitées", 1);
         assertEquals(2, Integer.parseInt(objetAModifier.get("nombre_total_de_declarations_traitées").toString()));
 
         objetAModifier = GestionaireDeStatistiques.creationDuFichierStatistiqueVierge();
-        objetAModifier = GestionaireDeStatistiques.incrementerUneStatistique("nombre_total_de_declarations_sexe_inconnu");
+        objetAModifier = GestionaireDeStatistiques.incrementerUneStatistique("nombre_total_de_declarations_sexe_inconnu", 1);
         assertEquals(1, Integer.parseInt(objetAModifier.get("nombre_total_de_declarations_sexe_inconnu").toString()));
     }
 

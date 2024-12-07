@@ -1,6 +1,5 @@
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
-import org.json.simple.parser.ParseException;
 import java.io.IOException;
 import java.util.ArrayList;
 
@@ -11,7 +10,7 @@ import java.util.ArrayList;
 public class FormulaireSortant{
 
     protected boolean formulaireEstComplet;
-    protected ArrayList<String> erreurs = new ArrayList<String>();
+    protected ArrayList<String> erreurs = new ArrayList<>();
     public JSONObject sortieDesResultats;
 
     public void setEstComplet(boolean estComplet) {

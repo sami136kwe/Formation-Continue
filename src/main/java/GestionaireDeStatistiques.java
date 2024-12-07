@@ -1,4 +1,3 @@
-import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
@@ -105,14 +104,23 @@ public class GestionaireDeStatistiques {
         file.close();
     }
 
-//    public static void afficherLesStatistiquesALaConsole(){
-//        if(argument1 == "-S"){
-//            for(int i = 0; i < lectureDuFichierStatistiques().keySet().size(); i++){
-//                System.out.println(lectureDuFichierStatistiques().get(i).toString());
+
+    public static void afficherLesStatistiquesALaConsole(){
+        try {
+            System.out.println( miseEnPageStatistiques(lectureDuFichierStatistiques()));
+//            for (int i = 0; i < lectureDuFichierStatistiques().keySet().size(); i++) {
+//                System.out.println(lectureDuFichierStatistiques().keySet().);
 //            }
-//        }
-//
-//    }
+        }
+        catch(ParseException e) {
+            System.out.println("Le fichier fourni ne contient pas des information dans le bon format. " +
+                    "Veuillez vérifier que le fichier est bien un fichier .json");
+        }
+        catch(IOException e) {
+            System.out.println("Le chemin de fichier donné n'existe pas ou est innaccessible. " +
+                    "Veuillez entrer un fichier valide");
+        }
+    }
 //    public static void reinitialisationDesStatistiques(){
 //        if(argument1 == "SR"){
 //            creationDuFichierStatistiqueVierge();
@@ -124,6 +132,7 @@ public class GestionaireDeStatistiques {
         for( var v : erreurs){
             if (v.toString().contains("invalide") && v.toString().contains("permis"))  {
                 estInvalide = true;
+                break;
             }
         }
         if (estInvalide) {
