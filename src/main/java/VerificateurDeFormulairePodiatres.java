@@ -133,8 +133,8 @@ public class VerificateurDeFormulairePodiatres extends VerificateurDeFormulaire 
     }
     public void verifierHeuresMinimumPodiatre(int heuresCumulees) {
         if (heuresCumulees < HEURES_MINIMUM_POUR_PODIATRES) {
-            formulaireSortant.ajouterErreur("Un minimum de " + HEURES_MINIMUM_POUR_PODIATRES +
-                    " heures de formation est requis pour les podiatres.");
+            formulaireSortant.ajouterErreur("Il manque " + (HEURES_MINIMUM_POUR_PODIATRES - heuresCumulees) +
+                    " heures de formation continue pour compléter le cycle.");
         }
     }
 }
