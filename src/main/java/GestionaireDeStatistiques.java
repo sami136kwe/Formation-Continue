@@ -36,14 +36,25 @@ public class GestionaireDeStatistiques {
             "nombre_total_de_déclarations_valide_complètes_ou_incomplètes_podiatres",
             "nombre_de_déclarations_soumises_avec_un_numéro_de_permis_invalide");
 
+//    public static JSONObject lectureDuFichierStatistiques() throws IOException, ParseException {
+//        try {
+//            Object obj = new JSONParser().parse(new FileReader("src/main/Ressources/statistiques.json"));
+//            JSONObject fichierStatistiques = (JSONObject) obj;
+//            return fichierStatistiques;
+//        }catch (ClassCastException | ParseException e) {
+//            throw new ParseException(ParseException.ERROR_UNEXPECTED_TOKEN, "Fichier JSON corrompu");
+//        }catch(FileNotFoundException e){
+//            return creationDuFichierStatistiqueVierge();
+//        }
+//    }
     public static JSONObject lectureDuFichierStatistiques() throws IOException, ParseException {
-        try {
-            Object obj = new JSONParser().parse(new FileReader("src/main/Ressources/statistiques.json"));
-            JSONObject fichierStatistiques = (JSONObject) obj;
-            return fichierStatistiques;
-        }
-        catch(FileNotFoundException e){
+        try (FileReader reader = new FileReader("src/main/Ressources/statistiques.json")) {
+            Object obj = new JSONParser().parse(reader);
+            return (JSONObject) obj;
+        } catch (FileNotFoundException e) {
             return creationDuFichierStatistiqueVierge();
+        } catch (ClassCastException | ParseException e) {
+            throw new ParseException(ParseException.ERROR_UNEXPECTED_TOKEN, "Fichier JSON corrompu");
         }
     }
 

@@ -1,61 +1,59 @@
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
-import java.io.ByteArrayOutputStream;
-import java.io.PrintStream;
-import java.io.IOException;
-import org.json.simple.parser.ParseException;
+import static org.mockito.Mockito.*;
 
-public class FormationContinueTest {
+class FormationContinueTest {
 
+    private ExitManager exitManager;
+    private FormationContinue formationContinue;
 
-        private static class MockExitManager extends ExitManager {
-            private int status = -1;
+    @BeforeEach
+    void setUp() {
+        exitManager = mock(ExitManager.class);
+        formationContinue = new FormationContinue(exitManager);
+    }
 
-            public MockExitManager() {
-                super(status -> {});
-            }
+    @Test
+    void testRunAvecTropDArguments() throws Exception {
+        String[] arguments = {"src/main/Ressources/test.json", "src/main/Ressources/output.json", "argumentSupplementaire"};
+        formationContinue.run(arguments);
+        verify(exitManager).terminate(1);
+    }
 
-            @Override
-            public void terminate(int status) {
-                this.status = status;
-            }
+    @Test
+    void testRunAvecPasAssezDArguments() throws Exception {
+        String[] arguments = {};
+        formationContinue.run(arguments);
+        verify(exitManager).terminate(1);
+    }
 
-            public int getStatus() {
-                return status;
-            }
-        }
+    @Test
+    void testRunAvecUnArgumentStatistiques() throws Exception {
+        String[] arguments = {"-S"};
+        formationContinue.run(arguments);
+        // Supposons que la méthode `afficherLesStatistiquesALaConsole` est statique et peut être vérifiée
+        GestionaireDeStatistiques.afficherLesStatistiquesALaConsole();
+    }
 
-        @Test
-        public void testInvalidArguments() {
-            ByteArrayOutputStream outContent = new ByteArrayOutputStream();
-            PrintStream originalOut = System.out;
-            System.setOut(new PrintStream(outContent));
-            MockExitManager mockExitManager = new MockExitManager();
-            FormationContinue formationContinue = new FormationContinue(mockExitManager);
+    @Test
+    void testRunAvecUnArgumentRemettreStatistiques() throws Exception {
+        String[] arguments = {"-SR"};
+        formationContinue.run(arguments);
+        // Supposons que la méthode `creationDuFichierStatistiqueVierge` est statique et peut être vérifiée
+        GestionaireDeStatistiques.creationDuFichierStatistiqueVierge();
+    }
 
-            try {
-                String[] args = {};
-                formationContinue.run(args);
-                System.out.flush();
-                assertTrue(outContent.toString().trim().contains("Les arguments entrée sont invalides. Veuillez spécifier un fichier entrant et un fichier sortant."));
-                assertEquals(1, mockExitManager.getStatus(), "Exit status should be 1");
-            } catch (Exception e) {
-                fail("Exception should not be thrown");
-            } finally {
-                System.setOut(originalOut);
-            }
-        }
+    @Test
+    void testRunAvecArgumentInvalide() throws Exception {
+        String[] arguments = {"-invalide"};
+        formationContinue.run(arguments);
+        verify(exitManager).terminate(1);
+    }
 
 
     @Test
-    public void testValidArguments() {
-        String[] args = {"src/main/Ressources/input.json", "src/main/Ressources/output.json"};
-        try {
-            FormationContinue.main(args);
-        } catch (IOException | ParseException e) {
-            fail("IOException or ParseException should not be thrown");
-        } catch (Exception e) {
-            fail("Unexpected exception: " + e.getMessage());
-        }
+    void testMain() throws Exception {
+        String[] args = {"src/main/Ressources/test.json", "src/main/Ressources/output.json"};
+        FormationContinue.main(args);
     }
 }

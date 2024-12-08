@@ -135,4 +135,54 @@ class FormulaireEntrantTest {
             assertEquals("2024-02-" + String.format("%02d", i + 1), activitesList.get(i).getDate());
         }
     }
+
+    @Test
+    void testFormulaireEntrantInitThrowsIllegalArgumentExceptionPourPsychologues() throws IOException {
+        testFormulaireEntrantInitThrowsIllegalArgumentExceptionPourOrdre("psychologues");
+    }
+
+    @Test
+    void testFormulaireEntrantInitThrowsIllegalArgumentExceptionPourGeologues() throws IOException {
+        testFormulaireEntrantInitThrowsIllegalArgumentExceptionPourOrdre("géologues");
+    }
+
+    @Test
+    void testFormulaireEntrantInitThrowsIllegalArgumentExceptionPourPodiatres() throws IOException {
+        testFormulaireEntrantInitThrowsIllegalArgumentExceptionPourOrdre("podiatres");
+    }
+
+    private void testFormulaireEntrantInitThrowsIllegalArgumentExceptionPourOrdre(String ordre) throws IOException {
+        JSONObject mockJsonData = new JSONObject();
+        mockJsonData.put("numero_de_permis", "A1239");
+        mockJsonData.put("cycle", "2018-2020");
+        mockJsonData.put("heures_transferees_du_cycle_precedent", "2");
+        mockJsonData.put("ordre", ordre); // Utiliser l'ordre passé en paramètre
+        mockJsonData.put("nom", "Lyafy");
+        mockJsonData.put("prenom", "Mehdi");
+        mockJsonData.put("sexe", "4");
+
+        JSONArray activites = new JSONArray();
+        for (int i = 0; i < 5; i++) {
+            JSONObject activity = new JSONObject();
+            activity.put("description", "Activity " + (i + 1));
+            activity.put("categorie", "Category " + (i + 1));
+            activity.put("heures", String.valueOf(5 + i));
+            activity.put("date", "2024-02-" + String.format("%02d", i + 1));
+            activites.add(activity);
+        }
+        mockJsonData.put("activites", activites);
+
+        Path tempJsonFile = Files.createTempFile("test_invalid_ordre_" + ordre, ".json");
+        try (FileWriter writer = new FileWriter(tempJsonFile.toFile())) {
+            writer.write(mockJsonData.toJSONString());
+        }
+
+        FormulaireEntrant formulaireEntrant = new FormulaireEntrant();
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+            formulaireEntrant.formulaireEntrantInit(tempJsonFile.toString());
+        });
+
+        String expectedMessage = "Le champ 'heures_transferees_du_cycle_precedent' n'est valide que pour les architectes.";
+        assertEquals(expectedMessage, exception.getMessage());
+    }
 }
