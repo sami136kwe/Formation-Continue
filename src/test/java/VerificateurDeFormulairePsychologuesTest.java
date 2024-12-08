@@ -26,7 +26,7 @@ class VerificateurDeFormulairePsychologuesTest extends VerificateurDeFormulaireP
         VerificateurDeFormulairePsychologues verifier = new VerificateurDeFormulairePsychologues();
         VerificateurDeFormulaire parentVerifier = mock(VerificateurDeFormulaire.class);
         verifier.formulaireEntrant = parentVerifier.formulaireEntrant;
-        verifier.initialisationDuVerificateur("src/main/Ressources/input.json");
+        verifier.initialisationDuVerificateur("src/main/Ressources/test.json");
         assertEquals("2020", verifier.ANNEE_MINUMUM_DU_CYCLE, "L'année minimum du cycle devrait être '2020'.");
         assertEquals("2025", verifier.ANNEE_MAXIMUM_DU_CYCLE, "L'année maximum du cycle devrait être '2025'.");
         assertEquals(LocalDate.of(2020, 1, 1), verifier.DATE_MINIMUM_ACCEPTE, "La date minimum acceptée devrait être '2020-01-01'.");
