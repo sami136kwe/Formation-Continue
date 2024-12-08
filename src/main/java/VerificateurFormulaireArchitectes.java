@@ -36,11 +36,8 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
             "comptabilisees pour le calcul";
     protected static final String    ERREUR_HEURES_REPORTEES_NEGATIF =  "Le nombre d'heures transférées ne peut pas " +
             "être négatif.";
-    protected static final String  ERREUR_HEURES_MINIMUM_ACTIVITE =  "Un minimum de 17 heures doivent être " +
-            "déclarées pour les catégories suivantes : " +
-            "cours, atelier, séminaire, colloque, " +
-            "conférence, lecture dirigée. Le cycle est " +
-            "incomplet";
+    protected static final String  ERREUR_HEURES_MINIMUM_ACTIVITE =  " heures dans les catégories: " +
+            "cours, atelier, séminaire, colloque, " + "conférence ou lecture dirigée pour compléter le cycle";
 
     protected static final int NOMBRE_CARACTERE_PERMIS = 5;
 
@@ -49,9 +46,6 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
     public VerificateurFormulaireArchitectes() {
         this.exitManager = new ExitManager();
     }
-
-
-
 
     private boolean validerCycle2018_2020() throws IOException {
         if(formulaireEntrant.getCycle().split("-")[0].equals(ANNEE_MINUMUM_DU_CYCLE_2018_2020) &&
@@ -118,16 +112,16 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
      * @param heuresReportees
      */
     protected void insererErreurHeuresReportees(int heuresReportees) {
-        if(heuresReportees < 0){
+        if(heuresReportees < 0 && !formulaireSortant.erreurs.contains(ERREUR_HEURES_REPORTEES_NEGATIF)){
             formulaireSortant.ajouterErreur(ERREUR_HEURES_REPORTEES_NEGATIF);
         }
-        else if(heuresReportees > 7){
+        else if(heuresReportees > 7 && !formulaireSortant.erreurs.contains(ERREUR_HEURES_REPORTEES_ELEVEES)){
             formulaireSortant.ajouterErreur(ERREUR_HEURES_REPORTEES_ELEVEES);
         }
     }
     protected void insererErreurHeuresMinimum(int heuresComplete) {
-        formulaireSortant.ajouterErreur(ERREUR_HEURES_MINIMUM_ACTIVITE + " seulement " + heuresComplete + " ont été" +
-                " inscrite.");
+        formulaireSortant.ajouterErreur("Il manque " + (HEURES_MINIMUM_POUR_LES_ACTIVITES - heuresComplete) +
+                ERREUR_HEURES_MINIMUM_ACTIVITE);
     }
 
     protected int calculerLesHeuresReportes(int heuresTransferes) {
@@ -201,7 +195,8 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
 
     public void verifierHeuresMinimumArchitectes (int heuresCumulees){
         if (heuresCumulees < HEURES_MINIMUM_POUR_LE_CYCLE) {
-            formulaireSortant.ajouterErreur("Un minimum de 42 heures de formation est requis pour les architectes.");
+            formulaireSortant.ajouterErreur("Il manque " + (HEURES_MINIMUM_POUR_LE_CYCLE - heuresCumulees) +
+                    " heure(s) de formation continue pour compléter le cycle");
         }
 
     }
