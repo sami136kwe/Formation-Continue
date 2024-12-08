@@ -1,8 +1,7 @@
 {
-  "numero_de_permis": "T9575",
-  "ordre": "architectes",
-  "heures_transferee_cycles_precedent": 2,
-  "cycle": "2018-2020",
+  "numero_de_permis": "59575",
+  "ordre": "podiatres",
+  "cycle": "2021-2024",
   "nom" : "Lyafy",
   "prenom" : "Mehdi",
   "sexe" : "1",
@@ -15,8 +14,8 @@
     {
       "description": "Laboratoire de programmation",
       "categorie": "atelier",
-      "heures": 1,
-      "date": "2019-06-07"
+      "heures": 44,
+      "date": "2023-06-07"
     },
     {
       "description": "Séminaire sur l'architecture contemporaine",

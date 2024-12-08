@@ -54,11 +54,13 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
                 LocalDate.parse(activite.getDate()).isBefore(DATE_MAXIMUM_ACCEPTE));
     }
 
-
     protected int CalculerHeuresAvecMinimum(ArrayList<Activite> listeDesActivites) {
         int heuresMinimumCumulees = calculerHeuresCours(listeDesActivites);
+        heuresCoursAtteint(calculerHeuresCours(listeDesActivites));
         heuresMinimumCumulees += calculerHeuresProjetDeRecherche(listeDesActivites);
+        heuresProjetDeRechercheAtteint(calculerHeuresProjetDeRecherche(listeDesActivites));
         heuresMinimumCumulees += calculerHeuresGroupeDeDiscussion(listeDesActivites);
+        heuresGroupeDeDiscussionAtteint(calculerHeuresGroupeDeDiscussion(listeDesActivites));
         return heuresMinimumCumulees;
     }
 
@@ -126,6 +128,7 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
                     "est requis pour les géologues");
         }
     }
+
     public static void validerNumeroPermisGeologues(VerificateurDeFormulaire verificateur) throws IOException {
         String numeroPermis = verificateur.formulaireEntrant.getNumeroDePermis();
         String nom = verificateur.formulaireEntrant.getNom();

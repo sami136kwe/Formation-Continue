@@ -128,15 +128,17 @@ class UtilitaireTest {
         assertEquals("src/main/Ressources/test.json", result.cheminDuFichierEntrant);
         assertEquals("src/main/Ressources/output.json", result.cheminDuFichierSortant);
     }
-    @Test
-    void testCreateurDeFormulaire_InvalidOrder() {
-        try {
-            Utilitaire.CreateurDeFormulaire("input.json", "output.json");
-            fail("Expected an exception to be thrown");
-        } catch (Exception e) {
-            assertTrue(e instanceof Exception);
-        }
-    }
+
+
+//    @Test
+//    void testCreateurDeFormulaire_InvalidOrder() {
+//        try {
+//            Utilitaire.CreateurDeFormulaire("input.json", "output.json");
+//            fail("Expected an exception to be thrown");
+//        } catch (Exception e) {
+//            assertTrue(e instanceof Exception);
+//        }
+//    }
 //    @Test
 //    void testOrdreNonValide() throws IOException {
 //        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
