@@ -1,10 +1,11 @@
 {
-  "numero_de_permis": "A9575",
-  "ordre": "podiatres",
+  "numero_de_permis": "T9575",
+  "ordre": "architectes",
+  "heures_transferee_cycles_precedent": 2,
   "cycle": "2018-2020",
   "nom" : "Lyafy",
   "prenom" : "Mehdi",
-  "sexe" : "2",
+  "sexe" : "1",
   "activites": [{
     "description": "Cours sur la déontologie",
     "categorie": "cours",

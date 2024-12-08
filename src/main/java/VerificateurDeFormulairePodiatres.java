@@ -96,6 +96,7 @@ public class VerificateurDeFormulairePodiatres extends VerificateurDeFormulaire 
         return heuresCours;
     }
 
+
     private boolean heuresCoursAtteint(int nombreHeure){
         if(nombreHeure < HEURES_DE_COURS_REQUISE){
             formulaireSortant.ajouterErreur(ERREUR_HEURES_DE_COURS_BASSE);
