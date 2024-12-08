@@ -19,17 +19,13 @@ class VerificateurDeFormulairePodiatresTest extends VerificateurDeFormulairePodi
         this.formulaireSortant = Mockito.mock(FormulaireSortant.class);
         this.cheminDuFichierEntrant = "src/main/Ressources/test.json";
         this.cheminDuFichierSortant = "src/main/Ressources/output.json";
-        verificateur = new VerificateurDeFormulairePodiatres();
     }
     @Test
     void testInitialisationDuVerificateur() throws IOException, ParseException {
-        // Simuler l'entrée pour l'initialisation
+        verificateur = new VerificateurDeFormulairePodiatres();
+
         String entree = "src/main/Ressources/test.json";
-
-        // Appeler la méthode à tester
         verificateur.initialisationDuVerificateur(entree);
-
-        // Vérifier que les valeurs sont correctement initialisées
         assertEquals("2021", verificateur.ANNEE_MINUMUM_DU_CYCLE);
         assertEquals("2024", verificateur.ANNEE_MAXIMUM_DU_CYCLE);
         assertEquals(LocalDate.of(2021, 6, 1), verificateur.DATE_MINIMUM_ACCEPTE);

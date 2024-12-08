@@ -14,16 +14,15 @@ public class VerificateurDeFormulairePodiatres extends VerificateurDeFormulaire 
     private static final int HEURES_DE_GROUPE_DISCUSSION_REQUISE = 1;
     private static final int HEURES_MINIMUM_POUR_PODIATRES = 60;
 
+
     protected static final String ERREUR_HEURES_DE_COURS_BASSE = "Un minimum de 22 heures doivent être déclarées pour la catégorie : cours";
     protected static final String ERREUR_HEURES_DE_PROJET_BASSE = "Un minimum de 3 heures doivent être déclarées pour la catégorie : projet de recherche";
     protected static final String ERREUR_HEURES_DE_GROUPE_BASSE = "Un minimum d'une heure doit être déclarée pour la catégorie : groupe de discussion";
 
-    protected ExitManager exitManager;
-
+    ExitManager exitManager;
     public VerificateurDeFormulairePodiatres() {
         this.exitManager = new ExitManager();
     }
-
     @Override
     protected boolean validerLeCycle() throws IOException {
         if (!cycleEstValide()){
@@ -54,14 +53,15 @@ public class VerificateurDeFormulairePodiatres extends VerificateurDeFormulaire 
                 LocalDate.parse(activite.getDate()).isBefore(DATE_MAXIMUM_ACCEPTE));
     }
 
-
     protected int CalculerHeuresAvecMinimum(ArrayList<Activite> listeDesActivites) {
         int heuresMinimumCumulees = calculerHeuresCours(listeDesActivites);
+        heuresCoursAtteint(calculerHeuresCours(listeDesActivites));
         heuresMinimumCumulees += calculerHeuresProjetDeRecherche(listeDesActivites);
+        heuresProjetDeRechercheAtteint(calculerHeuresProjetDeRecherche(listeDesActivites));
         heuresMinimumCumulees += calculerHeuresGroupeDeDiscussion(listeDesActivites);
+        heuresGroupeDeDiscussionAtteint(calculerHeuresGroupeDeDiscussion(listeDesActivites));
         return heuresMinimumCumulees;
     }
-
 
     public int calculerHeuresCours(ArrayList<Activite> listeDesActivites){
         int heuresCours = 0;
@@ -96,7 +96,6 @@ public class VerificateurDeFormulairePodiatres extends VerificateurDeFormulaire 
         return heuresCours;
     }
 
-
     private boolean heuresCoursAtteint(int nombreHeure){
         if(nombreHeure < HEURES_DE_COURS_REQUISE){
             formulaireSortant.ajouterErreur(ERREUR_HEURES_DE_COURS_BASSE);
@@ -121,6 +120,7 @@ public class VerificateurDeFormulairePodiatres extends VerificateurDeFormulaire 
         heuresCumulees += CalculerHeuresAvecMinimum(listeDesActivites);
         verifierHeuresMinimumPodiatre(heuresCumulees);
     }
+
 
     public static void validerNumeroDePermisPodiatres(VerificateurDeFormulaire verificateur) throws IOException {
         String numeroPermis = verificateur.formulaireEntrant.getNumeroDePermis();
