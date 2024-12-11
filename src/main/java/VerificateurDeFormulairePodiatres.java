@@ -58,10 +58,19 @@ public class VerificateurDeFormulairePodiatres extends VerificateurDeFormulaire 
     }
 
     protected int CalculerHeuresAvecMinimum(ArrayList<Activite> listeDesActivites) {
-        int heuresMinimumCumulees = calculerHeuresCours(listeDesActivites);
-        heuresMinimumCumulees += calculerHeuresProjetDeRecherche(listeDesActivites);
-        heuresMinimumCumulees += calculerHeuresGroupeDeDiscussion(listeDesActivites);
-        return heuresMinimumCumulees;
+            int heuresMinimumCumulees = calculerHeuresCours(listeDesActivites);
+            heuresMinimumCumulees += calculerHeuresProjetDeRecherche(listeDesActivites);
+            heuresMinimumCumulees += calculerHeuresGroupeDeDiscussion(listeDesActivites);
+
+            heuresMinimumCumulees += calculerHeuresRedactionProfessionnelle(listeDesActivites);
+            heuresMinimumCumulees += calculerHeuresSeminaire(listeDesActivites);
+            heuresMinimumCumulees += calculerHeuresAtelier(listeDesActivites);
+            heuresMinimumCumulees += calculerHeuresColloque(listeDesActivites);
+            heuresMinimumCumulees += calculerHeuresLectureDirige(listeDesActivites);
+            heuresMinimumCumulees += calculerHeuresConference(listeDesActivites);
+            heuresMinimumCumulees += calculerHeuresPresentation(listeDesActivites);
+
+            return heuresMinimumCumulees;
     }
 
     public int calculerHeuresCours(ArrayList<Activite> listeDesActivites) {

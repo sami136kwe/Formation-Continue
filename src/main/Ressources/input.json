@@ -1,23 +1,69 @@
 {
-  "numero_de_permis": "12342-12",
-  "cycle": "2020-2025",
+  "numero_de_permis": "11111-12",
   "ordre": "psychologues",
+  "cycle": "2020-2025",
   "nom" : "Lyafy",
   "prenom" : "Mehdi",
   "sexe" : "2",
-
-  "activites": [
+  "activites": [{
+    "description": "Cours sur la déontologie",
+    "categorie": "cours",
+    "heures": 10,
+    "date": "2020-07-20"
+  },
     {
-      "description": "Atelier de test",
+      "description": "Cours sur la déontologie",
       "categorie": "cours",
       "heures": 10,
-      "date": "2024-02-22"
-    }, {
-      "description": "Atelier de test",
+      "date": "2021-11-20"
+    },
+    {
+      "description": "Cours sur la déontologie",
       "categorie": "cours",
-      "heures": 0,
-      "date": "2024-02-23"
+      "heures": 5,
+      "date": "2023-11-20"
+    },
+    {
+      "description": "conférence sur l'architecture contemporaine",
+      "categorie": "conférence",
+      "heures": 10,
+      "date": "2020-04-01"
+    },
+    {
+      "description": "conférence sur l'architecture contemporaine",
+      "categorie": "conférence",
+      "heures": 5,
+      "date": "2022-04-01"
+    },
+    {
+      "description": "Migration de système orienté objet",
+      "categorie": "conférence",
+      "heures": 10,
+      "date": "2023-01-01"
+    },
+    {
+      "description": "Rédaction pour le magazine Architecture moderne",
+      "categorie": "rédaction professionnelle",
+      "heures": 10,
+      "date": "2021-01-01"
+    },
+    {
+      "description": "Migration de système orienté objet ",
+      "categorie": "projet de recherche",
+      "heures": 10,
+      "date": "2024-01-01"
+    },
+    {
+      "description": "Rédaction pour le magazine Architecture moderne",
+      "categorie": "rédaction professionnelle",
+      "heures": 10,
+      "date": "2022-01-01"
+    },
+    {
+      "description": "Rédaction pour le magazine Architecture moderne",
+      "categorie": "rédaction professionnelle",
+      "heures": 10,
+      "date": "2022-02-01"
     }
-
   ]
 }
