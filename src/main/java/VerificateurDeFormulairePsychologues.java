@@ -43,14 +43,12 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
                 ANNEE_MAXIMUM_DU_CYCLE.equals(formulaireEntrant.getCycle().split("-")[1]));
     }
 
-    protected void heureDeCoursInsuffisantes(){
-        formulaireSortant.ajouterErreur(ERREUR_HEURES_DE_COURS_BASSE);
-    }
-
     @Override
     public int calculerHeuresCours(ArrayList<Activite> listeDesActivites){
         if(super.calculerHeuresCours(listeDesActivites) < HEURES_DE_COURS_REQUISE){
-            heureDeCoursInsuffisantes();
+            formulaireSortant.ajouterErreur("Il manque " +
+                    (HEURES_DE_COURS_REQUISE - super.calculerHeuresCours(listeDesActivites)) +
+                    " heures de cours pour compléter le cycle.");
         }
         return super.calculerHeuresCours(listeDesActivites);
     }
@@ -82,8 +80,8 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
 
     public void verifierHeuresMinimumPsychologues (int heuresCumulees){
         if (heuresCumulees < HEURES_MINIMUM_POUR_LE_CYCLE) {
-            formulaireSortant.ajouterErreur("Un minimum de 90 heures de formation " +
-                    "est requis pour les psychologues");
+            formulaireSortant.ajouterErreur("Il manque " + (HEURES_MINIMUM_POUR_LE_CYCLE - heuresCumulees) +
+                    " heures de formation continue pour compléter le cycle.");
         }
     }
     public static void validerPermisPsychologues(VerificateurDeFormulaire verif) throws IOException {

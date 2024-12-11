@@ -54,13 +54,11 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
                 LocalDate.parse(activite.getDate()).isBefore(DATE_MAXIMUM_ACCEPTE));
     }
 
+
     protected int CalculerHeuresAvecMinimum(ArrayList<Activite> listeDesActivites) {
         int heuresMinimumCumulees = calculerHeuresCours(listeDesActivites);
-        heuresCoursAtteint(calculerHeuresCours(listeDesActivites));
         heuresMinimumCumulees += calculerHeuresProjetDeRecherche(listeDesActivites);
-        heuresProjetDeRechercheAtteint(calculerHeuresProjetDeRecherche(listeDesActivites));
         heuresMinimumCumulees += calculerHeuresGroupeDeDiscussion(listeDesActivites);
-        heuresGroupeDeDiscussionAtteint(calculerHeuresGroupeDeDiscussion(listeDesActivites));
         return heuresMinimumCumulees;
     }
 
@@ -72,48 +70,41 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
                         inserrerErreurHeureJournalieres(activite) : heuresCours + activite.getHeures();
             }
         }
+        if(heuresCours < HEURES_DE_COURS_REQUISE){
+            formulaireSortant.ajouterErreur("Il manque " + (HEURES_DE_COURS_REQUISE - heuresCours) +
+                    " heure(s) de cours pour compléter le cycle.");
+        }
         return heuresCours;
     }
 
     public int calculerHeuresProjetDeRecherche(ArrayList<Activite> listeDesActivites){
-        int heuresCours = 0;
+        int heuresProjetRecherche = 0;
         for( Activite activite : listeDesActivites){
             if ( activite.getCategorie().equalsIgnoreCase("projet de recherche") ){
-                heuresCours = activite.getHeures() > HEURES_MAX_PAR_JOUR ?
-                        inserrerErreurHeureJournalieres(activite) : heuresCours + activite.getHeures();
+                heuresProjetRecherche = activite.getHeures() > HEURES_MAX_PAR_JOUR ?
+                        inserrerErreurHeureJournalieres(activite) : heuresProjetRecherche + activite.getHeures();
             }
         }
-        return heuresCours;
+        if(heuresProjetRecherche < HEURES_DE_PROJET_RECHERCHE_REQUISE){
+            formulaireSortant.ajouterErreur("Il manque " + (HEURES_DE_PROJET_RECHERCHE_REQUISE - heuresProjetRecherche) +
+                    " heure(s) de projet de recherche pour compléter le cycle.");
+        }
+        return heuresProjetRecherche;
 
     }
     public int calculerHeuresGroupeDeDiscussion(ArrayList<Activite> listeDesActivites){
-        int heuresCours = 0;
+        int heuresGroupeDeDiscussion = 0;
         for( Activite activite : listeDesActivites){
             if ( activite.getCategorie().equalsIgnoreCase("groupe de discussion") ){
-                heuresCours = activite.getHeures() > HEURES_MAX_PAR_JOUR ?
-                        inserrerErreurHeureJournalieres(activite) : heuresCours + activite.getHeures();
+                heuresGroupeDeDiscussion = activite.getHeures() > HEURES_MAX_PAR_JOUR ?
+                        inserrerErreurHeureJournalieres(activite) : heuresGroupeDeDiscussion + activite.getHeures();
             }
         }
-        return heuresCours;
-    }
-
-    private boolean heuresCoursAtteint(int nombreHeure){
-        if(nombreHeure < HEURES_DE_COURS_REQUISE){
-            formulaireSortant.ajouterErreur(ERREUR_HEURES_DE_COURS_BASSE);
+        if(heuresGroupeDeDiscussion < HEURES_DE_PROJET_RECHERCHE_REQUISE){
+            formulaireSortant.ajouterErreur("Il manque " + (HEURES_DE_PROJET_RECHERCHE_REQUISE - heuresGroupeDeDiscussion) +
+                    " heure(s) de groupe de discussion pour compléter le cycle.");
         }
-        return nombreHeure > HEURES_DE_COURS_REQUISE;
-    }
-    private boolean heuresProjetDeRechercheAtteint(int nombreHeure){
-        if(nombreHeure < HEURES_DE_PROJET_RECHERCHE_REQUISE){
-            formulaireSortant.ajouterErreur(ERREUR_HEURES_DE_PROJET_BASSE);
-        }
-        return nombreHeure > HEURES_DE_PROJET_RECHERCHE_REQUISE;
-    }
-    private boolean heuresGroupeDeDiscussionAtteint(int nombreHeure){
-        if(nombreHeure < HEURES_DE_GROUPE_DISCUSSION_REQUISE){
-            formulaireSortant.ajouterErreur(ERREUR_HEURES_DE_GROUPE_BASSE);
-        }
-        return nombreHeure > HEURES_DE_GROUPE_DISCUSSION_REQUISE;
+        return heuresGroupeDeDiscussion;
     }
 
     @Override
@@ -124,11 +115,10 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
 
     public void verifierHeuresMinimumGeologues (int heuresCumulees){
         if (heuresCumulees < HEURES_MINIMUM_POUR_LE_CYCLE) {
-            formulaireSortant.ajouterErreur("Un minimum de 55 heures de formation " +
-                    "est requis pour les géologues");
+            formulaireSortant.ajouterErreur("Il manque " + (HEURES_MINIMUM_POUR_LE_CYCLE - heuresCumulees) +
+                    " heures de formation continue pour compléter le cycle.");
         }
     }
-
     public static void validerNumeroPermisGeologues(VerificateurDeFormulaire verificateur) throws IOException {
         String numeroPermis = verificateur.formulaireEntrant.getNumeroDePermis();
         String nom = verificateur.formulaireEntrant.getNom();
@@ -144,7 +134,7 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
         }
         else if (numeroPermis.charAt(0) != nom.charAt(0) || numeroPermis.charAt(1) != prenom.charAt(0)) {
             verificateur.formulaireSortant.ajouterErreur("Les lettres du numéro de permis géologues invalide," +
-                                                         " ne correspondent pas aux initiales.");
+                    " ne correspondent pas aux initiales.");
             verificateur.formulaireSortant.ecrireLesResultatAuFichier(verificateur.cheminDuFichierSortant);
             GestionaireDeStatistiques.ajustementDesStatistiquesDeclarationInvalide(verificateur);
             verificateur.exitManager.terminate(0);

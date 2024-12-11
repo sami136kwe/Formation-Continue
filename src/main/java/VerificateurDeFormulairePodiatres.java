@@ -14,18 +14,21 @@ public class VerificateurDeFormulairePodiatres extends VerificateurDeFormulaire 
     private static final int HEURES_DE_GROUPE_DISCUSSION_REQUISE = 1;
     private static final int HEURES_MINIMUM_POUR_PODIATRES = 60;
 
-
     protected static final String ERREUR_HEURES_DE_COURS_BASSE = "Un minimum de 22 heures doivent être déclarées pour la catégorie : cours";
     protected static final String ERREUR_HEURES_DE_PROJET_BASSE = "Un minimum de 3 heures doivent être déclarées pour la catégorie : projet de recherche";
     protected static final String ERREUR_HEURES_DE_GROUPE_BASSE = "Un minimum d'une heure doit être déclarée pour la catégorie : groupe de discussion";
+    protected static final String ERREUR_HEURES_TOTAL_BASSE = "Un minimum de 60 heures doivent être déclarées pour le cycle";
+    protected static final String ERREUR_DATE_HORS_CYCLE = "Les activités doivent être effectuées entre le 1er juin 2021 et le 1er juin 2024.";
 
     ExitManager exitManager;
+
     public VerificateurDeFormulairePodiatres() {
         this.exitManager = new ExitManager();
     }
+
     @Override
     protected boolean validerLeCycle() throws IOException {
-        if (!cycleEstValide()){
+        if (!cycleEstValide()) {
             formulaireSortant.ajouterErreur("Le cycle " + formulaireEntrant.getCycle() + " n'est pas valide. Seul le" +
                     " cycle '2021-2024' est supporté.");
             finValidation(cheminDuFichierSortant);
@@ -48,6 +51,7 @@ public class VerificateurDeFormulairePodiatres extends VerificateurDeFormulaire 
         DATE_MINIMUM_ACCEPTE = LocalDate.of(2021, 6, 1);
         DATE_MAXIMUM_ACCEPTE = LocalDate.of(2024, 6, 1);
     }
+
     protected boolean estUneDateValide(Activite activite) {
         return (LocalDate.parse(activite.getDate()).isAfter(DATE_MINIMUM_ACCEPTE) &&
                 LocalDate.parse(activite.getDate()).isBefore(DATE_MAXIMUM_ACCEPTE));
@@ -55,72 +59,68 @@ public class VerificateurDeFormulairePodiatres extends VerificateurDeFormulaire 
 
     protected int CalculerHeuresAvecMinimum(ArrayList<Activite> listeDesActivites) {
         int heuresMinimumCumulees = calculerHeuresCours(listeDesActivites);
-        heuresCoursAtteint(calculerHeuresCours(listeDesActivites));
         heuresMinimumCumulees += calculerHeuresProjetDeRecherche(listeDesActivites);
-        heuresProjetDeRechercheAtteint(calculerHeuresProjetDeRecherche(listeDesActivites));
         heuresMinimumCumulees += calculerHeuresGroupeDeDiscussion(listeDesActivites);
-        heuresGroupeDeDiscussionAtteint(calculerHeuresGroupeDeDiscussion(listeDesActivites));
         return heuresMinimumCumulees;
     }
 
-    public int calculerHeuresCours(ArrayList<Activite> listeDesActivites){
+    public int calculerHeuresCours(ArrayList<Activite> listeDesActivites) {
         int heuresCours = 0;
-        for( Activite activite : listeDesActivites){
-            if ( activite.getCategorie().equalsIgnoreCase("cours") ){
+        for (Activite activite : listeDesActivites) {
+            if (activite.getCategorie().equalsIgnoreCase("cours")) {
                 heuresCours = activite.getHeures() > HEURES_MAX_PAR_JOUR ?
-                        inserrerErreurHeureJournalieres(activite) : heuresCours + activite.getHeures();
+                        inserrerErreurHeureJournalieres(activite) : heuresCours + activite.getHeures ();
             }
+        }
+        if (heuresCours < HEURES_DE_COURS_REQUISE) {
+            formulaireSortant.ajouterErreur("Il manque " + (HEURES_DE_COURS_REQUISE - heuresCours) +
+                    " heure(s) de cours pour compléter le cycle.");
         }
         return heuresCours;
     }
 
-    public int calculerHeuresProjetDeRecherche(ArrayList<Activite> listeDesActivites){
-        int heuresCours = 0;
-        for( Activite activite : listeDesActivites){
-            if ( activite.getCategorie().equalsIgnoreCase("projet de recherche") ){
-                heuresCours = activite.getHeures() > HEURES_MAX_PAR_JOUR ?
-                        inserrerErreurHeureJournalieres(activite) : heuresCours + activite.getHeures();
+    public int calculerHeuresProjetDeRecherche(ArrayList<Activite> listeDesActivites) {
+        int heuresProjetRecherche = 0;
+        for (Activite activite : listeDesActivites) {
+            if (activite.getCategorie().equalsIgnoreCase("projet de recherche")) {
+                heuresProjetRecherche = activite.getHeures() > HEURES_MAX_PAR_JOUR ?
+                        inserrerErreurHeureJournalieres(activite) : heuresProjetRecherche + activite.getHeures();
             }
         }
-        return heuresCours;
-
+        if (heuresProjetRecherche < HEURES_DE_PROJET_RECHERCHE_REQUISE) {
+            formulaireSortant.ajouterErreur("Il manque " + (HEURES_DE_PROJET_RECHERCHE_REQUISE - heuresProjetRecherche) +
+                    " heure(s) de projet de recherche pour compléter le cycle.");
+        }
+        return heuresProjetRecherche;
     }
-    public int calculerHeuresGroupeDeDiscussion(ArrayList<Activite> listeDesActivites){
-        int heuresCours = 0;
-        for( Activite activite : listeDesActivites){
-            if ( activite.getCategorie().equalsIgnoreCase("groupe de discussion") ){
-                heuresCours = activite.getHeures() > HEURES_MAX_PAR_JOUR ?
-                        inserrerErreurHeureJournalieres(activite) : heuresCours + activite.getHeures();
+
+    public int calculerHeuresGroupeDeDiscussion(ArrayList<Activite> listeDesActivites) {
+        int heuresGroupeDeDiscussion = 0;
+        for (Activite activite : listeDesActivites) {
+            if (activite.getCategorie().equalsIgnoreCase("groupe de discussion")) {
+                heuresGroupeDeDiscussion = activite.getHeures() > HEURES_MAX_PAR_JOUR ?
+                        inserrerErreurHeureJournalieres(activite) : heuresGroupeDeDiscussion + activite.getHeures();
             }
         }
-        return heuresCours;
-    }
-
-    private boolean heuresCoursAtteint(int nombreHeure){
-        if(nombreHeure < HEURES_DE_COURS_REQUISE){
-            formulaireSortant.ajouterErreur(ERREUR_HEURES_DE_COURS_BASSE);
+        if (heuresGroupeDeDiscussion < HEURES_DE_GROUPE_DISCUSSION_REQUISE) {
+            formulaireSortant.ajouterErreur("Il manque " + (HEURES_DE_GROUPE_DISCUSSION_REQUISE - heuresGroupeDeDiscussion) +
+                    " heure(s) de groupe de discussion pour compléter le cycle.");
         }
-        return nombreHeure > HEURES_DE_COURS_REQUISE;
-    }
-    private boolean heuresProjetDeRechercheAtteint(int nombreHeure){
-        if(nombreHeure < HEURES_DE_PROJET_RECHERCHE_REQUISE){
-            formulaireSortant.ajouterErreur(ERREUR_HEURES_DE_PROJET_BASSE);
-        }
-        return nombreHeure > HEURES_DE_PROJET_RECHERCHE_REQUISE;
-    }
-    private boolean heuresGroupeDeDiscussionAtteint(int nombreHeure){
-        if(nombreHeure < HEURES_DE_GROUPE_DISCUSSION_REQUISE){
-            formulaireSortant.ajouterErreur(ERREUR_HEURES_DE_GROUPE_BASSE);
-        }
-        return nombreHeure > HEURES_DE_GROUPE_DISCUSSION_REQUISE;
+        return heuresGroupeDeDiscussion;
     }
 
     @Override
-    public void verificationDesHeures(ArrayList<Activite> listeDesActivites){
+    public void verificationDesHeures(ArrayList<Activite> listeDesActivites) {
         heuresCumulees += CalculerHeuresAvecMinimum(listeDesActivites);
         verifierHeuresMinimumPodiatre(heuresCumulees);
     }
 
+    public void verifierHeuresMinimumPodiatre(int heuresCumulees) {
+        if (heuresCumulees < HEURES_MINIMUM_POUR_PODIATRES) {
+            formulaireSortant.ajouterErreur("Il manque " + (HEURES_MINIMUM_POUR_PODIATRES - heuresCumulees) +
+                    " heures de formation continue pour compléter le cycle.");
+        }
+    }
 
     public static void validerNumeroDePermisPodiatres(VerificateurDeFormulaire verificateur) throws IOException {
         String numeroPermis = verificateur.formulaireEntrant.getNumeroDePermis();
@@ -132,11 +132,4 @@ public class VerificateurDeFormulairePodiatres extends VerificateurDeFormulaire 
             verificateur.exitManager.terminate(0);
         }
     }
-    public void verifierHeuresMinimumPodiatre(int heuresCumulees) {
-        if (heuresCumulees < HEURES_MINIMUM_POUR_PODIATRES) {
-            formulaireSortant.ajouterErreur("Un minimum de " + HEURES_MINIMUM_POUR_PODIATRES +
-                    " heures de formation est requis pour les podiatres.");
-        }
-    }
 }
-

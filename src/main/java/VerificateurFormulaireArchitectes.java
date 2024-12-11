@@ -151,6 +151,7 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
         return heuresMinimumCumulees;
     }
 
+
     protected boolean heuresAvecMinimumAtteint(int nombreHeure){
         if(nombreHeure < HEURES_MINIMUM_POUR_LES_ACTIVITES){
             insererErreurHeuresMinimum(nombreHeure);
@@ -190,20 +191,44 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
 
         return heuresAvecMaximum;
     }
+    protected void verifierHeuresManquantesPourActivites(ArrayList<Activite> listeDesActivites) {
+        int heuresCours = calculerHeuresCours(listeDesActivites);
+        int heuresAtelier = calculerHeuresAtelier(listeDesActivites);
+        int heuresSeminaire = calculerHeuresSeminaire(listeDesActivites);
+        int heuresColloque = calculerHeuresColloque(listeDesActivites);
+        int heuresConference = calculerHeuresConference(listeDesActivites);
+//        int heuresLectureDirigee = calculerHeuresLectureDirigee(listeDesActivites); // Assurez-vous d'inclure cette ligne si nécessaire
+
+        // Calculer le total des heures pour toutes les catégories
+        int totalHeures = heuresCours + heuresAtelier + heuresSeminaire + heuresColloque + heuresConference;
+
+        // Vérification des heures manquantes pour le total
+        verifierHeuresManquantes(totalHeures);
+    }
+
+    private void verifierHeuresManquantes(int totalHeures) {
+        if (totalHeures < HEURES_MINIMUM_POUR_LES_ACTIVITES) {
+            int heuresManquantes = HEURES_MINIMUM_POUR_LES_ACTIVITES - totalHeures;
+            formulaireSortant.ajouterErreur("Il manque " + heuresManquantes + " heures au total pour atteindre le minimum requis de 17 heures pour les activités.");
+        }
+    }
 
     @Override
     public void verificationDesHeures(ArrayList<Activite> listeDesActivites) throws IOException {
         heuresCumulees += CalculerHeuresAvecMinimum(listeDesActivites);
-        heuresAvecMinimumAtteint(CalculerHeuresAvecMinimum(listeDesActivites));
         heuresCumulees += CalculelesHeuresAvecMaximum(listeDesActivites);
-        verifierHeuresMinimumArchitectes (heuresCumulees);
+
+        // Vérification des heures manquantes pour toutes les activités
+        verifierHeuresManquantesPourActivites(listeDesActivites);
+
+        // Vérification du minimum requis pour les architectes
+        verifierHeuresMinimumArchitectes(heuresCumulees);
     }
-
-    public void verifierHeuresMinimumArchitectes (int heuresCumulees){
+    public void verifierHeuresMinimumArchitectes(int heuresCumulees) {
         if (heuresCumulees < HEURES_MINIMUM_POUR_LE_CYCLE) {
-            formulaireSortant.ajouterErreur("Un minimum de 42 heures de formation est requis pour les architectes.");
+            int heuresManquantes = HEURES_MINIMUM_POUR_LE_CYCLE - heuresCumulees;
+            formulaireSortant.ajouterErreur("Il manque " + heuresManquantes + " heures de formation pour atteindre le minimum requis de 42 heures pour les architectes.");
         }
-
     }
     public static void PermisValideArchitectes(VerificateurDeFormulaire verificateur) throws IOException {
         String numeroDePermis = verificateur.formulaireEntrant.getNumeroDePermis();

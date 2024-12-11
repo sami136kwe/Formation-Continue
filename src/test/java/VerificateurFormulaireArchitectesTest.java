@@ -127,7 +127,7 @@ class VerificateurFormulaireArchitectesTest extends VerificateurFormulaireArchit
     @Test
     void testVerifierHeuresMinimumArchitectes() {
         verifierHeuresMinimumArchitectes(40);
-        verify(formulaireSortant).ajouterErreur("Un minimum de 42 heures de formation est requis pour les architectes.");
+        verify(formulaireSortant).ajouterErreur("Il manque 2 heures de formation pour atteindre le minimum requis de 42 heures pour les architectes.");
     }
 
     @Test
@@ -232,8 +232,11 @@ class VerificateurFormulaireArchitectesTest extends VerificateurFormulaireArchit
 
         verificationDesHeures(activites);
         assertEquals(35, heuresCumulees);
-        verify(formulaireSortant).ajouterErreur("Un minimum de 42 heures de formation est requis pour les architectes.");
+        verify(formulaireSortant).ajouterErreur("Il manque 7 heures au total pour atteindre le minimum requis de 17 heures pour les activités.");
+        verify(formulaireSortant).ajouterErreur("Il manque " + 7 + " heures de formation pour atteindre le minimum requis de 42 heures pour les architectes.");
+
     }
+
 
     @Test
     void testVerificationDesHeures_SansErreur() throws IOException {
