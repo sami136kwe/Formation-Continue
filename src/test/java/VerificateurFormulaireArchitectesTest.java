@@ -232,7 +232,7 @@ class VerificateurFormulaireArchitectesTest extends VerificateurFormulaireArchit
 
         verificationDesHeures(activites);
         assertEquals(35, heuresCumulees);
-        verify(formulaireSortant).ajouterErreur("Il manque " + 7 + " heures au total pour atteindre le minimum requis de 17 heures pour toutes les activités.");
+        verify(formulaireSortant).ajouterErreur("Il manque " + 7 + " heures au total pour atteindre le minimum requis de 17 heures pour la liste des 6 catégories(cours, atelier, séminaire, colloque, conférence, lecture dirigée)");
         verify(formulaireSortant).ajouterErreur("Il manque " + 7 + " heures de formation pour atteindre le minimum requis de 42 heures pour les architectes.");
 
     }

@@ -207,7 +207,7 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
     private void verifierHeuresManquantes(int totalHeures) {
         if (totalHeures < HEURES_MINIMUM_POUR_LES_ACTIVITES) {
             int heuresManquantes = HEURES_MINIMUM_POUR_LES_ACTIVITES - totalHeures;
-            formulaireSortant.ajouterErreur("Il manque " + heuresManquantes + " heures au total pour atteindre le minimum requis de 17 heures pour toutes les activités.");
+            formulaireSortant.ajouterErreur("Il manque " + heuresManquantes + " heures au total pour atteindre le minimum requis de 17 heures pour la liste des 6 catégories(cours, atelier, séminaire, colloque, conférence, lecture dirigée)");
         }
     }
 
