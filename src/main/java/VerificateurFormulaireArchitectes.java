@@ -197,19 +197,17 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
         int heuresSeminaire = calculerHeuresSeminaire(listeDesActivites);
         int heuresColloque = calculerHeuresColloque(listeDesActivites);
         int heuresConference = calculerHeuresConference(listeDesActivites);
-//        int heuresLectureDirigee = calculerHeuresLectureDirigee(listeDesActivites); // Assurez-vous d'inclure cette ligne si nécessaire
+        int heuresLectureDirigee = calculerHeuresLectureDirige(listeDesActivites);
 
-        // Calculer le total des heures pour toutes les catégories
-        int totalHeures = heuresCours + heuresAtelier + heuresSeminaire + heuresColloque + heuresConference;
+        int totalHeures = heuresCours + heuresAtelier + heuresSeminaire + heuresColloque + heuresConference + heuresLectureDirigee;
 
-        // Vérification des heures manquantes pour le total
         verifierHeuresManquantes(totalHeures);
     }
 
     private void verifierHeuresManquantes(int totalHeures) {
         if (totalHeures < HEURES_MINIMUM_POUR_LES_ACTIVITES) {
             int heuresManquantes = HEURES_MINIMUM_POUR_LES_ACTIVITES - totalHeures;
-            formulaireSortant.ajouterErreur("Il manque " + heuresManquantes + " heures au total pour atteindre le minimum requis de 17 heures pour les activités.");
+            formulaireSortant.ajouterErreur("Il manque " + heuresManquantes + " heures au total pour atteindre le minimum requis de 17 heures pour toutes les activités.");
         }
     }
 
@@ -218,10 +216,8 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
         heuresCumulees += CalculerHeuresAvecMinimum(listeDesActivites);
         heuresCumulees += CalculelesHeuresAvecMaximum(listeDesActivites);
 
-        // Vérification des heures manquantes pour toutes les activités
         verifierHeuresManquantesPourActivites(listeDesActivites);
 
-        // Vérification du minimum requis pour les architectes
         verifierHeuresMinimumArchitectes(heuresCumulees);
     }
     public void verifierHeuresMinimumArchitectes(int heuresCumulees) {

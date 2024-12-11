@@ -192,7 +192,7 @@ public abstract class VerificateurDeFormulaire {
         int heuresPresentation = 0;
         for( Activite activite : listeDesActivites){
             if ( activite.getCategorie().equalsIgnoreCase("présentation") ){
-                heuresPresentation += CalculerHeureAComptabiliser(activite) ;
+                heuresPresentation += Math.min(activite.getHeures(), HEURES_MAX_PAR_JOUR)  ;
             }
         }
         return heuresPresentation;
