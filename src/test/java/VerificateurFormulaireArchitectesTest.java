@@ -142,7 +142,7 @@ class VerificateurFormulaireArchitectesTest extends VerificateurFormulaireArchit
         activites.add(new Activite("Cours d'architecture", "cours", 22, "2023-06-15"));
         activites.add(new Activite("Projet de recherche", "projet de recherche", 5, "2023-06-16"));
         int heuresCumulees = CalculerHeuresAvecMinimum(activites);
-        assertEquals(20, heuresCumulees);
+        assertEquals(10, heuresCumulees);
     }
 
     @Test
@@ -231,9 +231,9 @@ class VerificateurFormulaireArchitectesTest extends VerificateurFormulaireArchit
         when(formulaireEntrant.getheuresTransferees()).thenReturn(5);
 
         verificationDesHeures(activites);
-        assertEquals(35, heuresCumulees);
+        assertEquals(25, heuresCumulees);
         verify(formulaireSortant).ajouterErreur("Il manque " + 7 + " heures au total pour atteindre le minimum requis de 17 heures pour la liste des 6 catégories(cours, atelier, séminaire, colloque, conférence, lecture dirigée)");
-        verify(formulaireSortant).ajouterErreur("Il manque " + 7 + " heures de formation pour atteindre le minimum requis de 42 heures pour les architectes.");
+        verify(formulaireSortant).ajouterErreur("Il manque " + 17 + " heures de formation pour atteindre le minimum requis de 42 heures pour les architectes.");
 
     }
 
@@ -241,9 +241,11 @@ class VerificateurFormulaireArchitectesTest extends VerificateurFormulaireArchit
     @Test
     void testVerificationDesHeures_SansErreur() throws IOException {
         ArrayList<Activite> activites = new ArrayList<>();
-        activites.add(new Activite("Cours", "cours", 20, "2023-06-15"));
-        activites.add(new Activite("Discussion", "groupe de discussion", 10, "2023-06-16"));
+        activites.add(new Activite("Cours", "cours", 20, "2023-06-14"));
+        activites.add(new Activite("Discussion", "groupe de discussion", 10, "2023-06-15"));
         activites.add(new Activite("Recherche", "projet de recherche", 15, "2023-06-17"));
+        activites.add(new Activite("Recherche", "projet de recherche", 15, "2023-06-16"));
+        activites.add(new Activite("Recherche", "projet de recherche", 3, "2023-06-19"));
         when(formulaireEntrant.getheuresTransferees()).thenReturn(5);
         verificationDesHeures(activites);
         assertTrue(heuresCumulees >= 42);

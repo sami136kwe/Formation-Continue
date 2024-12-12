@@ -140,18 +140,6 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
         return heuresReportees;
     }
 
-    protected int CalculerHeuresAvecMinimum(ArrayList<Activite> listeDesActivites) {
-        int heuresMinimumCumulees = calculerLesHeuresReportes(formulaireEntrant.getheuresTransferees());
-        heuresMinimumCumulees += calculerHeuresCours(listeDesActivites);
-        heuresMinimumCumulees += calculerHeuresAtelier(listeDesActivites);
-        heuresMinimumCumulees += calculerHeuresSeminaire(listeDesActivites);
-        heuresMinimumCumulees += calculerHeuresCours(listeDesActivites);
-        heuresMinimumCumulees += calculerHeuresAtelier(listeDesActivites);
-        heuresMinimumCumulees += calculerHeuresSeminaire(listeDesActivites);
-        return heuresMinimumCumulees;
-    }
-
-
     protected boolean heuresAvecMinimumAtteint(int nombreHeure){
         if(nombreHeure < HEURES_MINIMUM_POUR_LES_ACTIVITES){
             insererErreurHeuresMinimum(nombreHeure);
@@ -181,6 +169,20 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
         return Math.min(super.calculerHeuresRedactionProfessionnelle(listeDesActivites),
                 HEURES_MAXIMUM_REDACTION_PROFESSIONNELLE);
     }
+
+    protected int CalculerHeuresAvecMinimum(ArrayList<Activite> listeDesActivites) {
+        int heuresMinimumCumulees = 0;
+        heuresMinimumCumulees += calculerHeuresCours(listeDesActivites);
+        heuresMinimumCumulees += calculerHeuresAtelier(listeDesActivites);
+        heuresMinimumCumulees += calculerHeuresSeminaire(listeDesActivites);
+        heuresMinimumCumulees += calculerHeuresColloque(listeDesActivites);
+        heuresMinimumCumulees += calculerHeuresConference(listeDesActivites);
+        heuresMinimumCumulees += calculerHeuresLectureDirige(listeDesActivites);
+
+        return heuresMinimumCumulees;
+    }
+
+
 
     protected int CalculelesHeuresAvecMaximum(ArrayList<Activite> listeDesActivites){
         int heuresAvecMaximum = 0;
@@ -213,12 +215,23 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
 
     @Override
     public void verificationDesHeures(ArrayList<Activite> listeDesActivites) throws IOException {
-        heuresCumulees += CalculerHeuresAvecMinimum(listeDesActivites);
-        heuresCumulees += CalculelesHeuresAvecMaximum(listeDesActivites);
+        int heuresAvecMinimum = CalculerHeuresAvecMinimum(listeDesActivites);
+        int heuresAvecMaximum = CalculelesHeuresAvecMaximum(listeDesActivites);
+        int heuresTransferees = calculerLesHeuresReportes(formulaireEntrant.getheuresTransferees());
+
+
+        int heurestotal = heuresAvecMinimum + heuresAvecMaximum + heuresTransferees;
+
+        // Trace de débogage
+        System.out.println("Heures avec minimum : " + heuresAvecMinimum);
+        System.out.println("Heures avec maximum : " + heuresAvecMaximum);
+        System.out.println("Heures cumulées totales : " + heuresCumulees);
+
 
         verifierHeuresManquantesPourActivites(listeDesActivites);
 
-        verifierHeuresMinimumArchitectes(heuresCumulees);
+        // Vérifier les heures globales pour les architectes
+        verifierHeuresMinimumArchitectes(heurestotal);
     }
     public void verifierHeuresMinimumArchitectes(int heuresCumulees) {
         if (heuresCumulees < HEURES_MINIMUM_POUR_LE_CYCLE) {
