@@ -54,13 +54,20 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
                 LocalDate.parse(activite.getDate()).isBefore(DATE_MAXIMUM_ACCEPTE));
     }
 
+
     protected int CalculerHeuresAvecMinimum(ArrayList<Activite> listeDesActivites) {
         int heuresMinimumCumulees = calculerHeuresCours(listeDesActivites);
-        heuresCoursAtteint(calculerHeuresCours(listeDesActivites));
         heuresMinimumCumulees += calculerHeuresProjetDeRecherche(listeDesActivites);
-        heuresProjetDeRechercheAtteint(calculerHeuresProjetDeRecherche(listeDesActivites));
         heuresMinimumCumulees += calculerHeuresGroupeDeDiscussion(listeDesActivites);
-        heuresGroupeDeDiscussionAtteint(calculerHeuresGroupeDeDiscussion(listeDesActivites));
+
+        heuresMinimumCumulees += calculerHeuresRedactionProfessionnelle(listeDesActivites);
+        heuresMinimumCumulees += calculerHeuresSeminaire(listeDesActivites);
+        heuresMinimumCumulees += calculerHeuresAtelier(listeDesActivites);
+        heuresMinimumCumulees += calculerHeuresColloque(listeDesActivites);
+        heuresMinimumCumulees += calculerHeuresLectureDirige(listeDesActivites);
+        heuresMinimumCumulees += calculerHeuresConference(listeDesActivites);
+        heuresMinimumCumulees += calculerHeuresPresentation(listeDesActivites);
+
         return heuresMinimumCumulees;
     }
 
@@ -118,10 +125,9 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
     public void verifierHeuresMinimumGeologues (int heuresCumulees){
         if (heuresCumulees < HEURES_MINIMUM_POUR_LE_CYCLE) {
             formulaireSortant.ajouterErreur("Il manque " + (HEURES_MINIMUM_POUR_LE_CYCLE - heuresCumulees) +
-                                            " heures de formation continue pour compléter le cycle.");
+                    " heures de formation continue pour compléter le cycle.");
         }
     }
-
     public static void validerNumeroPermisGeologues(VerificateurDeFormulaire verificateur) throws IOException {
         String numeroPermis = verificateur.formulaireEntrant.getNumeroDePermis();
         String nom = verificateur.formulaireEntrant.getNom();
@@ -137,7 +143,7 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
         }
         else if (numeroPermis.charAt(0) != nom.charAt(0) || numeroPermis.charAt(1) != prenom.charAt(0)) {
             verificateur.formulaireSortant.ajouterErreur("Les lettres du numéro de permis géologues invalide," +
-                                                         " ne correspondent pas aux initiales.");
+                    " ne correspondent pas aux initiales.");
             verificateur.formulaireSortant.ecrireLesResultatAuFichier(verificateur.cheminDuFichierSortant);
             GestionaireDeStatistiques.ajustementDesStatistiquesDeclarationInvalide(verificateur);
             verificateur.exitManager.terminate(0);

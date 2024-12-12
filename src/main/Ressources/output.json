@@ -1,6 +1,7 @@
 {
   "complet": false,
   "erreurs": [
-    "Il manque 10 heures de formation continue pour compléter le cycle."
+    "La somme des heures pour le 2023-11-20 dépasse 10 heures pour Cours sur la déontologie . Seulement 10 heures seront comptabilisées.",
+    "L'activité Cours sur la déontologie a un nombre négatif d'heures Elle sera ignorée."
   ]
 }
