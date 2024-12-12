@@ -1,66 +1,69 @@
 {
-  "numero_de_permis": "94324-32",
-  "cycle": "2020-2025",
-  "heures_transferees_du_cycle_precedent": 2,
+  "numero_de_permis": "11111-12",
   "ordre": "psychologues",
+  "cycle": "2020-2025",
   "nom" : "Lyafy",
   "prenom" : "Mehdi",
   "sexe" : "2",
-
-  "activites": [
+  "activites": [{
+    "description": "Cours sur la déontologie",
+    "categorie": "cours",
+    "heures": 10,
+    "date": "2020-07-20"
+  },
     {
-      "description": "Atelier de test",
-      "categorie": "projet de recherche",
+      "description": "Cours sur la déontologie",
+      "categorie": "cours",
       "heures": 10,
-      "date": "2024-02-22"
+      "date": "2021-11-20"
     },
     {
-      "description": "Atelier de test",
-      "categorie": "projet de recherche",
-      "heures": 10,
-      "date": "2024-02-25"
+      "description": "Cours sur la déontologie",
+      "categorie": "cours",
+      "heures": 5,
+      "date": "2023-11-20"
     },
     {
-      "description": "Atelier de test",
-      "categorie": "projet de recherche",
+      "description": "conférence sur l'architecture contemporaine",
+      "categorie": "conférence",
       "heures": 10,
-      "date": "2024-02-23"
+      "date": "2020-04-01"
     },
     {
-      "description": "Atelier de test",
-      "categorie": "projet de recherche",
-      "heures": 10,
-      "date": "2024-02-18"
+      "description": "conférence sur l'architecture contemporaine",
+      "categorie": "conférence",
+      "heures": 5,
+      "date": "2022-04-01"
     },
     {
-      "description": "Séminaire sur l'architecture contemporaine",
-      "categorie": "groupe de discussion",
+      "description": "Migration de système orienté objet",
+      "categorie": "conférence",
       "heures": 10,
-      "date": "2024-02-21"
+      "date": "2023-01-01"
     },
     {
       "description": "Rédaction pour le magazine Architecture moderne",
-      "categorie": "cours",
+      "categorie": "rédaction professionnelle",
       "heures": 10,
-      "date": "2024-03-22"
+      "date": "2021-01-01"
     },
     {
-      "description": "Participation à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
-      "categorie": "cours",
+      "description": "Migration de système orienté objet ",
+      "categorie": "projet de recherche",
       "heures": 10,
-      "date": "2024-04-01"
+      "date": "2024-01-01"
     },
     {
-      "description": "Participation à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
-      "categorie": "cours",
+      "description": "Rédaction pour le magazine Architecture moderne",
+      "categorie": "rédaction professionnelle",
       "heures": 10,
-      "date": "2024-04-06"
+      "date": "2022-01-01"
     },
     {
-      "description": "Visite d'établissements architecturaux",
-      "categorie": "atelier",
+      "description": "Rédaction pour le magazine Architecture moderne",
+      "categorie": "rédaction professionnelle",
       "heures": 10,
-      "date": "2024-02-02"
+      "date": "2022-02-01"
     }
   ]
 }

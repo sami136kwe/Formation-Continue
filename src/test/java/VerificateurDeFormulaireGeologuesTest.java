@@ -104,15 +104,14 @@ class VerificateurDeFormulaireGeologuesTest extends VerificateurDeFormulaireGeol
         ArrayList<Activite> activites = new ArrayList<>();
         activites.add(new Activite("Cours de Géologie", "cours", 2, "2021-06-15"));
         verificationDesHeures(activites);
-        verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_COURS_BASSE);
+        verify(formulaireSortant).ajouterErreur("Il manque 20 heure(s) de cours pour compléter le cycle.");
     }
 
     @Test
     void testHeuresProjetDeRechercheAtteint() {
         ArrayList<Activite> activites = new ArrayList<>();
         activites.add(new Activite("Projet de Recherche", "projet de recherche", 2, "2021-06-15"));
-        verificationDesHeures(activites);
-        verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_PROJET_BASSE);
+        verificationDesHeures(activites);verify(formulaireSortant).ajouterErreur("Il manque 1 heure(s) de projet de recherche pour compléter le cycle.");
     }
 
     @Test
@@ -120,13 +119,13 @@ class VerificateurDeFormulaireGeologuesTest extends VerificateurDeFormulaireGeol
         ArrayList<Activite> activites = new ArrayList<>();
         activites.add(new Activite("Groupe de Discussion", "groupe de discussion", 0, "2021-06-15"));
         verificationDesHeures(activites);
-        verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_GROUPE_BASSE);
+        verify(formulaireSortant).ajouterErreur("Il manque 3 heure(s) de groupe de discussion pour compléter le cycle.");
     }
 
     @Test
     void testVerifierHeuresMinimumGeologues() {
         verifierHeuresMinimumGeologues(54);
-        verify(formulaireSortant).ajouterErreur("Un minimum de 55 heures de formation est requis pour les géologues");
+        verify(formulaireSortant).ajouterErreur("Il manque 1 heures de formation continue pour compléter le cycle.");
     }
 
     @Test
@@ -166,13 +165,15 @@ class VerificateurDeFormulaireGeologuesTest extends VerificateurDeFormulaireGeol
         activites.add(new Activite("Cours de Géologie", "cours", 20, "2021-06-15"));
         activites.add(new Activite("Projet de Recherche", "projet de recherche", 2, "2021-06-16"));
         activites.add(new Activite("Groupe de Discussion", "groupe de discussion", 0, "2021-06-17"));
+
         int heuresCumulees = CalculerHeuresAvecMinimum(activites);
         assertEquals(12, heuresCumulees);
-        verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_COURS_BASSE);
-        verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_PROJET_BASSE);
-        verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_GROUPE_BASSE);
-    }
 
+        // Vérifiez les erreurs ajoutées
+        verify(formulaireSortant).ajouterErreur("L'activité Cours de Géologie dépasse la limite de 10 heures");
+        verify(formulaireSortant).ajouterErreur("Il manque 1 heure(s) de projet de recherche pour compléter le cycle.");
+        verify(formulaireSortant).ajouterErreur("Il manque " + 3 + " heure(s) de groupe de discussion pour compléter le cycle.");
+    }
 
     @Test
     void testValiderNumeroPermisGeologuesValide() throws IOException {

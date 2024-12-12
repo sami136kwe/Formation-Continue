@@ -192,7 +192,7 @@ public abstract class VerificateurDeFormulaire {
         int heuresPresentation = 0;
         for( Activite activite : listeDesActivites){
             if ( activite.getCategorie().equalsIgnoreCase("présentation") ){
-                heuresPresentation += CalculerHeureAComptabiliser(activite) ;
+                heuresPresentation += Math.min(activite.getHeures(), HEURES_MAX_PAR_JOUR)  ;
             }
         }
         return heuresPresentation;
@@ -369,17 +369,20 @@ public abstract class VerificateurDeFormulaire {
 
         for (Activite activite : activites) {
             String date = activite.getDate();
-            String description = activite.getDescription();
             int heures = activite.getHeures();
 
             heuresParJour.put(date, heuresParJour.getOrDefault(date, 0) + heures);
 
             if (heuresParJour.get(date) > HEURES_MAX_PAR_JOUR) {
-                heuresParJour.get(date);
-                heuresParJour.put(date, HEURES_MAX_PAR_JOUR); // Limite les heures à 10 pour ce jour
-                formulaireSortant.ajouterErreur("La somme des heures pour le " + date + " dépasse 10 heures pour " + description + " . Seulement 10 heures seront comptabilisées.");
+                mettreAJourHeuresActivite(activite, heuresParJour.get(date));
             }
         }
+    }
+
+    private void mettreAJourHeuresActivite(Activite activite, int heuresTotales) {
+        int heuresDepassees = heuresTotales - HEURES_MAX_PAR_JOUR;
+        activite.setHeures(activite.getHeures() - heuresDepassees);
+        formulaireSortant.ajouterErreur("La somme des heures pour le " + activite.getDate() + " dépasse 10 heures pour " + activite.getDescription() + " . Seulement 10 heures seront comptabilisées.");
     }
     /**
      * @param fichierDeSortie

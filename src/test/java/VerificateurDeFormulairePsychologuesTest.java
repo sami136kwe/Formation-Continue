@@ -140,7 +140,7 @@ class VerificateurDeFormulairePsychologuesTest extends VerificateurDeFormulaireP
     @Test
     void testVerifierHeuresMinimumPsychologues() {
         verifierHeuresMinimumPsychologues(80);
-        verify(formulaireSortant).ajouterErreur("Un minimum de 90 heures de formation est requis pour les psychologues");
+        verify(formulaireSortant).ajouterErreur("Il manque 10 heures de formation continue pour compléter le cycle.");
     }
 
     @Test

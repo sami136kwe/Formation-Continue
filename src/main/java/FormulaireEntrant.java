@@ -47,6 +47,10 @@ class Activite{
     public String getCategorie(){
         return categorie;
     }
+
+    public void setHeures(int heures) {
+        this.heures = heures;
+    }
 }
 
 /**

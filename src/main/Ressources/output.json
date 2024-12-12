@@ -1,7 +1,6 @@
 {
   "complet": false,
   "erreurs": [
-    "Un minimum de 25 heures doivent être déclarées pour la catégorie : cours",
-    "Un minimum de 90 heures de formation est requis pour les psychologues"
+    "Il manque 10 heures de formation continue pour compléter le cycle."
   ]
 }

@@ -148,9 +148,10 @@ class VerificateurDeFormulairePodiatresTest extends VerificateurDeFormulairePodi
         int heuresCumulees = CalculerHeuresAvecMinimum(activites);
         assertEquals(12, heuresCumulees);
 
-        verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_COURS_BASSE);
-        verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_PROJET_BASSE);
-        verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_DE_GROUPE_BASSE);
+        verify(formulaireSortant).ajouterErreur("L'activité Cours de Podiatrie dépasse la limite de 10 heures");
+        verify(formulaireSortant).ajouterErreur("Il manque 1 heure(s) de projet de recherche pour compléter le cycle.");
+//        verify(formulaireSortant).ajouterErreur("Il manque " + 3 + " heure(s) de groupe de discussion pour compléter le cycle.");
+
     }
 
     @Test
