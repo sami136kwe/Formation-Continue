@@ -54,7 +54,7 @@ class FormulaireEntrantTest {
     void testFormulaireEntrantInitialization() {
         assertEquals("A1239", formulaireEntrant.getNumeroDePermis());
         assertEquals("2018-2020", formulaireEntrant.getCycle());
-        assertEquals(0, formulaireEntrant.getheuresTransferees());
+        assertEquals(2, formulaireEntrant.getheuresTransferees());
         assertEquals(5, formulaireEntrant.getNombreDactivites());
         assertEquals("architectes", formulaireEntrant.getOrdre());
         assertEquals("Lyafy", formulaireEntrant.getNom());
