@@ -111,11 +111,15 @@ public class FormulaireEntrant{
         this.nom = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "nom");
         this.prenom = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "prenom");
         this.sexe = Integer.parseInt(LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "sexe"));
-        this.heuresTransferees = Integer.parseInt(LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "heures_transferees_du_cycle_precedent"));
+        this.heuresTransferees = ordre.equalsIgnoreCase("architectes") && formulaireEntrant.containsKey("heures_transferees_du_cycle_precedent")
+                ? Integer.parseInt(LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "heures_transferees_du_cycle_precedent"))
+                : 0;
 
         if (!ordre.equalsIgnoreCase("architectes") && formulaireEntrant.containsKey("heures_transferees_du_cycle_precedent")) {
             throw new IllegalArgumentException("Le champ 'heures_transferees_du_cycle_precedent' n'est valide que pour les architectes.");
         }
+
+
 
         initializeActivites(formulaireEntrant);
     }

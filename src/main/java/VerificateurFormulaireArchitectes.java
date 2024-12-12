@@ -131,13 +131,14 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
     }
 
     protected int calculerLesHeuresReportes(int heuresTransferes) {
-        int heuresReportees = Math.min(heuresTransferes, 7);
-        heuresReportees = Math.max(heuresReportees, 0);
-        if ((heuresTransferes < 0) || (heuresTransferes > 7)) {
+        if (heuresTransferes < 0) {
             insererErreurHeuresReportees(heuresTransferes);
-            heuresReportees = 0;
+            return 0;
         }
-        return heuresReportees;
+        if (heuresTransferes > 7) {
+            insererErreurHeuresReportees(heuresTransferes);
+        }
+        return Math.min(heuresTransferes, 7);
     }
 
     protected boolean heuresAvecMinimumAtteint(int nombreHeure){
@@ -225,7 +226,6 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
         // Trace de débogage
         System.out.println("Heures avec minimum : " + heuresAvecMinimum);
         System.out.println("Heures avec maximum : " + heuresAvecMaximum);
-        System.out.println("Heures transférées : " + heuresTransferees);
         System.out.println("Heures cumulées totales : " + heuresCumulees);
 
 
