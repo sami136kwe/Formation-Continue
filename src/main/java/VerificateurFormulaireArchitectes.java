@@ -218,19 +218,8 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
         int heuresAvecMinimum = CalculerHeuresAvecMinimum(listeDesActivites);
         int heuresAvecMaximum = CalculelesHeuresAvecMaximum(listeDesActivites);
         int heuresTransferees = calculerLesHeuresReportes(formulaireEntrant.getheuresTransferees());
-
-
         heuresCumulees = heuresAvecMinimum + heuresAvecMaximum + heuresTransferees;
-
-        // Trace de débogage
-        System.out.println("Heures avec minimum : " + heuresAvecMinimum);
-        System.out.println("Heures avec maximum : " + heuresAvecMaximum);
-        System.out.println("Heures cumulées totales : " + heuresCumulees);
-
-
         verifierHeuresManquantesPourActivites(listeDesActivites);
-
-        // Vérifier les heures globales pour les architectes
         verifierHeuresMinimumArchitectes(heuresCumulees);
     }
     public void verifierHeuresMinimumArchitectes(int heuresCumulees) {
