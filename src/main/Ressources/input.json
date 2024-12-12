@@ -1,70 +1,53 @@
 {
-  "numero_de_permis": "A1234",
+  "numero_de_permis": "A9901",
   "ordre": "architectes",
-  "cycle": "2023-2025",
+  "cycle": "2018-2020",
+  "heures_transferees_du_cycle_precedent": 6,
   "nom" : "Lyafy",
   "prenom" : "Mehdi",
   "sexe" : "2",
-  "activites": [
-    {
+
+  "activites": [{
     "description": "Cours sur la déontologie",
-    "categorie": "cours",
-    "heures": 10,
-    "date": "2024-07-20"
+    "categorie": "présentation",
+    "heures": 38,
+    "date": "2019-03-21"
   },
     {
-      "description": "Cours sur la déontologie",
-      "categorie": "cours",
-      "heures": 10,
-      "date": "2023-11-20"
-    },
-    {
-      "description": "Cours sur la déontologie",
-      "categorie": "cours",
+      "description": "Séminaire sur l'architecture contemporaine",
+      "categorie": "séminaire",
       "heures": 5,
-      "date": "2023-11-20"
-    },
-    {
-      "description": "conférence sur l'architecture contemporaine",
-      "categorie": "conférence",
-      "heures": 10,
-      "date": "2024-04-01"
-    },
-    {
-      "description": "conférence sur l'architecture contemporaine",
-      "categorie": "conférence",
-      "heures": 5,
-      "date": "2023-07-01"
-    },
-    {
-      "description": "Migration de système orienté objet",
-      "categorie": "conférence",
-      "heures": 10,
-      "date": "2023-12-01"
+      "date": "2018-09-07"
     },
     {
       "description": "Rédaction pour le magazine Architecture moderne",
       "categorie": "rédaction professionnelle",
-      "heures": 10,
-      "date": "2023-11-01"
+      "heures": 2,
+      "date": "2019-03-22"
     },
     {
-      "description": "Migration de système orienté objet ",
+      "description": "Participation à un groupe de discussion",
+      "categorie": "groupe de discussion",
+      "heures": 1,
+      "date": "2019-07-01"
+    },
+    {
+      "description": "Analyse statistique du modèle numerique de données",
       "categorie": "projet de recherche",
-      "heures": 10,
-      "date": "2024-01-01"
+      "heures": 1,
+      "date": "2018-04-01"
     },
     {
-      "description": "Rédaction pour le magazine Architecture moderne",
-      "categorie": "rédaction professionnelle",
+      "description": "Séminaire sur l'architecture contemporaine",
+      "categorie": "séminaire",
       "heures": 10,
-      "date": "2025-01-01"
+      "date": "2019-03-31"
     },
     {
-      "description": "Rédaction pour le magazine Architecture moderne",
-      "categorie": "rédaction professionnelle",
-      "heures": 10,
-      "date": "2024-02-01"
+      "description": "Lectures scientifiques",
+      "categorie": "lecture dirigée",
+      "heures": 2,
+      "date": "2018-07-02"
     }
   ]
 }

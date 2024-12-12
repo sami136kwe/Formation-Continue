@@ -1,7 +1,8 @@
 {
   "complet": false,
   "erreurs": [
-    "La somme des heures pour le 2023-11-20 dépasse 10 heures pour Cours sur la déontologie . Seulement 10 heures seront comptabilisées.",
-    "L'activité Cours sur la déontologie a un nombre négatif d'heures Elle sera ignorée."
+    "L'activité Analyse statistique du modèle numerique de données n'est pas incluse dans le cycle courrant.  Elle sera ignorée.",
+    "La somme des heures pour le 2019-03-21 dépasse 10 heures pour Cours sur la déontologie . Seulement 10 heures seront comptabilisées.",
+    "Il manque 6 heures de formation pour atteindre le minimum requis de 42 heures pour les architectes."
   ]
 }

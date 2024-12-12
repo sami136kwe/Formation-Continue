@@ -225,6 +225,7 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
         // Trace de débogage
         System.out.println("Heures avec minimum : " + heuresAvecMinimum);
         System.out.println("Heures avec maximum : " + heuresAvecMaximum);
+        System.out.println("Heures transférées : " + heuresTransferees);
         System.out.println("Heures cumulées totales : " + heuresCumulees);
 
 
