@@ -107,7 +107,7 @@ public class FormulaireEntrant{
         this.cycle = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "cycle");
         this.nombreDactivites = LecteurDeFichierEntreeJSON.getNombreActivite(formulaireEntrant);
         this.activites = new ArrayList<>(nombreDactivites);
-        this.ordre = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "ordre");
+        this.ordre = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "ordre").toLowerCase();
         this.nom = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "nom");
         this.prenom = LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "prenom");
         this.sexe = Integer.parseInt(LecteurDeFichierEntreeJSON.getAttributEntree(formulaireEntrant, "sexe"));
