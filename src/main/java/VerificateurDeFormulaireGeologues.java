@@ -109,8 +109,8 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
                         inserrerErreurHeureJournalieres(activite) : heuresGroupeDeDiscussion + activite.getHeures();
             }
         }
-        if(heuresGroupeDeDiscussion < HEURES_DE_PROJET_RECHERCHE_REQUISE){
-            formulaireSortant.ajouterErreur("Il manque " + (HEURES_DE_PROJET_RECHERCHE_REQUISE - heuresGroupeDeDiscussion) +
+        if(heuresGroupeDeDiscussion < HEURES_DE_GROUPE_DISCUSSION_REQUISE ){
+            formulaireSortant.ajouterErreur("Il manque " + (HEURES_DE_GROUPE_DISCUSSION_REQUISE - heuresGroupeDeDiscussion) +
                     " heure(s) de groupe de discussion pour compléter le cycle.");
         }
         return heuresGroupeDeDiscussion;
