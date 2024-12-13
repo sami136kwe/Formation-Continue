@@ -236,6 +236,8 @@ public abstract class VerificateurDeFormulaire {
     }
 
 
+
+
     /**
      * @param activite
      * @return
@@ -299,11 +301,29 @@ public abstract class VerificateurDeFormulaire {
         }
         return Utilitaire.comparerStringEtTableau(activite.getCategorie(), LISTE_DES_ACTIVITEES_ACCEPTEES);
     }
+    protected boolean validerDescriptionActivite(Activite activite) {
+        if (activite.getDescription().length() < 21) {
+            formulaireSortant.ajouterErreur("La description de l'activité '" + activite.getDescription() +
+                    "' contient moins de 21 caractères. Elle sera ignorée.");
+            return false;
+        }
+        return true;
+    }
 
+    protected ArrayList<Activite> validerToutesLesDescriptionsDesActivites(ArrayList<Activite> toutesLesActivite) {
+        ArrayList<Activite> activitesValides = new ArrayList<>();
+        for (Activite activite : toutesLesActivite) {
+            if (validerDescriptionActivite(activite)) {
+                activitesValides.add(activite);
+            }
+        }
+        return activitesValides;
+    }
     protected ArrayList<Activite> creerListeDActivitesValides() throws IOException {
         ArrayList<Activite> listeActivite = validerToutesLesCategoriesDesActivites(formulaireEntrant.getAllActivite());
-        listeActivite = validerToutesLesDatesDesActivites(listeActivite); // Mettre à jour la liste après chaque étape
-        listeActivite = validerToutesLesHeuresDesActivites(listeActivite); // Une seule validation des heures
+        listeActivite = validerToutesLesDatesDesActivites(listeActivite);
+        listeActivite = validerToutesLesHeuresDesActivites(listeActivite);
+        listeActivite = validerToutesLesDescriptionsDesActivites(listeActivite); // Nouvelle validation
         return listeActivite;
     }
 
