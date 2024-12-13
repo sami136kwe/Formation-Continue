@@ -303,12 +303,16 @@ public abstract class VerificateurDeFormulaire {
     }
     protected boolean validerDescriptionActivite(Activite activite) {
         if (activite.getDescription().length() < 21) {
-            formulaireSortant.ajouterErreur("La description de l'activité '" + activite.getDescription() +
-                    "' contient moins de 21 caractères. Elle sera ignorée.");
+            String erreur = "La description de l'activité '" + activite.getDescription() +
+                    "' contient moins de 21 caractères. Elle sera ignorée.";
+            if (!formulaireSortant.contientErreur(erreur)) { // Éviter la duplication
+                formulaireSortant.ajouterErreur(erreur);
+            }
             return false;
         }
         return true;
     }
+
 
     protected ArrayList<Activite> validerToutesLesDescriptionsDesActivites(ArrayList<Activite> toutesLesActivite) {
         ArrayList<Activite> activitesValides = new ArrayList<>();
@@ -320,12 +324,16 @@ public abstract class VerificateurDeFormulaire {
         return activitesValides;
     }
     protected ArrayList<Activite> creerListeDActivitesValides() throws IOException {
-        ArrayList<Activite> listeActivite = validerToutesLesCategoriesDesActivites(formulaireEntrant.getAllActivite());
+        ArrayList<Activite> listeActivite = formulaireEntrant.getAllActivite();
+
+        listeActivite = validerToutesLesCategoriesDesActivites(listeActivite);
         listeActivite = validerToutesLesDatesDesActivites(listeActivite);
         listeActivite = validerToutesLesHeuresDesActivites(listeActivite);
-        listeActivite = validerToutesLesDescriptionsDesActivites(listeActivite); // Nouvelle validation
+        listeActivite = validerToutesLesDescriptionsDesActivites(listeActivite);
+
         return listeActivite;
     }
+
 
     public void verifierSexe() throws IOException {
         int sexe = formulaireEntrant.getSexe();
