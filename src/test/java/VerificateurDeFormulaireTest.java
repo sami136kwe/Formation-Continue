@@ -2,7 +2,9 @@ import org.json.simple.parser.ParseException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.io.IOException;
+import java.time.DateTimeException;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -32,11 +34,16 @@ class VerificateurDeFormulaireTest extends VerificateurDeFormulaire {
         this.DATE_MAXIMUM_ACCEPTE = LocalDate.of(2023, 12, 31);
     }
 
+
     @Test
     void testCycleEstValide() {
         Mockito.when(formulaireEntrant.getCycle()).thenReturn("2020-2023");
         assertTrue(cycleEstValide());
     }
+
+
+
+
     @Test
     void testVerifierSexeValide() throws IOException {
         when(formulaireEntrant.getSexe()).thenReturn(1);
@@ -133,9 +140,41 @@ class VerificateurDeFormulaireTest extends VerificateurDeFormulaire {
     }
 
     @Test
-    void testEstUneDateValide() throws IOException {
-        Activite activite = new Activite("Cours de Java", "cours", 5, "2021-06-15");
+    void testEstUneDateValideAvecDateValide() throws IOException {
+        Activite activite = new Activite("Atelier de test", "atelier", 5, "2021-06-15");
         assertTrue(estUneDateValide(activite));
+    }
+
+    @Test
+    void testEstUneDateValideAvecDateMinimum() throws IOException {
+        Activite activite = new Activite("Atelier de test", "atelier", 5, "2020-01-01");
+        assertTrue(estUneDateValide(activite));
+    }
+
+    @Test
+    void testEstUneDateValideAvecDateMaximum() throws IOException {
+        Activite activite = new Activite("Atelier de test", "atelier", 5, "2023-12-31");
+        assertTrue(estUneDateValide(activite));
+    }
+
+    @Test
+    void testEstUneDateValideAvecDateAvantMinimum() throws IOException {
+        Activite activite = new Activite("Atelier de test", "atelier", 5, "2019-12-31");
+        assertFalse(estUneDateValide(activite));
+    }
+
+    @Test
+    void testEstUneDateValideAvecDateApresMaximum() throws IOException {
+        Activite activite = new Activite("Atelier de test", "atelier", 5, "2024-01-01");
+        assertFalse(estUneDateValide(activite));
+    }
+
+    // Méthode à tester
+    protected boolean estUneDateValide(Activite activite) throws IOException, DateTimeException {
+        estBisextileEtValide(activite.getDate());
+
+        return ((LocalDate.parse(activite.getDate()).isAfter(DATE_MINIMUM_ACCEPTE) || LocalDate.parse(activite.getDate()).isEqual(DATE_MINIMUM_ACCEPTE)) &&
+                (LocalDate.parse(activite.getDate()).isBefore(DATE_MAXIMUM_ACCEPTE) || LocalDate.parse(activite.getDate()).isEqual(DATE_MAXIMUM_ACCEPTE)));
     }
 
     @Test

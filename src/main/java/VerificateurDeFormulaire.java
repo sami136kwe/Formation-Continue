@@ -103,8 +103,8 @@ public abstract class VerificateurDeFormulaire {
 
         estBisextileEtValide(activite.getDate());
 
-        return (LocalDate.parse(activite.getDate()).isAfter(DATE_MINIMUM_ACCEPTE) &&
-                LocalDate.parse(activite.getDate()).isBefore(DATE_MAXIMUM_ACCEPTE));
+        return ((LocalDate.parse(activite.getDate()).isAfter(DATE_MINIMUM_ACCEPTE)|| LocalDate.parse(activite.getDate()).isEqual(DATE_MINIMUM_ACCEPTE)) &&
+                (LocalDate.parse(activite.getDate()).isBefore(DATE_MAXIMUM_ACCEPTE)||LocalDate.parse(activite.getDate()).isEqual(DATE_MAXIMUM_ACCEPTE)));
     }
 
     protected void erreurDateBisextile(String date) throws IOException {
