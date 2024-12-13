@@ -108,6 +108,13 @@ class VerificateurDeFormulaireTest extends VerificateurDeFormulaire {
         validerPrenom();
         verify(formulaireSortant, never()).ajouterErreur(anyString());
     }
+    @Test
+    void testValiderPrenomAvecCaractereSpecial() throws IOException {
+        when(formulaireEntrant.getPrenom()).thenReturn("Jean-Paul");
+        validerPrenom();
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
+    }
+
 
     @Test
     void testValiderPrenomInvalide() throws IOException {
@@ -262,6 +269,40 @@ class VerificateurDeFormulaireTest extends VerificateurDeFormulaire {
         assertEquals(2, resultats.size());
     }
     @Test
+    void testValiderToutesLesHeuresDesActivitesAvecListeVide() throws IOException {
+        ArrayList<Activite> activites = new ArrayList<>();
+        ArrayList<Activite> resultat = validerToutesLesHeuresDesActivites(activites);
+        assertTrue(resultat.isEmpty());
+    }
+    @Test
+    void testValiderToutesLesHeuresDesActivitesAvecHeuresInvalides() throws IOException {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Cours Java", "cours", -5, "2021-06-15")); // Heures invalides
+        activites.add(new Activite("Atelier Python", "atelier", 0, "2021-06-16")); // Heures invalides
+        activites.add(new Activite("Séminaire Spring", "séminaire", 8, "2021-06-17")); // Heures valides
+
+        ArrayList<Activite> resultat = validerToutesLesHeuresDesActivites(activites);
+
+        assertEquals(3, resultat.size());
+        assertEquals("Cours Java", resultat.get(0).getDescription());
+    }
+    @Test
+    void testValiderToutesLesHeuresDesActivitesAvecMix() throws IOException {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Cours Java", "cours", 5, "2021-06-15")); // Valide
+        activites.add(new Activite("Atelier Python", "atelier", -10, "2021-06-16")); // Invalide
+        activites.add(new Activite("Séminaire Spring", "séminaire", 8, "2021-06-17")); // Valide
+
+        ArrayList<Activite> resultat = validerToutesLesHeuresDesActivites(activites);
+
+        assertEquals(3, resultat.size());
+        assertTrue(resultat.stream().anyMatch(a -> a.getDescription().equals("Cours Java")));
+        assertTrue(resultat.stream().anyMatch(a -> a.getDescription().equals("Séminaire Spring")));
+    }
+
+
+
+    @Test
     void testCalculerHeuresAtelier() {
         ArrayList<Activite> activites = new ArrayList<>();
         activites.add(new Activite("Atelier 1", "atelier", 5, "2021-06-15"));
@@ -362,13 +403,41 @@ class VerificateurDeFormulaireTest extends VerificateurDeFormulaire {
         assertEquals(5, CalculerHeureAComptabiliser(activite));
     }
     @Test
+    void testValiderDescriptionActiviteValide() {
+        Activite activite = new Activite("Une description assez longue", "atelier", 5, "2021-06-15");
+        assertTrue(validerDescriptionActivite(activite));
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
+    }
+
+    @Test
+    void testValiderDescriptionActiviteInvalide() {
+        Activite activite = new Activite("Trop court", "atelier", 5, "2021-06-15");
+        assertFalse(validerDescriptionActivite(activite));
+        verify(formulaireSortant).ajouterErreur("La description de l'activité 'Trop court' contient moins de 21 caractères. Elle sera ignorée.");
+    }
+    @Test
+    void testValiderToutesLesDescriptionsDesActivites() {
+        ArrayList<Activite> activites = new ArrayList<>();
+        activites.add(new Activite("Une description valide", "atelier", 5, "2021-06-15"));
+        activites.add(new Activite("Trop court", "atelier", 5, "2021-06-15"));
+        activites.add(new Activite("Description suffisante aussi", "cours", 5, "2021-06-15"));
+
+        ArrayList<Activite> resultats = validerToutesLesDescriptionsDesActivites(activites);
+
+        assertEquals(2, resultats.size());
+        assertTrue(resultats.stream().anyMatch(a -> a.getDescription().equals("Une description valide")));
+        assertTrue(resultats.stream().anyMatch(a -> a.getDescription().equals("Description suffisante aussi")));
+    }
+
+
+    @Test
     void testCreerListeDActivitesValides() throws IOException {
         ArrayList<Activite> activites = new ArrayList<>();
-        activites.add(new Activite("Cours de Java", "cours", 5, "2021-06-15"));
-        activites.add(new Activite("Atelier de test", "atelier", 8, "2021-06-16"));
-        activites.add(new Activite("Séminaire invalide", "inconnu", 3, "2021-06-17"));
-        activites.add(new Activite("Cours invalide", "cours", -5, "2021-06-18"));
-        activites.add(new Activite("Conférence valide", "conférence", 4, "2021-06-19"));
+        activites.add(new Activite("Cours sur la déontologie", "cours", 5, "2021-06-15"));
+        activites.add(new Activite("Cours sur la déontologie", "atelier", 8, "2021-06-16"));
+        activites.add(new Activite("Cours sur la déontologie", "inconnu", 3, "2021-06-17"));
+        activites.add(new Activite("CCours sur la déontologie", "cours", -5, "2021-06-18"));
+        activites.add(new Activite("Cours sur la déontologiee", "conférence", 4, "2021-06-19"));
         Mockito.when(formulaireEntrant.getAllActivite()).thenReturn(activites);
         Mockito.doNothing().when(formulaireSortant).ecrireLesResultatAuFichier(Mockito.anyString());
         ArrayList<Activite> listeValide = creerListeDActivitesValides();

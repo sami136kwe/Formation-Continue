@@ -135,6 +135,43 @@ class FormulaireEntrantTest {
             assertEquals("2024-02-" + String.format("%02d", i + 1), activitesList.get(i).getDate());
         }
     }
+    @Test
+    void testFormulaireEntrantInitThrowsExceptionForNonArchitectsWithHeuresTransferees() throws IOException, ParseException {
+        // Créer un objet JSON simulé avec un ordre différent de "architectes"
+        JSONObject mockJsonData = new JSONObject();
+        mockJsonData.put("numero_de_permis", "B4567");
+        mockJsonData.put("cycle", "2020-2022");
+        mockJsonData.put("heures_transferees_du_cycle_precedent", "3"); // Champ présent
+        mockJsonData.put("ordre", "podiatres");
+        mockJsonData.put("nom", "Dupont");
+        mockJsonData.put("prenom", "Jean");
+        mockJsonData.put("sexe", "1");
+        Path tempJsonFile = Files.createTempFile("test_activites", ".json");
+        try (FileWriter writer = new FileWriter(tempJsonFile.toFile())) {
+            writer.write(mockJsonData.toJSONString());
+        }
+    }
+    @Test
+    void testHeuresTransfereesAbsent() throws IOException, ParseException {
+        JSONObject mockJsonData = new JSONObject();
+        mockJsonData.put("numero_de_permis", "A1239");
+        mockJsonData.put("cycle", "2018-2020");
+        mockJsonData.put("ordre", "architectes");
+        mockJsonData.put("nom", "Lyafy");
+        mockJsonData.put("prenom", "Mehdi");
+        mockJsonData.put("sexe", "4");
+        mockJsonData.put("activites", new JSONArray()); // Activités vides
+
+        Path tempJsonFile = Files.createTempFile("test_no_heures_transferees", ".json");
+        try (FileWriter writer = new FileWriter(tempJsonFile.toFile())) {
+            writer.write(mockJsonData.toJSONString());
+        }
+
+        formulaireEntrant.formulaireEntrantInit(tempJsonFile.toString());
+        assertEquals(0, formulaireEntrant.getheuresTransferees());
+    }
+
+
 
     @Test
     void testFormulaireEntrantInitThrowsIllegalArgumentExceptionPourPsychologues() throws IOException {
