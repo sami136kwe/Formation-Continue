@@ -53,8 +53,8 @@ public class VerificateurDeFormulairePodiatres extends VerificateurDeFormulaire 
     }
 
     protected boolean estUneDateValide(Activite activite) {
-        return (LocalDate.parse(activite.getDate()).isAfter(DATE_MINIMUM_ACCEPTE) &&
-                LocalDate.parse(activite.getDate()).isBefore(DATE_MAXIMUM_ACCEPTE));
+        return ((LocalDate.parse(activite.getDate()).isAfter(DATE_MINIMUM_ACCEPTE)|| LocalDate.parse(activite.getDate()).isEqual(DATE_MINIMUM_ACCEPTE)) &&
+                (LocalDate.parse(activite.getDate()).isBefore(DATE_MAXIMUM_ACCEPTE)||LocalDate.parse(activite.getDate()).isEqual(DATE_MAXIMUM_ACCEPTE)));
     }
 
     protected int CalculerHeuresAvecMinimum(ArrayList<Activite> listeDesActivites) {

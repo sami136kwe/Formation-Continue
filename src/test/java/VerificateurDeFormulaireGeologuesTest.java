@@ -66,6 +66,22 @@ class VerificateurDeFormulaireGeologuesTest extends VerificateurDeFormulaireGeol
         Activite activite = new Activite("Cours de Géologie", "cours", 5, "2021-06-15");
         assertTrue(estUneDateValide(activite));
     }
+    @Test
+    void testEstUneDateValideEgalsMinimum() {
+        DATE_MINIMUM_ACCEPTE = LocalDate.of(2021, 6, 1);
+        DATE_MAXIMUM_ACCEPTE = LocalDate.of(2024, 6, 1);
+
+        Activite activite = new Activite("Cours de Podiatrie", "cours", 5, "2021-06-01");
+        assertTrue(estUneDateValide(activite));
+    }
+    @Test
+    void testEstUneDateValideEgalsMaximum() {
+        DATE_MINIMUM_ACCEPTE = LocalDate.of(2021, 6, 1);
+        DATE_MAXIMUM_ACCEPTE = LocalDate.of(2024, 6, 1);
+
+        Activite activite = new Activite("Cours de Podiatrie", "cours", 5, "2024-06-01");
+        assertTrue(estUneDateValide(activite));
+    }
 
     @Test
     void testEstUneDateInvalide() throws IOException {

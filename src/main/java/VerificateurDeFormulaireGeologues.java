@@ -50,8 +50,8 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
         DATE_MAXIMUM_ACCEPTE = LocalDate.of(2024, 6, 1);
     }
     protected boolean estUneDateValide(Activite activite) {
-        return (LocalDate.parse(activite.getDate()).isAfter(DATE_MINIMUM_ACCEPTE) &&
-                LocalDate.parse(activite.getDate()).isBefore(DATE_MAXIMUM_ACCEPTE));
+        return ((LocalDate.parse(activite.getDate()).isAfter(DATE_MINIMUM_ACCEPTE)|| LocalDate.parse(activite.getDate()).isEqual(DATE_MINIMUM_ACCEPTE)) &&
+                (LocalDate.parse(activite.getDate()).isBefore(DATE_MAXIMUM_ACCEPTE)||LocalDate.parse(activite.getDate()).isEqual(DATE_MAXIMUM_ACCEPTE)));
     }
 
 
