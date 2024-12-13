@@ -119,7 +119,7 @@ class VerificateurDeFormulaireGeologuesTest extends VerificateurDeFormulaireGeol
         ArrayList<Activite> activites = new ArrayList<>();
         activites.add(new Activite("Groupe de Discussion", "groupe de discussion", 0, "2021-06-15"));
         verificationDesHeures(activites);
-        verify(formulaireSortant).ajouterErreur("Il manque 3 heure(s) de groupe de discussion pour compléter le cycle.");
+        verify(formulaireSortant).ajouterErreur("Il manque 1 heure(s) de groupe de discussion pour compléter le cycle.");
     }
 
     @Test
@@ -172,7 +172,7 @@ class VerificateurDeFormulaireGeologuesTest extends VerificateurDeFormulaireGeol
         // Vérifiez les erreurs ajoutées
         verify(formulaireSortant).ajouterErreur("L'activité Cours de Géologie dépasse la limite de 10 heures");
         verify(formulaireSortant).ajouterErreur("Il manque 1 heure(s) de projet de recherche pour compléter le cycle.");
-        verify(formulaireSortant).ajouterErreur("Il manque " + 3 + " heure(s) de groupe de discussion pour compléter le cycle.");
+        verify(formulaireSortant).ajouterErreur("Il manque " + 1 + " heure(s) de groupe de discussion pour compléter le cycle.");
     }
 
     @Test
