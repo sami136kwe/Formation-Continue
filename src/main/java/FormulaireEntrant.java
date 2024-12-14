@@ -124,8 +124,6 @@ public class FormulaireEntrant{
         initializeActivites(formulaireEntrant);
     }
 
-
-
     /**
      * La classe initializeActivites va ajouter un objet Activite au formulaire entrant pour chaque activité
      * retrouvé sur le formulaire analysé.
