@@ -13,12 +13,6 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
     private static final int HEURES_DE_GROUPE_DISCUSSION_REQUISE = 1;
     private static final int HEURES_MINIMUM_POUR_LE_CYCLE = 55;
 
-    protected static final String ERREUR_HEURES_DE_COURS_BASSE = "Un minimum de 22 heures doivent être déclarées pour la catégorie : cours";
-    protected static final String ERREUR_HEURES_DE_PROJET_BASSE = "Un minimum de 3 heures doivent être déclarées pour la catégorie : projet de recherche";
-    protected static final String ERREUR_HEURES_DE_GROUPE_BASSE = "Un minimum d'une heure doit être déclarée pour la catégorie : groupe de discussion";
-    protected static final String ERREUR_HEURES_TOTAL_BASSE = "Un minimum de 55 heures doivent être déclarées pour le cycle";
-    protected static final String ERREUR_DATE_HORS_CYCLE = "Les activités doivent être effectuées entre le 1er juin 2021 et le 1er juin 2024.";
-
     ExitManager exitManager;
     public VerificateurDeFormulaireGeologues() {
         this.exitManager = new ExitManager();
@@ -53,7 +47,6 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
         return ((LocalDate.parse(activite.getDate()).isAfter(DATE_MINIMUM_ACCEPTE)|| LocalDate.parse(activite.getDate()).isEqual(DATE_MINIMUM_ACCEPTE)) &&
                 (LocalDate.parse(activite.getDate()).isBefore(DATE_MAXIMUM_ACCEPTE)||LocalDate.parse(activite.getDate()).isEqual(DATE_MAXIMUM_ACCEPTE)));
     }
-
 
     protected int CalculerHeuresAvecMinimum(ArrayList<Activite> listeDesActivites) {
         int heuresMinimumCumulees = calculerHeuresCours(listeDesActivites);
@@ -101,6 +94,7 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
         return heuresProjetRecherche;
 
     }
+
     public int calculerHeuresGroupeDeDiscussion(ArrayList<Activite> listeDesActivites){
         int heuresGroupeDeDiscussion = 0;
         for( Activite activite : listeDesActivites){
@@ -128,6 +122,7 @@ public class VerificateurDeFormulaireGeologues extends VerificateurDeFormulaire 
                     " heures de formation continue pour compléter le cycle.");
         }
     }
+
     public static void validerNumeroPermisGeologues(VerificateurDeFormulaire verificateur) throws IOException {
         String numeroPermis = verificateur.formulaireEntrant.getNumeroDePermis();
         String nom = verificateur.formulaireEntrant.getNom();

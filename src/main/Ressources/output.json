@@ -1,8 +1,7 @@
 {
   "complet": false,
   "erreurs": [
-    "L'activité Analyse statistique du modèle numerique de données n'est pas incluse dans le cycle courrant.  Elle sera ignorée.",
-    "La somme des heures pour le 2019-03-21 dépasse 10 heures pour Cours sur la déontologie . Seulement 10 heures seront comptabilisées.",
-    "Il manque 6 heures de formation pour atteindre le minimum requis de 42 heures pour les architectes."
+    "Il manque 14 heures de cours pour compléter le cycle.",
+    "Il manque 58 heures de formation continue pour compléter le cycle."
   ]
 }
