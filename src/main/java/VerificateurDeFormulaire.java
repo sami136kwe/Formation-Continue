@@ -25,8 +25,6 @@ public abstract class VerificateurDeFormulaire {
     private static final int       HEURES_MAXIMUM_PROJET_RECHERCHE =  23;
     private static final int       HEURES_MAXIMUM_REDACTION        =  17;
 
-
-    private static final String [] ORDRES_PROFFESSIONNELS = {"architectes", "géologues", "psychologues", "podiatres"};
     protected static final int HEURES_MAX_PAR_JOUR = 10;
 
     public String cheminDuFichierEntrant;
@@ -44,7 +42,6 @@ public abstract class VerificateurDeFormulaire {
     public VerificateurDeFormulaire() {
         this.exitManager = new ExitManager();
     }
-
 
     /**
      La méthode initialisationDuVerificateur crée une instance de formulaire entrant et une instance de formulaire
@@ -126,7 +123,6 @@ public abstract class VerificateurDeFormulaire {
 
     public abstract void verificationDesHeures(ArrayList<Activite> listeDesActivites) throws IOException;
 
-
     public int calculerHeuresCours(ArrayList<Activite> listeDesActivites) {
         int heuresCours = 0;
         for (Activite activite : listeDesActivites) {
@@ -142,7 +138,6 @@ public abstract class VerificateurDeFormulaire {
         return heuresCours;
     }
 
-
     public int calculerHeuresAtelier(ArrayList<Activite> listeDesActivites){
         int heuresAtelier = 0;
         for( Activite activite : listeDesActivites){
@@ -152,6 +147,7 @@ public abstract class VerificateurDeFormulaire {
         }
         return heuresAtelier;
     }
+
     public int calculerHeuresSeminaire(ArrayList<Activite> listeDesActivites){
         int heuresSeminaire = 0;
         for( Activite activite : listeDesActivites){
@@ -161,6 +157,7 @@ public abstract class VerificateurDeFormulaire {
         }
         return heuresSeminaire;
     }
+
     public int calculerHeuresColloque(ArrayList<Activite> listeDesActivites){
         int heuresColloque = 0;
         for( Activite activite : listeDesActivites){
@@ -170,6 +167,7 @@ public abstract class VerificateurDeFormulaire {
         }
         return heuresColloque;
     }
+
     public int calculerHeuresConference(ArrayList<Activite> listeDesActivites){
         int heuresConference = 0;
         for( Activite activite : listeDesActivites){
@@ -179,6 +177,7 @@ public abstract class VerificateurDeFormulaire {
         }
         return heuresConference;
     }
+
     public int calculerHeuresLectureDirige(ArrayList<Activite> listeDesActivites){
         int heuresLectureDirige = 0;
         for( Activite activite : listeDesActivites){
@@ -188,6 +187,7 @@ public abstract class VerificateurDeFormulaire {
         }
         return heuresLectureDirige;
     }
+
     public int calculerHeuresPresentation(ArrayList<Activite> listeDesActivites){
         int heuresPresentation = 0;
         for( Activite activite : listeDesActivites){
@@ -197,6 +197,7 @@ public abstract class VerificateurDeFormulaire {
         }
         return heuresPresentation;
     }
+
     public int calculerHeuresGroupeDeDiscussion(ArrayList<Activite> listeDesActivites){
         int heuresGroupeDeDiscussion = 0;
         for( Activite activite : listeDesActivites){
@@ -206,6 +207,7 @@ public abstract class VerificateurDeFormulaire {
         }
         return heuresGroupeDeDiscussion;
     }
+
     public int calculerHeuresProjetDeRecherche(ArrayList<Activite> listeDesActivites){
         int heuresProjetDeRecherche = 0;
         for( Activite activite : listeDesActivites){
@@ -215,6 +217,7 @@ public abstract class VerificateurDeFormulaire {
         }
         return heuresProjetDeRecherche;
     }
+
     public int calculerHeuresRedactionProfessionnelle(ArrayList<Activite> listeDesActivites){
         int RedactionProfessionnelle = 0;
         for( Activite activite : listeDesActivites){
@@ -234,9 +237,6 @@ public abstract class VerificateurDeFormulaire {
         }
         return heuresComptabiliser;
     }
-
-
-
 
     /**
      * @param activite
@@ -261,6 +261,7 @@ public abstract class VerificateurDeFormulaire {
         }
         return toutesLesActivite;
     }
+
     /**
      * @param toutesLesActivite
      */
@@ -301,6 +302,7 @@ public abstract class VerificateurDeFormulaire {
         }
         return Utilitaire.comparerStringEtTableau(activite.getCategorie(), LISTE_DES_ACTIVITEES_ACCEPTEES);
     }
+
     protected boolean validerDescriptionActivite(Activite activite) {
         if (activite.getDescription().length() < 21) {
             formulaireSortant.ajouterErreur("La description de l'activité '" + activite.getDescription() +
@@ -319,6 +321,7 @@ public abstract class VerificateurDeFormulaire {
         }
         return activitesValides;
     }
+
     protected ArrayList<Activite> creerListeDActivitesValides() throws IOException {
         ArrayList<Activite> listeActivite = validerToutesLesCategoriesDesActivites(formulaireEntrant.getAllActivite());
         listeActivite = validerToutesLesDatesDesActivites(listeActivite);
@@ -336,7 +339,6 @@ public abstract class VerificateurDeFormulaire {
             GestionaireDeStatistiques.ajustementDesStatistiquesDeclarationInvalide(this);
             exitManager.terminate(0);
         }
-
     }
     public void validerNom() throws IOException {
         String nom = formulaireEntrant.getNom();
@@ -346,6 +348,7 @@ public abstract class VerificateurDeFormulaire {
             exitManager.terminate(0); // Arrête le programme si le nom est invalide
         }
     }
+
     public void validerPrenom() throws IOException{
         String prenom = formulaireEntrant.getPrenom();
         if (prenom == null || prenom.isEmpty() || !prenom.matches("[a-zA-ZÀ-ÿ\\s'-]+")) {
@@ -354,6 +357,7 @@ public abstract class VerificateurDeFormulaire {
             exitManager.terminate(0); // Arrête le programme si le prénom est invalide
         }
     }
+
     /**
      * @param activite
      */
@@ -384,6 +388,7 @@ public abstract class VerificateurDeFormulaire {
         }
 
     }
+
     protected void verifierHeuresParJour(ArrayList<Activite> activites) throws IOException {
         Map<String, Integer> heuresParJour = new HashMap<>();
 
@@ -404,6 +409,7 @@ public abstract class VerificateurDeFormulaire {
         activite.setHeures(activite.getHeures() - heuresDepassees);
         formulaireSortant.ajouterErreur("La somme des heures pour le " + activite.getDate() + " dépasse 10 heures pour " + activite.getDescription() + " . Seulement 10 heures seront comptabilisées.");
     }
+
     /**
      * @param fichierDeSortie
      * @throws Exception
@@ -411,5 +417,4 @@ public abstract class VerificateurDeFormulaire {
     protected void finValidation(String fichierDeSortie) throws IOException {
         formulaireSortant.ecrireLesResultatAuFichier(fichierDeSortie);
     }
-
 }

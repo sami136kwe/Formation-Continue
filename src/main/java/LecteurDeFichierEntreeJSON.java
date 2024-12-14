@@ -53,7 +53,6 @@ public class LecteurDeFichierEntreeJSON {
         return activites.size();
     }
 
-
     /**
      * La méthode initialisationDuFichierEntree prépare un JSONObject contenant les information contenue dans le
      * fichier .json du formulaire de formation continue.
@@ -86,6 +85,4 @@ public class LecteurDeFichierEntreeJSON {
         }
         return objetEntree;
     }
-
-
 }

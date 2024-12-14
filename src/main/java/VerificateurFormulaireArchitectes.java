@@ -28,7 +28,6 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
     private static final int HEURES_MAXIMUM_POUR_PROJET_DE_RECHERCHE = 23;
     private static final int HEURES_MAXIMUM_REDACTION_PROFESSIONNELLE = 17;
 
-
     private static final int HEURES_MINIMUM_POUR_LES_ACTIVITES = 17;
 
     protected static final String    ERREUR_HEURES_REPORTEES_ELEVEES =  "Le nombre d'heures transférées ne peut pas " +
@@ -42,16 +41,10 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
             "conférence, lecture dirigée. Le cycle est " +
             "incomplet";
 
-    protected static final int NOMBRE_CARACTERE_PERMIS = 5;
-
-
     ExitManager exitManager;
     public VerificateurFormulaireArchitectes() {
         this.exitManager = new ExitManager();
     }
-
-
-
 
     private boolean validerCycle2018_2020() throws IOException {
         if(formulaireEntrant.getCycle().split("-")[0].equals(ANNEE_MINUMUM_DU_CYCLE_2018_2020) &&
@@ -125,6 +118,7 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
             formulaireSortant.ajouterErreur(ERREUR_HEURES_REPORTEES_ELEVEES);
         }
     }
+
     protected void insererErreurHeuresMinimum(int heuresComplete) {
         formulaireSortant.ajouterErreur(ERREUR_HEURES_MINIMUM_ACTIVITE + " seulement " + heuresComplete + " ont été" +
                 " inscrite.");
@@ -223,12 +217,14 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
         verifierHeuresManquantesPourActivites(listeDesActivites);
         verifierHeuresMinimumArchitectes(heuresCumulees);
     }
+
     public void verifierHeuresMinimumArchitectes(int heuresCumulees) {
         if (heuresCumulees < HEURES_MINIMUM_POUR_LE_CYCLE) {
             int heuresManquantes = HEURES_MINIMUM_POUR_LE_CYCLE - heuresCumulees;
             formulaireSortant.ajouterErreur("Il manque " + heuresManquantes + " heures de formation pour atteindre le minimum requis de 42 heures pour les architectes.");
         }
     }
+
     public static void PermisValideArchitectes(VerificateurDeFormulaire verificateur) throws IOException {
         String numeroDePermis = verificateur.formulaireEntrant.getNumeroDePermis();
         if (numeroDePermis.length() != 5 ||
@@ -241,6 +237,4 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
             verificateur.exitManager.terminate(0);
         }
     }
-
-
 }

@@ -19,28 +19,6 @@ class GestionaireDeStatistiquesTest {
     void setUp() throws IOException, ParseException {
         objetAModifier = GestionaireDeStatistiques.creationDuFichierStatistiqueVierge();
     }
-//    @Test
-//    void lectureDuFichierStatistiques() throws IOException, ParseException {
-//        // Créer un fichier vierge pour simuler un fichier JSON existant
-//        String fichierDeSortie = "src/main/Ressources/statistiques.json";
-//        GestionaireDeStatistiques.sauvegarderFicherStatistiques(objetAModifier, fichierDeSortie);
-//
-//        // Lecture d'un fichier existant
-//        JSONObject fichierLu = GestionaireDeStatistiques.lectureDuFichierStatistiques();
-//        assertNotNull(fichierLu);
-//
-//        // Supprimer le fichier temporaire
-//        new File(fichierDeSortie).delete();
-//    }
-//    @Test
-//    void lectureDuFichierStatistiquesFichierInexistant() throws IOException, ParseException {
-//        // Simuler un fichier inexistant
-//        File fichier = new File("src/test/resources/statistiques_inexistant.json");
-//        if (fichier.exists()) fichier.delete();
-//
-//        JSONObject fichierLu = GestionaireDeStatistiques.lectureDuFichierStatistiques();
-//        assertNotNull(fichierLu);
-//    }
 
     @Test
     void testLectureDuFichierStatistiques_SuccessfulRead() throws IOException, ParseException {
@@ -66,8 +44,8 @@ class GestionaireDeStatistiquesTest {
 
     @Test
     void testLectureDuFichierStatistiques_InvalidJson() {
-        File originalFile = new File("src/main/Ressources/statistiques.json");
-        File backupFile = new File("src/main/Ressources/statistiques_backup.json");
+        File originalFile = new File("./statistiques.json");
+        File backupFile = new File("./statistiques_backup.json");
         if (originalFile.exists()) {
             originalFile.renameTo(backupFile);
         }
@@ -105,7 +83,7 @@ class GestionaireDeStatistiquesTest {
 
     @Test
     void incrementerUneStatistique_ParseException() throws IOException {
-        String fichierCorrompu = "src/main/Ressources/statistiques.json";
+        String fichierCorrompu = "./statistiques.json";
         try (FileWriter writer = new FileWriter(fichierCorrompu)) {
             writer.write("Contenu non JSON");
         }
@@ -212,7 +190,7 @@ class GestionaireDeStatistiquesTest {
 
     @Test
     void testAfficherLesStatistiquesALaConsole_ParseException() {
-        try (FileWriter writer = new FileWriter("src/main/Ressources/statistiques.json")) {
+        try (FileWriter writer = new FileWriter("./statistiques.json")) {
             writer.write("contenu non JSON");
         } catch (IOException e) {
             fail("Erreur inattendue lors de la corruption du fichier JSON.");
@@ -228,8 +206,8 @@ class GestionaireDeStatistiquesTest {
 
     @Test
     void testAfficherLesStatistiquesALaConsole_IOException() {
-        File fichierOriginal = new File("src/main/Ressources/statistiques.json");
-        File dossierInvalide = new File("src/main/Ressources/statistiques.json");
+        File fichierOriginal = new File("./statistiques.json");
+        File dossierInvalide = new File("./statistiques.json");
 
         try {
             if (fichierOriginal.exists()) {
@@ -616,51 +594,4 @@ class GestionaireDeStatistiquesTest {
         JSONObject stats = GestionaireDeStatistiques.lectureDuFichierStatistiques();
         assertEquals("1", stats.get("nombre_total_de_declarations_incomplètes_ou_invalides").toString());
     }
-
-//    @Test
-//    void testAjustementDesStatistiquesDeclarationValide() throws Exception {
-//        // Mock a VerificateurDeFormulaire with valid data
-//        VerificateurDeFormulaire verificateur = mock(VerificateurDeFormulaire.class);
-//        FormulaireEntrant formulaireEntrant = mock(FormulaireEntrant.class);
-//        FormulaireSortant formulaireSortant = mock(FormulaireSortant.class);
-//
-//        when(verificateur.formulaireEntrant).thenReturn(formulaireEntrant);
-//        when(verificateur.formulaireSortant).thenReturn(formulaireSortant);
-//        when(formulaireEntrant.getSexe()).thenReturn(1);
-//        when(formulaireSortant.erreurs).thenReturn(new ArrayList<>());
-//
-//        // Call the method
-//        GestionaireDeStatistiques.ajustementDesStatistiquesDeclarationValide(verificateur);
-//
-//        // Verify the statistics were incremented correctly
-//        JSONObject stats = GestionaireDeStatistiques.lectureDuFichierStatistiques();
-//        assertEquals("1", stats.get("nombre_total_de_declarations_traitées").toString());
-//        assertEquals("1", stats.get("nombre_total_de_declarations_hommes").toString());
-//    }
-
-//    @Test
-//    void testAjustementDesStatistiquesDeclarationInvalide() throws Exception {
-//        // Mock a VerificateurDeFormulaire with invalid data
-//        VerificateurDeFormulaire verificateur = mock(VerificateurDeFormulaire.class);
-//        FormulaireEntrant formulaireEntrant = mock(FormulaireEntrant.class);
-//        FormulaireSortant formulaireSortant = mock(FormulaireSortant.class);
-//
-//        when(verificateur.formulaireEntrant).thenReturn(formulaireEntrant);
-//        when(verificateur.formulaireSortant).thenReturn(formulaireSortant);
-//        when(formulaireEntrant.getSexe()).thenReturn(2);
-//        when(formulaireSortant.erreurs).thenReturn(new ArrayList<>());
-//
-//        // Call the method
-//        GestionaireDeStatistiques.ajustementDesStatistiquesDeclarationInvalide(verificateur);
-//
-//        // Verify the statistics were incremented correctly
-//        JSONObject stats = GestionaireDeStatistiques.lectureDuFichierStatistiques();
-//        assertEquals("1", stats.get("nombre_total_de_declarations_traitées").toString());
-//        assertEquals("1", stats.get("nombre_total_de_declarations_femmes").toString());
-//        assertEquals("1", stats.get("nombre_total_de_declarations_incomplètes_ou_invalides").toString());
-//    }
-
-
-
-
 }
