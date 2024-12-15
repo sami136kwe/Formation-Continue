@@ -1,83 +1,71 @@
+### Workflow Git pour le Projet
 
-# Workflow Git pour le Projet
+Ce document décrit le workflow Git à utiliser pour le projet. Nous avons adopté une approche de Feature Branch pour structurer le développement et faciliter la collaboration.
 
-Ce document décrit le workflow Git à utiliser pour le projet. Nous avons adopté une approche de *Feature Branch* pour structurer le développement et faciliter la collaboration.
+---
 
-## 1. Structure des Branches
+### **1. Structure des Branches**
+Le projet utilise une branche principale et plusieurs branches de fonctionnalités pour organiser le travail.
 
-Le projet utilise une branche principale et des branches temporaires pour les fonctionnalités.
+- **`main`** : Branche de production contenant la version stable du projet.
 
-- **main** : Branche de production contenant la version stable du projet.
+#### **Branches de fonctionnalités mises à jour :**
+1. **`Ajouts-nouvelle-conditions`** : Ajout et validation des nouvelles règles exigées par le client.
+2. **`CI/CD`** : Mise en place et gestion du pipeline d'intégration et déploiement continu.
+3. **`statistique`** : Gestion des statistiques globales et des options comme `-S` et `-SR`.
+4. **`BugFixFinal`** : Résolution finale des bogues identifiés.
+5. **`Ajouts Tests`** : Ajout de nouveaux tests unitaires et de couverture.
+6. **`CompiledbugFix`** : Correction des problèmes liés à la compilation.
+7. **`AjoutsFonctionnalite20caracteres`** : Ajout de la fonctionnalité de vérification des descriptions d'activités d'au moins 20 caractères.
+8. **`TestsBug`** : Création de tests spécifiques pour reproduire et résoudre des bogues.
+9. **`AjoutsTests`** : Inclusion et amélioration des tests supplémentaires.
 
-### Branches de fonctionnalités :
+---
 
-- **psychologue** : Branche de fonctionnalité dédiée aux tâches et ajouts requis pour les psychologues.
+### **2. Workflow de Développement**
 
-- **add-order-field-and-validator** : Branche pour l’ajout du champ `ordre` et les fonctionnalités pour les architectes.
+#### **Étapes mises à jour pour intégrer les nouvelles fonctionnalités :**
 
-- **fonctionnalites** : Branche pour la fonctionnalité géologues.
-
-- **architectes** : Branche pour ajouter des méthodes, tests et corrections pour les architectes.
-
-- **updatejsonreader** : Branche créée pour la séparation du parseur JSON en deux classes suivant le principe de responsabilité unique (SRP).
-
-- **Javadoc** : Cette branche est dédiée à la documentation du code. Elle contient les modifications apportées uniquement pour documenter les classes, méthodes, et attributs en utilisant le format de Javadoc. Cela permet de garder la documentation à jour sans toucher aux fonctionnalités ou à la logique de l'application.
-
-- **Refactoring** : Cette branche est utilisée pour améliorer le code sans en modifier le comportement. Les modifications incluent la simplification du code, la réorganisation de la structure, et l'optimisation de la lisibilité et de la maintenabilité. Le but est d'améliorer la qualité du code sans affecter les fonctionnalités existantes.
-
-
-
-
-
-## 2. Workflow de Développement
-
-### Étapes pour Développer une Nouvelle Fonctionnalité
-
-1. **Créer une branche de fonctionnalité**
-
-   Nommer la branche selon le format `feature/nom-de-la-fonctionnalite` pour décrire brièvement la fonctionnalité en cours.
-
+1. **Créer une branche de fonctionnalité :**
+   Utilisez le format suivant pour nommer vos branches :
    ```bash
    git checkout main
    git checkout -b feature/nom-de-la-fonctionnalite
    ```
 
-2. **Développer la fonctionnalité**
-
-   Travailler sur la branche (par exemple, `add-order-field-and-validator`, `psychologues`, `fonctionnalites`,`architectes`,`updatejsonreader`,`Javadoc`,`Refactoring`) et faire des commits réguliers. Utiliser des messages de commit clairs pour expliquer les changements.
-
+   Exemple :
    ```bash
-   git add .
-   git commit -m "Description des changements apportés"
+   git checkout -b feature/statistiques
    ```
 
-3. **Créer une Merge Request**
+2. **Développer les fonctionnalités :**
+   Travaillez sur la branche dédiée et faites des commits réguliers en utilisant des messages clairs :
+   ```bash
+   git add .
+   git commit -m "Ajout de la gestion des statistiques avec la commande -S"
+   ```
 
-   Une fois la fonctionnalité terminée, ouvrir une *Merge Request* (MR) pour réviser la branche avant fusion. Les membres de l’équipe examinent le code, proposent des modifications, et approuvent la MR si elle est prête.
+3. **Créer une Merge Request :**
+   Une fois terminé, créez une MR pour une relecture par vos collègues.
 
-4. **Intégrer la fonctionnalité dans main**
-
-   Basculer sur `main`, fusionner la branche de fonctionnalité et résoudre les éventuels conflits :
-
+4. **Fusionner et supprimer la branche :**
+   Fusionnez la branche dans `main` une fois approuvée et supprimez-la :
    ```bash
    git checkout main
    git merge feature/nom-de-la-fonctionnalite
-   ```
-
-5. **Supprimer la branche de fonctionnalité**
-
-   Une fois fusionnée, supprimer la branche localement et éventuellement à distance pour garder le dépôt propre :
-
-   ```bash
    git branch -d feature/nom-de-la-fonctionnalite
    git push origin main
    ```
 
-## 3. Règles de Collaboration
+---
 
-1. Créer une branche par fonctionnalité pour éviter les conflits et faciliter la relecture.
-2. Utiliser des messages de commit clairs pour chaque changement.
-3. Faire des *Pull Requests* (PR) pour réviser les branches avant fusion.
-4. Effectuer des *Merge Requests* pour permettre des revues de code avant de fusionner les branches.
-5. Éviter de travailler directement sur `main` pour préserver la stabilité de la version de production et de développement.
+### **3. Nouvelles Règles de Collaboration**
+
+- Ajoutez des tests unitaires pour chaque nouvelle fonctionnalité avant de fusionner.
+- Documentez les messages d’erreur et validez qu’ils répondent aux exigences du client.
+- Assurez-vous que toutes les branches passent les pipelines CI/CD avant de fusionner dans `main`.
+- Suivez une granularité des commits (commits atomiques et descriptifs).
+
+---
+
 
