@@ -6,9 +6,13 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
+/**
+ * Cette classe gère la collecte, l'affichage et la mise à jour des statistiques.
+ */
 public class GestionaireDeStatistiques {
-
+    /**
+     * Liste des noms de statistiques disponibles.
+     */
     public static List<String> listeNom = Arrays.asList("nombre_total_de_declarations_traitées",
             "nombre_total_de_declarations_complètes",
             "nombre_total_de_declarations_incomplètes_ou_invalides",
@@ -106,7 +110,13 @@ public class GestionaireDeStatistiques {
         stringWriter.append("}\n");
         return stringWriter.toString();
     }
-
+    /**
+     * Sauvegarde les statistiques dans un fichier JSON.
+     *
+     * @param fichierStatistiques l'objet JSON des statistiques à sauvegarder
+     * @param chemin le chemin du fichier où sauvegarder
+     * @throws IOException en cas de problème d'écriture dans le fichier
+     */
     public static void sauvegarderFicherStatistiques(JSONObject fichierStatistiques, String dossierDeSauvegarde) throws IOException {
         String contenuJSON = miseEnPageStatistiques(fichierStatistiques);
         FileWriter file = new FileWriter(dossierDeSauvegarde);

@@ -3,7 +3,9 @@ import org.json.simple.parser.ParseException;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
-
+/**
+ * Vérifie les formulaires pour les architectes selon les critères spécifiques.
+ */
 public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire {
 
     private static final String ANNEE_MINUMUM_DU_CYCLE_2023_2025 = "2023";

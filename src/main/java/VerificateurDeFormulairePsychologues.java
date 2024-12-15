@@ -2,7 +2,9 @@ import org.json.simple.parser.ParseException;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
-
+/**
+ * Vérifie les formulaires pour les psychologues selon les critères spécifiques.
+ */
 public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulaire {
     private static final int HEURES_DE_COURS_REQUISE = 25;
     private static final int HEURES_MINIMUM_POUR_LE_CYCLE = 90;
