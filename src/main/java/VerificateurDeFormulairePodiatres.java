@@ -3,7 +3,9 @@ import org.json.simple.parser.ParseException;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
-
+/**
+ * Vérifie les formulaires pour les podiatres selon les critères spécifiques.
+ */
 public class VerificateurDeFormulairePodiatres extends VerificateurDeFormulaire {
 
     private static final String ANNEE_MINIMUM_DU_CYCLE_2021_2024 = "2021";
