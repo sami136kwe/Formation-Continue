@@ -8,6 +8,8 @@ import java.util.Arrays;
 import java.util.List;
 
 public class GestionaireDeStatistiques {
+    private static final String jsonPath= "src/main/Ressources/statistiques.json";
+    private static final String FILE_PATH = resolvePath(jsonPath);
 
     public static List<String> listeNom = Arrays.asList("nombre_total_de_declarations_traitées",
             "nombre_total_de_declarations_complètes",
@@ -36,8 +38,33 @@ public class GestionaireDeStatistiques {
             "nombre_total_de_déclarations_valide_complètes_ou_incomplètes_podiatres",
             "nombre_de_déclarations_soumises_avec_un_numéro_de_permis_invalide");
 
+//    public static JSONObject lectureDuFichierStatistiques() throws IOException, ParseException {
+//        try {
+//            Object obj = new JSONParser().parse(new FileReader("src/main/Ressources/statistiques.json"));
+//            JSONObject fichierStatistiques = (JSONObject) obj;
+//            return fichierStatistiques;
+//        }catch (ClassCastException | ParseException e) {
+//            throw new ParseException(ParseException.ERROR_UNEXPECTED_TOKEN, "Fichier JSON corrompu");
+//        }catch(FileNotFoundException e){
+//            return creationDuFichierStatistiqueVierge();
+//        }
+//    }
+
+
+    public static String resolvePath(String relativePath) {
+        File currentDir = new File(System.getProperty("user.dir")); // Recupère le rrépertoire de travail courant
+        while (currentDir != null) {
+            File potentialResource = new File(currentDir, relativePath); // Fait une recherche dans le répertoire courant
+            if (potentialResource.exists()) {
+                return potentialResource.getAbsolutePath();
+            } currentDir = currentDir.getParentFile(); // Remonte d'un cran au répertoire parent
+        }
+        throw new RuntimeException("Unable to locate the resource: " + relativePath);
+    }
+
+
     public static JSONObject lectureDuFichierStatistiques() throws IOException, ParseException {
-        try (FileReader reader = new FileReader("./statistiques.json")) {
+        try (FileReader reader = new FileReader(FILE_PATH)) {
             Object obj = new JSONParser().parse(reader);
             return (JSONObject) obj;
         } catch (FileNotFoundException e) {
@@ -48,11 +75,12 @@ public class GestionaireDeStatistiques {
     }
 
     public static JSONObject incrementerUneStatistique(String statistiqueAModifier, int valeurIncrementale){
+
         try{
             JSONObject obj = lectureDuFichierStatistiques();
             int conteur = Integer.parseInt(obj.get(statistiqueAModifier).toString()) + valeurIncrementale;
             obj.put(statistiqueAModifier, conteur);
-            sauvegarderFicherStatistiques(obj, "./statistiques.json");
+            sauvegarderFicherStatistiques(obj, FILE_PATH);
             return obj;
         }
         catch(ParseException e) {
@@ -70,11 +98,11 @@ public class GestionaireDeStatistiques {
     public static JSONObject creationDuFichierStatistiqueVierge() throws IOException {
         JSONObject fichierStatistiques = new JSONObject();
 
-        fichierStatistiques.clear();
+        //fichierStatistiques.clear();
         for(int i = 0; i < listeNom.size(); i++){
             fichierStatistiques.put(listeNom.get(i), "0");
         }
-        sauvegarderFicherStatistiques(fichierStatistiques, "./statistiques.json");
+        sauvegarderFicherStatistiques(fichierStatistiques, FILE_PATH);
         return fichierStatistiques;
     }
 
@@ -103,9 +131,13 @@ public class GestionaireDeStatistiques {
         file.close();
     }
 
+
     public static void afficherLesStatistiquesALaConsole(){
         try {
             System.out.println( miseEnPageStatistiques(lectureDuFichierStatistiques()));
+//            for (int i = 0; i < lectureDuFichierStatistiques().keySet().size(); i++) {
+//                System.out.println(lectureDuFichierStatistiques().keySet().);
+//            }
         }
         catch(ParseException e) {
             System.out.println("Le fichier fourni ne contient pas des information dans le bon format. " +
@@ -116,6 +148,11 @@ public class GestionaireDeStatistiques {
                     "Veuillez entrer un fichier valide");
         }
     }
+//    public static void reinitialisationDesStatistiques(){
+//        if(argument1 == "SR"){
+//            creationDuFichierStatistiqueVierge();
+//        }
+//    }
 
     protected static void comptabiliserPermisInvalide(ArrayList<String> erreurs){
         boolean estInvalide = false;
@@ -168,7 +205,6 @@ public class GestionaireDeStatistiques {
                 break;
         }
     }
-
     protected static void comptabiliserDeclarationsValideCompleteOuIncompletesParOrdre(String ordre){
         switch (ordre) {
             case "architectes":
@@ -222,7 +258,6 @@ public class GestionaireDeStatistiques {
             }
         }
     }
-
     protected static void comptabiliserSeminaireDansLesDeclarationsValidesEtCompletes(ArrayList<Activite> listeDesActivites){
         for(var v : listeDesActivites) {
             if (v.getCategorie().equalsIgnoreCase("séminaire")) {
@@ -230,7 +265,6 @@ public class GestionaireDeStatistiques {
             }
         }
     }
-
     protected static void comptabiliserColloqueDansLesDeclarationsValidesEtCompletes(ArrayList<Activite> listeDesActivites){
         for(var v : listeDesActivites) {
             if (v.getCategorie().equalsIgnoreCase("colloque")) {
@@ -238,7 +272,6 @@ public class GestionaireDeStatistiques {
             }
         }
     }
-
     protected static void comptabiliserConferenceDansLesDeclarationsValidesEtCompletes(ArrayList<Activite> listeDesActivites){
         for(var v : listeDesActivites) {
             if (v.getCategorie().equalsIgnoreCase("conférence")) {
@@ -246,7 +279,6 @@ public class GestionaireDeStatistiques {
             }
         }
     }
-
     protected static void comptabiliserLectureDirigeeDansLesDeclarationsValidesEtCompletes(ArrayList<Activite> listeDesActivites) {
             for (var v : listeDesActivites) {
                 if (v.getCategorie().equalsIgnoreCase("lecture_dirigée")) {
@@ -254,7 +286,6 @@ public class GestionaireDeStatistiques {
             }
         }
     }
-
     protected static void comptabiliserPresentationDansLesDeclarationsValidesEtCompletes(ArrayList<Activite> listeDesActivites) {
         for (var v : listeDesActivites) {
             if (v.getCategorie().equalsIgnoreCase("présentation")) {
@@ -262,7 +293,6 @@ public class GestionaireDeStatistiques {
             }
         }
     }
-
     protected static void comptabiliserGroupeDeDiscussionDansLesDeclarationsValidesEtCompletes(ArrayList<Activite> listeDesActivites) {
         for (var v : listeDesActivites) {
             if (v.getCategorie().equalsIgnoreCase("groupe_de_discussion")) {
@@ -270,7 +300,6 @@ public class GestionaireDeStatistiques {
             }
         }
     }
-
     protected static void comptabiliserProjetDeRechercheDansLesDeclarationsValidesEtCompletes(ArrayList<Activite> listeDesActivites) {
         for (var v : listeDesActivites) {
             if (v.getCategorie().equalsIgnoreCase("projet_de_recherche")) {
@@ -278,7 +307,6 @@ public class GestionaireDeStatistiques {
             }
         }
     }
-
     protected static void comptabiliserRedactionProfessionnelleDansLesDeclarationsValidesEtCompletes(ArrayList<Activite> listeDesActivites) {
         for (var v : listeDesActivites) {
             if (v.getCategorie().equalsIgnoreCase("rédaction_professionnelle")) {
@@ -300,6 +328,7 @@ public class GestionaireDeStatistiques {
         comptabiliserRedactionProfessionnelleDansLesDeclarationsValidesEtCompletes(listeDesActivites);
     }
 
+
     protected static void comptabiliserActivitesDansLesDeclarationsValidesCompletesOuIncompletes(int nombreActivites){
         incrementerUneStatistique("nombre_total_activitées_dans_les_déclarations_valides_complètes_ou_incompletes", nombreActivites);
     }
@@ -307,6 +336,7 @@ public class GestionaireDeStatistiques {
     protected static void comptabiliserDeclarationsIncompletesOuInvalides(){
         incrementerUneStatistique("nombre_total_de_declarations_incomplètes_ou_invalides", 1);
     }
+
 
     public static void ajustementDesStatistiquesDeclarationValide(VerificateurDeFormulaire verificateurEnCours){
         ArrayList<String> erreurs = verificateurEnCours.formulaireSortant.erreurs;
@@ -316,7 +346,6 @@ public class GestionaireDeStatistiques {
         comptabiliserSexe(verificateurEnCours.formulaireEntrant.getSexe());
         comptabiliserDeclarationsTotalesParOrdre(verificateurEnCours);
     }
-
     public static void ajustementDesStatistiquesDeclarationInvalide(VerificateurDeFormulaire verificateurEnCours){
         ArrayList<String> erreurs = verificateurEnCours.formulaireSortant.erreurs;
 

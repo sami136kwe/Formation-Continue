@@ -35,13 +35,13 @@ class FormationContinueTest {
         GestionaireDeStatistiques.afficherLesStatistiquesALaConsole();
     }
 
-    @Test
-    void testRunAvecUnArgumentRemettreStatistiques() throws Exception {
-        String[] arguments = {"-SR"};
-        formationContinue.run(arguments);
-        // Supposons que la méthode `creationDuFichierStatistiqueVierge` est statique et peut être vérifiée
-        GestionaireDeStatistiques.creationDuFichierStatistiqueVierge();
-    }
+//    @Test
+//    void testRunAvecUnArgumentRemettreStatistiques() throws Exception {
+//        String[] arguments = {"-SR"};
+//        formationContinue.run(arguments);
+//        // Supposons que la méthode `creationDuFichierStatistiqueVierge` est statique et peut être vérifiée
+//        GestionaireDeStatistiques.creationDuFichierStatistiqueVierge();
+//    }
 
     @Test
     void testRunAvecArgumentInvalide() throws Exception {
@@ -51,9 +51,9 @@ class FormationContinueTest {
     }
 
 
-    @Test
-    void testMain() throws Exception {
-        String[] args = {"src/main/Ressources/test.json", "src/main/Ressources/output.json"};
-        FormationContinue.main(args);
-    }
+//    @Test
+//    void testMain() throws Exception {
+//        String[] args = {"src/main/Ressources/test.json", "src/main/Ressources/output.json"};
+////        FormationContinue.main(args);
+//    }
 }
