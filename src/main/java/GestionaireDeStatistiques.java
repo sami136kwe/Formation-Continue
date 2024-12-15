@@ -8,6 +8,8 @@ import java.util.Arrays;
 import java.util.List;
 
 public class GestionaireDeStatistiques {
+    private static final String jsonPath= "src/main/Ressources/statistiques.json";
+    private static final String FILE_PATH = resolvePath(jsonPath);
 
     public static List<String> listeNom = Arrays.asList("nombre_total_de_declarations_traitées",
             "nombre_total_de_declarations_complètes",
@@ -47,8 +49,22 @@ public class GestionaireDeStatistiques {
 //            return creationDuFichierStatistiqueVierge();
 //        }
 //    }
+
+
+    public static String resolvePath(String relativePath) {
+        File currentDir = new File(System.getProperty("user.dir")); // Recupère le rrépertoire de travail courant
+        while (currentDir != null) {
+            File potentialResource = new File(currentDir, relativePath); // Fait une recherche dans le répertoire courant
+            if (potentialResource.exists()) {
+                return potentialResource.getAbsolutePath();
+            } currentDir = currentDir.getParentFile(); // Remonte d'un cran au répertoire parent
+        }
+        throw new RuntimeException("Unable to locate the resource: " + relativePath);
+    }
+
+
     public static JSONObject lectureDuFichierStatistiques() throws IOException, ParseException {
-        try (FileReader reader = new FileReader("src/main/Ressources/statistiques.json")) {
+        try (FileReader reader = new FileReader(FILE_PATH)) {
             Object obj = new JSONParser().parse(reader);
             return (JSONObject) obj;
         } catch (FileNotFoundException e) {
@@ -64,7 +80,7 @@ public class GestionaireDeStatistiques {
             JSONObject obj = lectureDuFichierStatistiques();
             int conteur = Integer.parseInt(obj.get(statistiqueAModifier).toString()) + valeurIncrementale;
             obj.put(statistiqueAModifier, conteur);
-            sauvegarderFicherStatistiques(obj, "src/main/Ressources/statistiques.json");
+            sauvegarderFicherStatistiques(obj, FILE_PATH);
             return obj;
         }
         catch(ParseException e) {
@@ -82,11 +98,11 @@ public class GestionaireDeStatistiques {
     public static JSONObject creationDuFichierStatistiqueVierge() throws IOException {
         JSONObject fichierStatistiques = new JSONObject();
 
-        fichierStatistiques.clear();
+        //fichierStatistiques.clear();
         for(int i = 0; i < listeNom.size(); i++){
             fichierStatistiques.put(listeNom.get(i), "0");
         }
-        sauvegarderFicherStatistiques(fichierStatistiques, "src/main/Ressources/statistiques.json");
+        sauvegarderFicherStatistiques(fichierStatistiques, FILE_PATH);
         return fichierStatistiques;
     }
 
