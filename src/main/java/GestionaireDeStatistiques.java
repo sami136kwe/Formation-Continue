@@ -102,7 +102,7 @@ public class GestionaireDeStatistiques {
      * Sauvegarde les statistiques dans un fichier JSON.
      *
      * @param fichierStatistiques l'objet JSON des statistiques à sauvegarder
-     * @param chemin le chemin du fichier où sauvegarder
+     * @param dossierDeSauvegarde le chemin du fichier où sauvegarder
      * @throws IOException en cas de problème d'écriture dans le fichier
      */
     public static void sauvegarderFicherStatistiques(JSONObject fichierStatistiques, String dossierDeSauvegarde) throws IOException {
