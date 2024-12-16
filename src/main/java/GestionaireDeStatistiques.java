@@ -6,7 +6,9 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
+/**
+ * Cette classe gère la collecte, l'affichage et la mise à jour des statistiques.
+ */
 public class GestionaireDeStatistiques {
     private static final String jsonPath= "src/main/Ressources/statistiques.json";
     private static String FILE_PATH = resolvePath(jsonPath);
@@ -128,7 +130,13 @@ public class GestionaireDeStatistiques {
         stringWriter.append("}\n");
         return stringWriter.toString();
     }
-
+    /**
+     * Sauvegarde les statistiques dans un fichier JSON.
+     *
+     * @param fichierStatistiques l'objet JSON des statistiques à sauvegarder
+     * @param chemin le chemin du fichier où sauvegarder
+     * @throws IOException en cas de problème d'écriture dans le fichier
+     */
     public static void sauvegarderFicherStatistiques(JSONObject fichierStatistiques, String dossierDeSauvegarde) throws IOException {
         String contenuJSON = miseEnPageStatistiques(fichierStatistiques);
         FileWriter file = new FileWriter(dossierDeSauvegarde);

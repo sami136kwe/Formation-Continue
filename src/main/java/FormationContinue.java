@@ -1,11 +1,23 @@
+/**
+ * Classe principale gérant l'exécution du programme de formation continue.
+ */
 public class FormationContinue {
 
     private ExitManager exitManager;
-
+    /**
+     * Constructeur pour initialiser avec un gestionnaire de sortie.
+     *
+     * @param exitManager le gestionnaire de sortie utilisé pour les terminaisons contrôlées
+     */
     public FormationContinue(ExitManager exitManager) {
         this.exitManager = exitManager;
     }
-
+    /**
+     * Méthode principale d'exécution du programme.
+     *
+     * @param arguments les arguments fournis par l'utilisateur
+     * @throws Exception en cas d'erreur lors du traitement des arguments ou des fichiers
+     */
     public void run(String[] arguments) throws Exception {
 
         if (arguments.length > 2 || arguments.length < 1) {
