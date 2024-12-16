@@ -18,14 +18,13 @@ class GestionaireDeStatistiquesTest {
 
     @BeforeEach
     void setUp() throws IOException {
-        // Configure un fichier temporaire pour les tests
+
         File tempFile = tempDir.resolve("statistiques_test.json").toFile();
         testFilePath = tempFile.getAbsolutePath();
 
-        // Redéfinit le chemin du fichier utilisé par GestionaireDeStatistiques
+
         GestionaireDeStatistiques.setFilePath(testFilePath);
 
-        // Initialise un fichier vierge pour chaque test
         GestionaireDeStatistiques.creationDuFichierStatistiqueVierge();
     }
 
@@ -63,8 +62,6 @@ class GestionaireDeStatistiquesTest {
     @Test
     void testInvalidJsonFile() {
         File tempFile = new File(testFilePath);
-
-        // Écrit un contenu JSON invalide dans le fichier temporaire
         try (var writer = new java.io.FileWriter(tempFile)) {
             writer.write("invalid json");
         } catch (IOException e) {
@@ -76,10 +73,10 @@ class GestionaireDeStatistiquesTest {
 
     @Test
     void testStatistiquesAvecCheminNonDefini() {
-        // Change temporairement le chemin pour un fichier inexistant
+
         GestionaireDeStatistiques.setFilePath(tempDir.resolve("non_existent.json").toString());
 
-        // Vérifie que le fichier est recréé et que les statistiques sont vierges
+
         try {
             JSONObject result = GestionaireDeStatistiques.lectureDuFichierStatistiques();
             assertEquals("0", result.get("nombre_total_de_declarations_traitées"));

@@ -59,6 +59,7 @@ public class Utilitaire {
         return verificateurCree;
     }
 
+
     public static boolean valideOrdreProfessionnel(FormulaireEntrant formulaireEntrant, String fichierSortant) throws IOException, ParseException {
         if(!Utilitaire.comparerStringEtTableau(formulaireEntrant.getOrdre(), ORDRES_PROFFESSIONNELS)){
             ordreNonValide(fichierSortant, formulaireEntrant.getOrdre());
@@ -93,6 +94,7 @@ public class Utilitaire {
         }
         return verificateurDeFormulaire;
     }
+
 
     /**
      * La méthode comparerCharEtTableau vérifie si un charactère donné se retrouve dans un tableau de charactères

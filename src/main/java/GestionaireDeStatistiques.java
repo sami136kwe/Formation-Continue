@@ -6,7 +6,9 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
+/**
+ * Cette classe gère la collecte, l'affichage et la mise à jour des statistiques.
+ */
 public class GestionaireDeStatistiques {
     private static final String jsonPath= "src/main/Ressources/statistiques.json";
     private static String FILE_PATH = resolvePath(jsonPath);
@@ -44,31 +46,18 @@ public class GestionaireDeStatistiques {
             "nombre_total_de_déclarations_valide_complètes_ou_incomplètes_podiatres",
             "nombre_de_déclarations_soumises_avec_un_numéro_de_permis_invalide");
 
-//    public static JSONObject lectureDuFichierStatistiques() throws IOException, ParseException {
-//        try {
-//            Object obj = new JSONParser().parse(new FileReader("src/main/Ressources/statistiques.json"));
-//            JSONObject fichierStatistiques = (JSONObject) obj;
-//            return fichierStatistiques;
-//        }catch (ClassCastException | ParseException e) {
-//            throw new ParseException(ParseException.ERROR_UNEXPECTED_TOKEN, "Fichier JSON corrompu");
-//        }catch(FileNotFoundException e){
-//            return creationDuFichierStatistiqueVierge();
-//        }
-//    }
 
 
     public static String resolvePath(String relativePath) {
-        File currentDir = new File(System.getProperty("user.dir")); // Recupère le rrépertoire de travail courant
+        File currentDir = new File(System.getProperty("user.dir"));
         while (currentDir != null) {
-            File potentialResource = new File(currentDir, relativePath); // Fait une recherche dans le répertoire courant
+            File potentialResource = new File(currentDir, relativePath);
             if (potentialResource.exists()) {
                 return potentialResource.getAbsolutePath();
-            } currentDir = currentDir.getParentFile(); // Remonte d'un cran au répertoire parent
+            } currentDir = currentDir.getParentFile();
         }
         throw new RuntimeException("Unable to locate the resource: " + relativePath);
     }
-
-
     public static JSONObject lectureDuFichierStatistiques() throws IOException, ParseException {
         try (FileReader reader = new FileReader(FILE_PATH)) {
             Object obj = new JSONParser().parse(reader);
@@ -99,12 +88,8 @@ public class GestionaireDeStatistiques {
         }
         return null;
     }
-
-
     public static JSONObject creationDuFichierStatistiqueVierge() throws IOException {
         JSONObject fichierStatistiques = new JSONObject();
-
-        //fichierStatistiques.clear();
         for(int i = 0; i < listeNom.size(); i++){
             fichierStatistiques.put(listeNom.get(i), "0");
         }
@@ -141,9 +126,6 @@ public class GestionaireDeStatistiques {
     public static void afficherLesStatistiquesALaConsole(){
         try {
             System.out.println( miseEnPageStatistiques(lectureDuFichierStatistiques()));
-//            for (int i = 0; i < lectureDuFichierStatistiques().keySet().size(); i++) {
-//                System.out.println(lectureDuFichierStatistiques().keySet().);
-//            }
         }
         catch(ParseException e) {
             System.out.println("Le fichier fourni ne contient pas des information dans le bon format. " +
@@ -154,11 +136,7 @@ public class GestionaireDeStatistiques {
                     "Veuillez entrer un fichier valide");
         }
     }
-//    public static void reinitialisationDesStatistiques(){
-//        if(argument1 == "SR"){
-//            creationDuFichierStatistiqueVierge();
-//        }
-//    }
+
 
     protected static void comptabiliserPermisInvalide(ArrayList<String> erreurs){
         boolean estInvalide = false;

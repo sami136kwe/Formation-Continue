@@ -21,6 +21,7 @@ public class FormulaireSortant{
         erreurs.add(erreur);
     }
 
+
     /**
      * La méthode ecrireLesResultatAuFichier transmet les résultats receuillit à la classe CreateurDeFichierSortieJSON
      * et lui demande de sauvegarder le fichier et d'imprimer les résultats.

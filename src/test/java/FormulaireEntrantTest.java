@@ -137,11 +137,10 @@ class FormulaireEntrantTest {
     }
     @Test
     void testFormulaireEntrantInitThrowsExceptionForNonArchitectsWithHeuresTransferees() throws IOException, ParseException {
-        // Créer un objet JSON simulé avec un ordre différent de "architectes"
         JSONObject mockJsonData = new JSONObject();
         mockJsonData.put("numero_de_permis", "B4567");
         mockJsonData.put("cycle", "2020-2022");
-        mockJsonData.put("heures_transferees_du_cycle_precedent", "3"); // Champ présent
+        mockJsonData.put("heures_transferees_du_cycle_precedent", "3");
         mockJsonData.put("ordre", "podiatres");
         mockJsonData.put("nom", "Dupont");
         mockJsonData.put("prenom", "Jean");
@@ -160,7 +159,7 @@ class FormulaireEntrantTest {
         mockJsonData.put("nom", "Lyafy");
         mockJsonData.put("prenom", "Mehdi");
         mockJsonData.put("sexe", "4");
-        mockJsonData.put("activites", new JSONArray()); // Activités vides
+        mockJsonData.put("activites", new JSONArray());
 
         Path tempJsonFile = Files.createTempFile("test_no_heures_transferees", ".json");
         try (FileWriter writer = new FileWriter(tempJsonFile.toFile())) {
@@ -193,7 +192,7 @@ class FormulaireEntrantTest {
         mockJsonData.put("numero_de_permis", "A1239");
         mockJsonData.put("cycle", "2018-2020");
         mockJsonData.put("heures_transferees_du_cycle_precedent", "2");
-        mockJsonData.put("ordre", ordre); // Utiliser l'ordre passé en paramètre
+        mockJsonData.put("ordre", ordre);
         mockJsonData.put("nom", "Lyafy");
         mockJsonData.put("prenom", "Mehdi");
         mockJsonData.put("sexe", "4");

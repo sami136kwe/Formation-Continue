@@ -3,7 +3,9 @@ import org.json.simple.parser.ParseException;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
-
+/**
+ * Vérifie les formulaires pour les podiatres selon les critères spécifiques.
+ */
 public class VerificateurDeFormulairePodiatres extends VerificateurDeFormulaire {
 
     private static final String ANNEE_MINIMUM_DU_CYCLE_2021_2024 = "2021";
@@ -13,6 +15,12 @@ public class VerificateurDeFormulairePodiatres extends VerificateurDeFormulaire 
     private static final int HEURES_DE_PROJET_RECHERCHE_REQUISE = 3;
     private static final int HEURES_DE_GROUPE_DISCUSSION_REQUISE = 1;
     private static final int HEURES_MINIMUM_POUR_PODIATRES = 60;
+
+    protected static final String ERREUR_HEURES_DE_COURS_BASSE = "Un minimum de 22 heures doivent être déclarées pour la catégorie : cours";
+    protected static final String ERREUR_HEURES_DE_PROJET_BASSE = "Un minimum de 3 heures doivent être déclarées pour la catégorie : projet de recherche";
+    protected static final String ERREUR_HEURES_DE_GROUPE_BASSE = "Un minimum d'une heure doit être déclarée pour la catégorie : groupe de discussion";
+    protected static final String ERREUR_HEURES_TOTAL_BASSE = "Un minimum de 60 heures doivent être déclarées pour le cycle";
+    protected static final String ERREUR_DATE_HORS_CYCLE = "Les activités doivent être effectuées entre le 1er juin 2021 et le 1er juin 2024.";
 
     ExitManager exitManager;
 

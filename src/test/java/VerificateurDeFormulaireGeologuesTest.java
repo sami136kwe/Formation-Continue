@@ -185,7 +185,6 @@ class VerificateurDeFormulaireGeologuesTest extends VerificateurDeFormulaireGeol
         int heuresCumulees = CalculerHeuresAvecMinimum(activites);
         assertEquals(12, heuresCumulees);
 
-        // Vérifiez les erreurs ajoutées
         verify(formulaireSortant).ajouterErreur("L'activité Cours de Géologie dépasse la limite de 10 heures");
         verify(formulaireSortant).ajouterErreur("Il manque 1 heure(s) de projet de recherche pour compléter le cycle.");
         verify(formulaireSortant).ajouterErreur("Il manque " + 1 + " heure(s) de groupe de discussion pour compléter le cycle.");
@@ -206,32 +205,5 @@ class VerificateurDeFormulaireGeologuesTest extends VerificateurDeFormulaireGeol
         verify(formulaireSortant, never()).ajouterErreur(anyString());
         verify(mockExitHandler, never()).exit(0);
     }
-
-
-//    @Test
-//    void testValiderNumeroPermisGeologuesInitialesInvalide() throws IOException {
-//        // Configurer les données d'entrée pour un permis avec des initiales incorrectes
-//        when(formulaireEntrant.getNumeroDePermis()).thenReturn("AB1234");
-//        when(formulaireEntrant.getNom()).thenReturn("Dupont");
-//        when(formulaireEntrant.getPrenom()).thenReturn("Jean");
-//
-//        // Mock ExitManager
-//        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
-//        ExitManager mockExitManager = new ExitManager(mockExitHandler);
-//        this.exitManager = mockExitManager;
-//
-//        // Appeler la méthode et vérifier qu'une exception est levée
-//        VerificateurDeFormulaireGeologues.validerNumeroPermisGeologues(this);
-//
-//        // Vérifier qu'une erreur est ajoutée et que terminate est appelé
-//        verify(formulaireSortant).ajouterErreur("Les lettres du numéro de permis géologues ne correspondent pas aux initiales.");
-//        verify(formulaireSortant).ecrireLesResultatAuFichier(cheminDuFichierSortant);
-//        verify(mockExitHandler).exit(0);
-//    }
-
-
-
-
-
 
 }

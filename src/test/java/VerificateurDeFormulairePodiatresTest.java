@@ -166,7 +166,7 @@ class VerificateurDeFormulairePodiatresTest extends VerificateurDeFormulairePodi
 
         verify(formulaireSortant).ajouterErreur("L'activité Cours de Podiatrie dépasse la limite de 10 heures");
         verify(formulaireSortant).ajouterErreur("Il manque 1 heure(s) de projet de recherche pour compléter le cycle.");
-//        verify(formulaireSortant).ajouterErreur("Il manque " + 3 + " heure(s) de groupe de discussion pour compléter le cycle.");
+        verify(formulaireSortant).ajouterErreur("Il manque " + 1 + " heure(s) de groupe de discussion pour compléter le cycle.");
 
     }
 
@@ -184,18 +184,4 @@ class VerificateurDeFormulairePodiatresTest extends VerificateurDeFormulairePodi
         verify(mockExitHandler, never()).exit(0);
     }
 
-//    @Test
-//    void testValiderNumeroPermisPodiatresInvalide() throws IOException {
-//        when(formulaireEntrant.getNumeroDePermis()).thenReturn("ABCDE");
-//
-//        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
-//        ExitManager mockExitManager = new ExitManager(mockExitHandler);
-//        this.exitManager = mockExitManager;
-//
-//        VerificateurDeFormulairePodiatres.validerNumeroDePermisPodiatres(this);
-//
-//        verify(formulaireSortant).ajouterErreur("Numéro de permis podiatre :ABCDE est invalide. Le format attendu est : 5 chiffres.");
-//        verify(formulaireSortant).ecrireLesResultatAuFichier(cheminDuFichierSortant);
-//        verify(mockExitHandler).exit(0);
-//    }
 }

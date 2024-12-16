@@ -129,35 +129,5 @@ class UtilitaireTest {
         assertEquals("src/main/Ressources/output.json", result.cheminDuFichierSortant);
     }
 
-
-//    @Test
-//    void testCreateurDeFormulaire_InvalidOrder() {
-//        try {
-//            Utilitaire.CreateurDeFormulaire("input.json", "output.json");
-//            fail("Expected an exception to be thrown");
-//        } catch (Exception e) {
-//            assertTrue(e instanceof Exception);
-//        }
-//    }
-//    @Test
-//    void testOrdreNonValide() throws IOException {
-//        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
-//        ExitManager mockExitManager = new ExitManager(mockExitHandler);
-//        Utilitaire.setExitManager(mockExitManager);
-//        FormulaireSortant mockSortant = mock(FormulaireSortant.class);
-//        doNothing().when(mockSortant).ecrireLesResultatAuFichier(anyString());
-//        Utilitaire.ordreNonValide("src/main/Ressources/output.json", "inconnu");
-//        verify(mockSortant).ajouterErreur(
-//                "L'ordre professionnel 'inconnu'n'est pas reconnu. Seul les architectes, les géologues, les psychologues et les podiatres sont acceptés ");
-//        verify(mockSortant).ecrireLesResultatAuFichier("src/main/Ressources/output.json");
-//        verify(mockExitHandler).exit(0);
-//    }
-
-
-
-
-
-
-
 }
 
