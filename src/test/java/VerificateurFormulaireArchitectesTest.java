@@ -140,25 +140,20 @@ class VerificateurFormulaireArchitectesTest extends VerificateurFormulaireArchit
 
     @Test
     void testVerifierHeuresMinimumArchitectes_42Heures_Cycle2018_2020() throws IOException {
-        // Set the cycle to "2018-2020"
+
         when(formulaireEntrant.getCycle()).thenReturn("2018-2020");
 
-        // Call the method with 42 hours
         verifierHeuresMinimumArchitectes(42);
 
-        // Verify that no error is added since 42 meets the minimum requirement
         verify(formulaireSortant, never()).ajouterErreur(anyString());
     }
 
     @Test
     void testVerifierHeuresMinimumArchitectes_42Heures_Cycle2023_2025() throws IOException {
-        // Set the cycle to "2023-2025"
         when(formulaireEntrant.getCycle()).thenReturn("2023-2025");
 
-        // Call the method with 42 hours
         verifierHeuresMinimumArchitectes(42);
 
-        // Verify that no error is added since 42 exceeds the minimum requirement
         verify(formulaireSortant, never()).ajouterErreur(anyString());
     }
     @Test
@@ -245,24 +240,6 @@ class VerificateurFormulaireArchitectesTest extends VerificateurFormulaireArchit
         assertEquals(20, heures);
 
     }
-
-//    @Test
-//    void testVerificationDesHeures() throws IOException {
-//        ArrayList<Activite> activites = new ArrayList<>();
-//        activites.add(new Activite("Cours", "cours", 10, "2023-06-15"));
-//        activites.add(new Activite("Discussion", "groupe de discussion", 5, "2023-06-16"));
-//        activites.add(new Activite("Recherche", "projet de recherche", 5, "2023-06-17"));
-//
-//        when(formulaireEntrant.getheuresTransferees()).thenReturn(5);
-//
-//        verificationDesHeures(activites);
-//        assertEquals(25, heuresCumulees);
-//        verify(formulaireSortant).ajouterErreur("Il manque " + 7 + " heures au total pour atteindre le minimum requis de 17 heures pour la liste des 6 catégories(cours, atelier, séminaire, colloque, conférence, lecture dirigée)");
-//        verify(formulaireSortant).ajouterErreur("Il manque " + 17 + " heures de formation pour atteindre le minimum requis de 42 heures pour les architectes.");
-//
-//    }
-
-
     @Test
     void testVerificationDesHeures_SansErreur() throws IOException {
         ArrayList<Activite> activites = new ArrayList<>();

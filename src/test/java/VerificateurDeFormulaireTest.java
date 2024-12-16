@@ -1,10 +1,8 @@
-import org.json.simple.parser.ParseException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.time.DateTimeException;
 import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -51,20 +49,6 @@ class VerificateurDeFormulaireTest extends VerificateurDeFormulaire {
         verify(formulaireSortant, never()).ajouterErreur(anyString());
     }
 
-//    @Test
-//    void testVerifierSexeInvalide() throws IOException {
-//        when(formulaireEntrant.getSexe()).thenReturn(3);
-//
-//        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
-//        ExitManager exitManager = new ExitManager(mockExitHandler);
-//        this.exitManager = exitManager;
-//
-//        verifierSexe();
-//
-//        verify(formulaireSortant).ajouterErreur("Le champ sexe dans le fichier d'entrée est invalide. Uniquement les valeurs 0, 1, ou 2 sont acceptées selon la norme ISO 5218.");
-//        verify(formulaireSortant).ecrireLesResultatAuFichier(cheminDuFichierSortant);
-//        verify(mockExitHandler).exit(0);
-//    }
 
     @Test
     void testValiderNomValide() throws IOException {
