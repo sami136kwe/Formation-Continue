@@ -9,6 +9,8 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
     private static final int HEURES_DE_COURS_REQUISE = 25;
     private static final int HEURES_MINIMUM_POUR_LE_CYCLE = 90;
     private static final int HEURES_DE_COCONFERENCE_MAXIMUM = 15;
+    protected static final String    ERREUR_HEURES_DE_COURS_BASSE =  "Un minimum de 25 heures doivent être " +
+            "déclarées pour la catégorie : cours";
 
     ExitManager exitManager;
     public VerificateurDeFormulairePsychologues() {
@@ -22,6 +24,7 @@ public class VerificateurDeFormulairePsychologues extends VerificateurDeFormulai
         ANNEE_MAXIMUM_DU_CYCLE   = "2025";
         DATE_MINIMUM_ACCEPTE     = LocalDate.of(2020,01,01);
         DATE_MAXIMUM_ACCEPTE     = LocalDate.of(2025,01,01);
+
     }
 
     protected boolean validerLeCycle() throws IOException {

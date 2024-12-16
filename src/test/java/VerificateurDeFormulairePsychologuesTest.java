@@ -102,8 +102,6 @@ class VerificateurDeFormulairePsychologuesTest extends VerificateurDeFormulaireP
         assertFalse(cycleEstValide());
     }
 
-
-
     @Test
     void testCalculerHeuresCours() {
         ArrayList<Activite> activites = new ArrayList<>();
@@ -149,47 +147,12 @@ class VerificateurDeFormulairePsychologuesTest extends VerificateurDeFormulaireP
         verify(formulaireSortant, never()).ajouterErreur(anyString());
     }
 
-
-
-
-
-
-
-
     @Test
     void testValiderPermisPsychologuesValide() throws IOException {
         when(formulaireEntrant.getNumeroDePermis()).thenReturn("12345-67");
         VerificateurDeFormulairePsychologues.validerPermisPsychologues(this);
         verify(formulaireSortant, never()).ajouterErreur(anyString());
     }
-
-//    @Test
-//    void testValiderPermisPsychologuesInvalide() throws IOException {
-//        // Configuration d'un numéro de permis invalide
-//        when(formulaireEntrant.getNumeroDePermis()).thenReturn("ABCDE-12");
-//
-//        // Simulation d'ExitManager
-//        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
-//        ExitManager mockExitManager = new ExitManager(mockExitHandler);
-//        this.exitManager = mockExitManager;
-//
-//        // Appel de la méthode
-//        VerificateurDeFormulairePsychologues.validerPermisPsychologues(this);
-//
-//        // Vérifications
-//        verify(formulaireSortant).ajouterErreur("Le numéro de permis psychologues ABCDE-12 est invalide. Le format attendu est : 5 chiffres, un tiret, et 2 chiffres.");
-//        verify(formulaireSortant).ecrireLesResultatAuFichier(cheminDuFichierSortant);
-//        verify(mockExitHandler).exit(0);
-//    }
-
-
-
-
-
-
-
-
-
 
     @Test
     void testCalculerHeuresAucuneLimites() {

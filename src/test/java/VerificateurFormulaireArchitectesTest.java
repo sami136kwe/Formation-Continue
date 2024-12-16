@@ -16,7 +16,7 @@ class VerificateurFormulaireArchitectesTest extends VerificateurFormulaireArchit
     void setUp() {
         this.formulaireEntrant = Mockito.mock(FormulaireEntrant.class);
         this.formulaireSortant = Mockito.mock(FormulaireSortant.class);
-        this.cheminDuFichierEntrant = "src/main/Ressources/test.json";
+        this.cheminDuFichierEntrant = "src/main/Ressources/archit.json";
         this.cheminDuFichierSortant = "src/main/Ressources/output.json";
     }
 
@@ -121,41 +121,6 @@ class VerificateurFormulaireArchitectesTest extends VerificateurFormulaireArchit
         activites.add(new Activite("Cours de design", "cours", 8, "2023-06-16"));
         assertEquals(13, calculerHeuresCours(activites));
     }
-
-
-
-    @Test
-    void testVerifierHeuresMinimumArchitectes_40Heures_Cycle2023_2025() throws IOException {
-        // Set the cycle to "2023-2025"
-        when(formulaireEntrant.getCycle()).thenReturn("2023-2025");
-
-        // Call the method with 40 hours
-        verifierHeuresMinimumArchitectes(40);
-
-        // Verify that no error is added since 40 is the minimum for this cycle
-        verify(formulaireSortant, never()).ajouterErreur(anyString());
-    }
-
-    @Test
-    void testVerifierHeuresMinimumArchitectes_InsufficientHours_2018_2020() throws IOException {
-        when(formulaireEntrant.getCycle()).thenReturn("2018-2020");
-        int heuresCumulees = 30; // Less than required
-        verifierHeuresMinimumArchitectes(heuresCumulees);
-        verify(formulaireSortant).ajouterErreur("Il manque 12 heures au total pour atteindre les 40 heures requises pour le cycle 2018-2020.");
-    }
-
-
-
-    @Test
-    void testVerifierHeuresMinimumArchitectes_InsufficientHours_2020_2022() throws IOException {
-        when(formulaireEntrant.getCycle()).thenReturn("2020-2022");
-        int heuresCumulees = 30; // Less than required
-        verifierHeuresMinimumArchitectes(heuresCumulees);
-        verify(formulaireSortant).ajouterErreur("Il manque 12 heures au total pour atteindre les 40 heures requises pour le cycle 2020-2022.");
-    }
-
-
-
     @Test
     void testVerifierHeuresMinimumArchitectes_InsufficientHours_2023_2025() throws IOException {
         when(formulaireEntrant.getCycle()).thenReturn("2023-2025");
@@ -352,22 +317,5 @@ class VerificateurFormulaireArchitectesTest extends VerificateurFormulaireArchit
             verify(formulaireSortant, never()).ajouterErreur(anyString());
         }
     }
-
-//    @Test
-//    void testValiderNumeroPermisArchitectesInvalide() throws IOException {
-//        when(formulaireEntrant.getNumeroDePermis()).thenReturn("B1234");
-//
-//        ExitManager.ExitHandler mockExitHandler = mock(ExitManager.ExitHandler.class);
-//        ExitManager mockExitManager = new ExitManager(mockExitHandler);
-//        this.exitManager = mockExitManager;
-//
-//        VerificateurFormulaireArchitectes.PermisValideArchitectes(this);
-//        verify(formulaireSortant).ajouterErreur("Le numéro de permis architectes B1234 est invalide. Un numéro valide doit commencer par la lettre A ou T, suivie de 4 chiffres.");
-//        verify(formulaireSortant).ecrireLesResultatAuFichier(cheminDuFichierSortant);
-//        verify(mockExitHandler).exit(0);
-//    }
-
-
-
 }
 

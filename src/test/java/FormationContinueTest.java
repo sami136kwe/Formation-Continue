@@ -35,14 +35,6 @@ class FormationContinueTest {
         GestionaireDeStatistiques.afficherLesStatistiquesALaConsole();
     }
 
-//    @Test
-//    void testRunAvecUnArgumentRemettreStatistiques() throws Exception {
-//        String[] arguments = {"-SR"};
-//        formationContinue.run(arguments);
-//        // Supposons que la méthode `creationDuFichierStatistiqueVierge` est statique et peut être vérifiée
-//        GestionaireDeStatistiques.creationDuFichierStatistiqueVierge();
-//    }
-
     @Test
     void testRunAvecArgumentInvalide() throws Exception {
         String[] arguments = {"-invalide"};

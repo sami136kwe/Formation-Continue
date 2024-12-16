@@ -224,7 +224,7 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
         if (Objects.equals(formulaireEntrant.getCycle(), "2018-2020") || Objects.equals(formulaireEntrant.getCycle(), "2020-2022")) {
             if (heuresCumulees < HEURES_MINIMUM_POUR_LE_CYCLE) {
                 int heuresManquantes = HEURES_MINIMUM_POUR_LE_CYCLE - heuresCumulees;
-                formulaireSortant.ajouterErreur("Il manque " + heuresManquantes + " heures au total pour atteindre les 40 heures requises pour le cycle " +
+                formulaireSortant.ajouterErreur("Il manque " + heuresManquantes + " heures au total pour atteindre les 42 heures requises pour le cycle " +
                         formulaireEntrant.getCycle() + ".");
             }
         } else if (Objects.equals(formulaireEntrant.getCycle(), "2023-2025")) {
