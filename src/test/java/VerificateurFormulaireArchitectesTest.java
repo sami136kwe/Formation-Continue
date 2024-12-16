@@ -16,7 +16,7 @@ class VerificateurFormulaireArchitectesTest extends VerificateurFormulaireArchit
     void setUp() {
         this.formulaireEntrant = Mockito.mock(FormulaireEntrant.class);
         this.formulaireSortant = Mockito.mock(FormulaireSortant.class);
-        this.cheminDuFichierEntrant = "src/main/Ressources/archit.json";
+        this.cheminDuFichierEntrant = "src/main/Ressources/test.json";
         this.cheminDuFichierSortant = "src/main/Ressources/output.json";
     }
 
@@ -124,7 +124,7 @@ class VerificateurFormulaireArchitectesTest extends VerificateurFormulaireArchit
     @Test
     void testVerifierHeuresMinimumArchitectes_InsufficientHours_2023_2025() throws IOException {
         when(formulaireEntrant.getCycle()).thenReturn("2023-2025");
-        int heuresCumulees = 30; // Less than required
+        int heuresCumulees = 30;
         verifierHeuresMinimumArchitectes(heuresCumulees);
         verify(formulaireSortant).ajouterErreur("Il manque 10 heures au total pour atteindre les 40 heures requises pour le cycle 2023-2025.");
     }
@@ -132,7 +132,7 @@ class VerificateurFormulaireArchitectesTest extends VerificateurFormulaireArchit
     @Test
     void testVerifierHeuresMinimumArchitectes_SufficientHours_2023_2025() throws IOException {
         when(formulaireEntrant.getCycle()).thenReturn("2023-2025");
-        int heuresCumulees = 40; // Exactly required
+        int heuresCumulees = 40;
         verifierHeuresMinimumArchitectes(heuresCumulees);
         verify(formulaireSortant, never()).ajouterErreur(anyString());
     }
@@ -293,6 +293,64 @@ class VerificateurFormulaireArchitectesTest extends VerificateurFormulaireArchit
             insererErreurHeuresReportees(heuresReportees);
             verify(formulaireSortant, never()).ajouterErreur(anyString());
         }
+    }
+
+    @Test
+    void testHeuresTransferesNegatif() {
+        int heuresTransferes = -5;
+        int resultat = calculerLesHeuresReportes(heuresTransferes);
+        assertEquals(0, resultat);
+        verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_REPORTEES_NEGATIF);
+    }
+
+    @Test
+    void testHeuresTransferesSuperieurASept() {
+        int heuresTransferes = 10;
+        int resultat = calculerLesHeuresReportes(heuresTransferes);
+        assertEquals(7, resultat);
+        verify(formulaireSortant).ajouterErreur(ERREUR_HEURES_REPORTEES_ELEVEES);
+    }
+
+    @Test
+    void testHeuresTransferesEntreZeroEtSept() {
+        for (int heuresTransferes = 0; heuresTransferes <= 7; heuresTransferes++) {
+            reset(formulaireSortant);
+            int resultat = calculerLesHeuresReportes(heuresTransferes);
+            assertEquals(heuresTransferes, resultat);
+            verify(formulaireSortant, never()).ajouterErreur(anyString());
+        }
+    }
+
+    @Test
+    void testCycle2018_2020_HeuresInsuffisantes() throws IOException {
+        when(formulaireEntrant.getCycle()).thenReturn("2018-2020");
+        int heuresCumulees = 30;
+        verifierHeuresMinimumArchitectes(heuresCumulees);
+        verify(formulaireSortant).ajouterErreur("Il manque 12 heures au total pour atteindre les 42 heures requises pour le cycle 2018-2020.");
+    }
+
+    @Test
+    void testCycle2018_2020_HeuresSuffisantes() throws IOException {
+        when(formulaireEntrant.getCycle()).thenReturn("2018-2020");
+        int heuresCumulees = 42;
+        verifierHeuresMinimumArchitectes(heuresCumulees);
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
+    }
+
+    @Test
+    void testCycle2023_2025_HeuresInsuffisantes() throws IOException {
+        when(formulaireEntrant.getCycle()).thenReturn("2023-2025");
+        int heuresCumulees = 35;
+        verifierHeuresMinimumArchitectes(heuresCumulees);
+        verify(formulaireSortant).ajouterErreur("Il manque 5 heures au total pour atteindre les 40 heures requises pour le cycle 2023-2025.");
+    }
+
+    @Test
+    void testCycle2023_2025_HeuresSuffisantes() throws IOException {
+        when(formulaireEntrant.getCycle()).thenReturn("2023-2025");
+        int heuresCumulees = 40;
+        verifierHeuresMinimumArchitectes(heuresCumulees);
+        verify(formulaireSortant, never()).ajouterErreur(anyString());
     }
 }
 
