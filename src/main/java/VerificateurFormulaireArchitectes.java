@@ -3,9 +3,8 @@ import org.json.simple.parser.ParseException;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
-/**
- * Vérifie les formulaires pour les architectes selon les critères spécifiques.
- */
+import java.util.Objects;
+
 public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire {
 
     private static final String ANNEE_MINUMUM_DU_CYCLE_2023_2025 = "2023";
@@ -25,6 +24,7 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
     private static final LocalDate FIN_CYCLE_2018_2020 = LocalDate.of(2020, 7, 1);
 
     private static final int HEURES_MINIMUM_POUR_LE_CYCLE = 42;
+    private static final int HEURES_MINIMUM_ARCHITECTES_POUR_LES_ACTIVITES = 40;
     private static final int HEURES_MAXIMUM_POUR_PRESENTATION = 23;
     private static final int HEURES_MAXIMUM_POUR_GROUPE_DE_DISCUSSION = 17;
     private static final int HEURES_MAXIMUM_POUR_PROJET_DE_RECHERCHE = 23;
@@ -220,12 +220,22 @@ public class VerificateurFormulaireArchitectes extends VerificateurDeFormulaire 
         verifierHeuresMinimumArchitectes(heuresCumulees);
     }
 
-    public void verifierHeuresMinimumArchitectes(int heuresCumulees) {
-        if (heuresCumulees < HEURES_MINIMUM_POUR_LE_CYCLE) {
-            int heuresManquantes = HEURES_MINIMUM_POUR_LE_CYCLE - heuresCumulees;
-            formulaireSortant.ajouterErreur("Il manque " + heuresManquantes + " heures de formation pour atteindre le minimum requis de 42 heures pour les architectes.");
+    public void verifierHeuresMinimumArchitectes(int heuresCumulees) throws IOException {
+        if (Objects.equals(formulaireEntrant.getCycle(), "2018-2020") || Objects.equals(formulaireEntrant.getCycle(), "2020-2022")) {
+            if (heuresCumulees < HEURES_MINIMUM_POUR_LE_CYCLE) {
+                int heuresManquantes = HEURES_MINIMUM_POUR_LE_CYCLE - heuresCumulees;
+                formulaireSortant.ajouterErreur("Il manque " + heuresManquantes + " heures au total pour atteindre les 40 heures requises pour le cycle " +
+                        formulaireEntrant.getCycle() + ".");
+            }
+        } else if (Objects.equals(formulaireEntrant.getCycle(), "2023-2025")) {
+            if (heuresCumulees < HEURES_MINIMUM_ARCHITECTES_POUR_LES_ACTIVITES) {
+                int heuresManquantes = HEURES_MINIMUM_ARCHITECTES_POUR_LES_ACTIVITES - heuresCumulees;
+                formulaireSortant.ajouterErreur("Il manque " + heuresManquantes + " heures au total pour atteindre les 40 heures requises pour le cycle " +
+                        formulaireEntrant.getCycle() + ".");
+            }
         }
     }
+
 
     public static void PermisValideArchitectes(VerificateurDeFormulaire verificateur) throws IOException {
         String numeroDePermis = verificateur.formulaireEntrant.getNumeroDePermis();
