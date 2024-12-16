@@ -37,3 +37,12 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+.codiumai
+.idea
+/htmlReport
+statistiques.json
+input.json
+output.json
+malformed_input.json
+
