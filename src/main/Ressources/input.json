@@ -4,15 +4,10 @@
   "prenom": "Mehdi",
   "sexe": "2",
 
-  "numero_de_permis": "LM8877",
-  "ordre": "géologues",
-  "cycle": "2021-2024",
-  "activites": [{
-    "description": "Cours sur la déontologie",
-    "categorie": "cours",
-    "heures": 21,
-    "date": "2021-11-20"
-  },
+  "numero_de_permis": "A8877",
+  "ordre": "architectes",
+  "cycle": "2018-2020",
+  "activites": [
     {
       "description": "Migration de système orienté objet ",
       "categorie": "projet de recherche",
@@ -20,52 +15,22 @@
       "date": "2023-06-02"
     },
     {
-      "description": "Laboratoire de programmation",
-      "categorie": "atelier",
-      "heures": 1,
-      "date": "2022-06-07"
-    },
-    {
-      "description": "Séminaire sur l'architecture contemporaine",
-      "categorie": "séminaire",
-      "heures": 1,
-      "date": "2022-01-07"
-    },
-    {
       "description": "Réunion des professeurs d'informatique",
       "categorie": "colloque",
       "heures": 1,
-      "date": "2023-03-21"
+      "date": "2023-07-21"
     },
     {
       "description": "conférence sur l'architecture contemporaine",
       "categorie": "conférence",
       "heures": 2,
-      "date": "2023-04-01"
-    },
-    {
-      "description": "Lectures scientifiques",
-      "categorie": "lecture dirigée",
-      "heures": 2,
-      "date": "2023-03-01"
+      "date": "2023-09-01"
     },
     {
       "description": "Rédaction pour le magazine Architecture moderne",
       "categorie": "rédaction professionnelle",
       "heures": 14,
       "date": "2023-06-01"
-    },
-    {
-      "description": "Visite d'établissements architecturaux",
-      "categorie": "voyage",
-      "heures": 2,
-      "date": "2021-04-01"
-    },
-    {
-      "description": "Séminaire sur l'architecture contemporaine",
-      "categorie": "séminaire",
-      "heures": 10,
-      "date": "2021-05-31"
     },
     {
       "description": "Lectures scientifiques",

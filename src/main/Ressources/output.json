@@ -1,13 +1,7 @@
 {
   "complet": false,
   "erreurs": [
-    "L'activité Visite d'établissements architecturaux est dans une catégorie non reconnue. Elle sera ignoree.",
-    "L'activité Séminaire sur l'architecture contemporaine n'est pas incluse dans le cycle courrant.  Elle sera ignorée.",
-    "La somme des heures pour le 2021-11-20 dépasse 10 heures pour Cours sur la déontologie . Seulement 10 heures seront comptabilisées.",
-    "La somme des heures pour le 2023-06-01 dépasse 10 heures pour Rédaction pour le magazine Architecture moderne . Seulement 10 heures seront comptabilisées.",
-    "Il manque 12 heure(s) de cours pour compléter le cycle.",
-    "Il manque 2 heure(s) de projet de recherche pour compléter le cycle.",
-    "Il manque 1 heure(s) de groupe de discussion pour compléter le cycle.",
-    "Il manque 27 heures de formation continue pour compléter le cycle."
+    "Il manque 14 heures de cours pour compléter le cycle.",
+    "Il manque 58 heures de formation continue pour compléter le cycle."
   ]
 }

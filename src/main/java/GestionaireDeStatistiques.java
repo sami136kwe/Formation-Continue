@@ -9,7 +9,13 @@ import java.util.List;
 
 public class GestionaireDeStatistiques {
     private static final String jsonPath= "src/main/Ressources/statistiques.json";
-    private static final String FILE_PATH = resolvePath(jsonPath);
+    private static String FILE_PATH = resolvePath(jsonPath);
+
+
+    public static void setFilePath(String newFilePath) {
+        FILE_PATH = newFilePath;
+    }
+
 
     public static List<String> listeNom = Arrays.asList("nombre_total_de_declarations_traitées",
             "nombre_total_de_declarations_complètes",
