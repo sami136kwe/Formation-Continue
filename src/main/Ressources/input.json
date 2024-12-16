@@ -1,53 +1,43 @@
 {
-  "numero_de_permis": "A9901",
+
+  "nom": "Lyafy",
+  "prenom": "Mehdi",
+  "sexe": "2",
+
+  "numero_de_permis": "A8877",
   "ordre": "architectes",
   "cycle": "2018-2020",
-  "heures_transferees_du_cycle_precedent": 6,
-  "nom" : "Lyafy",
-  "prenom" : "Mehdi",
-  "sexe" : "2",
-
-  "activites": [{
-    "description": "Cours sur la déontologie",
-    "categorie": "présentation",
-    "heures": 38,
-    "date": "2019-03-21"
-  },
+  "activites": [
     {
-      "description": "Séminaire sur l'architecture contemporaine",
-      "categorie": "séminaire",
-      "heures": 5,
-      "date": "2018-09-07"
+      "description": "Migration de système orienté objet ",
+      "categorie": "projet de recherche",
+      "heures": 1,
+      "date": "2023-06-02"
+    },
+    {
+      "description": "Réunion des professeurs d'informatique",
+      "categorie": "colloque",
+      "heures": 1,
+      "date": "2023-07-21"
+    },
+    {
+      "description": "conférence sur l'architecture contemporaine",
+      "categorie": "conférence",
+      "heures": 2,
+      "date": "2023-09-01"
     },
     {
       "description": "Rédaction pour le magazine Architecture moderne",
       "categorie": "rédaction professionnelle",
-      "heures": 2,
-      "date": "2019-03-22"
-    },
-    {
-      "description": "Participation à un groupe de discussion",
-      "categorie": "groupe de discussion",
-      "heures": 1,
-      "date": "2019-07-01"
-    },
-    {
-      "description": "Analyse statistique du modèle numerique de données",
-      "categorie": "projet de recherche",
-      "heures": 1,
-      "date": "2018-04-01"
-    },
-    {
-      "description": "Séminaire sur l'architecture contemporaine",
-      "categorie": "séminaire",
-      "heures": 10,
-      "date": "2019-03-31"
+      "heures": 14,
+      "date": "2023-06-01"
     },
     {
       "description": "Lectures scientifiques",
       "categorie": "lecture dirigée",
       "heures": 2,
-      "date": "2018-07-02"
+      "date": "2024-06-02"
     }
   ]
 }
+
